@@ -128,6 +128,25 @@ def build_scenarios(ds: CorridorDataset, phase: Phase, require_inputs: bool = Tr
     return out
 
 
+PERIOD_SEP = "@"
+"""``name@period`` parameters apply only to scenarios of that time period."""
+
+
+def params_for(params: Mapping[str, float], time_period: str) -> dict[str, float]:
+    """Resolve per-period parameters (``name@period``) for one time period.
+
+    A per-period value overrides a global value of the same name. Per-period
+    values for other periods are dropped.
+    """
+    out = {k: v for k, v in params.items() if PERIOD_SEP not in k}
+    for k, v in params.items():
+        if PERIOD_SEP in k:
+            name, period = k.split(PERIOD_SEP, 1)
+            if period == time_period:
+                out[name] = v
+    return out
+
+
 RunCache = dict
 """Maps a run key (scenario, inputs, params, seed) to mean bus speed."""
 
@@ -153,15 +172,16 @@ def simulate(
     """
     cache = {} if cache is None else cache
     jobs = {}
+    eff = {key: params_for(params, key[1]) for key in scenarios}
     for key, sc in scenarios.items():
         for s in seeds:
-            rk = _run_key(sc, params, s)
+            rk = _run_key(sc, eff[key], s)
             if rk not in cache:
-                jobs[rk] = Scenario(sc.corridor_id, sc.label, sc.inputs, seed=s)
+                jobs[rk] = (Scenario(sc.corridor_id, sc.label, sc.inputs, seed=s), eff[key])
 
     def run(item):
-        rk, scn = item
-        return rk, adapter.run(scn, params).mean_bus_speed_mph
+        rk, (scn, p) = item
+        return rk, adapter.run(scn, p).mean_bus_speed_mph
 
     if workers > 1 and len(jobs) > 1:
         with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -169,7 +189,7 @@ def simulate(
     else:
         results = [run(item) for item in jobs.items()]
     cache.update(results)
-    return {key: fmean(cache[_run_key(sc, params, s)] for s in seeds) for key, sc in scenarios.items()}
+    return {key: fmean(cache[_run_key(sc, eff[key], s)] for s in seeds) for key, sc in scenarios.items()}
 
 
 def rmse(predicted: Mapping[Key, float], observed: Mapping[Key, float]) -> float:
