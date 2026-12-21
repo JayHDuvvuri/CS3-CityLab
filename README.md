@@ -121,18 +121,18 @@ backend; until the corridor SUMO model exists it exits with an error.
 Implemented and tested (without SUMO):
 
 - `SimulatorAdapter` interface and contract tests.
-- `SumoAdapter`: command construction, subprocess invocation, and
-  tripinfo parsing (distance-weighted bus speed).
+- `SumoAdapter`: SUMO input generation, command construction, subprocess
+  invocation, and tripinfo parsing (distance-weighted bus speed).
 - CSV loader with schema validation.
 - Grid-search calibration, post-period prediction, change comparison,
   JSON results output, and the command-line script.
 
 Stubbed / TODO:
 
-- `SumoAdapter._prepare_inputs` raises `NotImplementedError`. It needs to
-  map scenario inputs (e.g. bus-lane violation rate) and fitted parameters
-  (e.g. blockage duration, driver parameters, dwell time) onto SUMO objects
-  for a specific corridor network.
+- `SumoAdapter._prepare_inputs` writes a `.sumocfg`, a bus route file
+  (dwell as stop durations), and an additional file (bus stops and
+  bus-lane obstruction flows) from a JSON corridor spec. The generated
+  files have not been run through SUMO yet.
 - No SUMO network exists for any corridor yet.
 - Route speeds are combined with an unweighted mean; weighting by trips or
   bus-miles is TODO.

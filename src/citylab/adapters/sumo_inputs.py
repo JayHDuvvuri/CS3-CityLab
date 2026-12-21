@@ -1,0 +1,262 @@
+"""Corridor description and SUMO input file generation.
+
+This module only writes XML. It does not call SUMO, so it can be tested
+without SUMO installed. The generated files have not yet been run against a
+real corridor network.
+
+Per run, three files are written:
+
+- ``buses.rou.xml``: the bus vType, bus route, and a bus flow with one stop
+  per bus stop. Dwell time is the stop ``duration``. (Vehicle stops must sit
+  on the vehicle, so dwell lives in the route file, not the additional file.)
+- ``scenario.add.xml``: bus stop definitions and bus-lane obstructions.
+  Each obstruction is a short vehicle that departs at a blockage site, stops
+  in the bus lane for ``blockage_duration_s``, then leaves.
+- ``corridor.sumocfg``: ties the network, route files, additional file,
+  time window, and tripinfo output together.
+"""
+
+from __future__ import annotations
+
+import json
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Mapping
+
+from citylab.scenario import DWELL_INPUT, OBSTRUCTION_INPUT, Scenario
+
+BUS_VTYPE = "bus"
+BLOCKER_VTYPE = "bus_lane_blocker"
+
+# Fitted parameters the SUMO adapter understands. Anything else is rejected
+# so a typo in a calibration grid cannot be silently ignored.
+PARAM_BLOCKAGE_DURATION = "blockage_duration_s"
+PARAM_DWELL = DWELL_INPUT
+PARAM_BUS_SPEED_FACTOR = "bus_speed_factor"
+PARAM_BUS_SIGMA = "bus_sigma"
+SUPPORTED_PARAMS = frozenset({PARAM_BLOCKAGE_DURATION, PARAM_DWELL, PARAM_BUS_SPEED_FACTOR, PARAM_BUS_SIGMA})
+
+ROUTES_FILE = "buses.rou.xml"
+ADDITIONAL_FILE = "scenario.add.xml"
+CONFIG_FILE = "corridor.sumocfg"
+TRIPINFO_FILE = "tripinfo.xml"
+
+
+class SumoSpecError(ValueError):
+    """Corridor spec or scenario cannot be turned into SUMO inputs."""
+
+
+def split_lane_id(lane: str) -> tuple[str, int]:
+    """Split a SUMO lane id ``<edge>_<index>`` into edge id and lane index."""
+    edge, sep, idx = lane.rpartition("_")
+    if not sep or not edge or not idx.isdigit():
+        raise SumoSpecError(f"lane id must look like <edge>_<index>, got {lane!r}")
+    return edge, int(idx)
+
+
+@dataclass(frozen=True)
+class BusStopSpec:
+    id: str
+    lane: str
+    start_pos: float
+    end_pos: float
+
+
+@dataclass(frozen=True)
+class BlockageSite:
+    """A place in a bus lane where obstructions are placed. ``pos`` is metres from lane start."""
+
+    lane: str
+    pos: float
+
+
+@dataclass(frozen=True)
+class SumoCorridorSpec:
+    """Everything corridor-specific the SUMO adapter needs.
+
+    ``default_dwell_s`` has no default on purpose: dwell must come from a
+    scenario input, a fitted parameter, or an explicit corridor value.
+    ``blocker_vclass`` defaults to ``bus`` because that is the vehicle class a
+    bus-only lane is guaranteed to permit. Blockers use their own vType id,
+    so they are excluded from bus speed.
+    """
+
+    net_file: Path
+    bus_route_edges: tuple[str, ...]
+    bus_stops: tuple[BusStopSpec, ...]
+    blockage_sites: tuple[BlockageSite, ...]
+    bus_headway_s: float
+    begin_s: float = 0.0
+    end_s: float = 3600.0
+    background_route_files: tuple[Path, ...] = ()
+    default_dwell_s: float | None = None
+    blocker_vclass: str = "bus"
+    blocker_length_m: float = 6.5
+    extra: Mapping[str, object] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        if not self.bus_route_edges:
+            raise SumoSpecError("bus_route_edges is empty")
+        if self.bus_headway_s <= 0:
+            raise SumoSpecError("bus_headway_s must be positive")
+        if self.end_s <= self.begin_s:
+            raise SumoSpecError("end_s must be after begin_s")
+        for stop in self.bus_stops:
+            split_lane_id(stop.lane)
+            if not 0 <= stop.start_pos < stop.end_pos:
+                raise SumoSpecError(f"bus stop {stop.id!r}: need 0 <= start_pos < end_pos")
+        for site in self.blockage_sites:
+            split_lane_id(site.lane)
+            if site.pos < 0:
+                raise SumoSpecError(f"blockage site on {site.lane!r}: pos must be >= 0")
+
+    @classmethod
+    def from_json(cls, path: Path | str) -> "SumoCorridorSpec":
+        """Load a spec. Relative file paths are resolved against the JSON file's directory."""
+        path = Path(path)
+        try:
+            raw = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise SumoSpecError(f"cannot read SUMO corridor spec {path}: {exc}") from exc
+        base = path.parent
+
+        def resolve(p: str) -> Path:
+            q = Path(p)
+            return q if q.is_absolute() else base / q
+
+        try:
+            return cls(
+                net_file=resolve(raw["net_file"]),
+                bus_route_edges=tuple(raw["bus_route_edges"]),
+                bus_stops=tuple(BusStopSpec(**s) for s in raw.get("bus_stops", [])),
+                blockage_sites=tuple(BlockageSite(**s) for s in raw.get("blockage_sites", [])),
+                bus_headway_s=float(raw["bus_headway_s"]),
+                begin_s=float(raw.get("begin_s", 0.0)),
+                end_s=float(raw.get("end_s", 3600.0)),
+                background_route_files=tuple(resolve(p) for p in raw.get("background_route_files", [])),
+                default_dwell_s=raw.get("default_dwell_s"),
+                blocker_vclass=raw.get("blocker_vclass", "bus"),
+                blocker_length_m=float(raw.get("blocker_length_m", 6.5)),
+            )
+        except (KeyError, TypeError) as exc:
+            raise SumoSpecError(f"{path}: invalid SUMO corridor spec: {exc}") from exc
+
+
+def resolve_dwell(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping[str, float]) -> float:
+    """Dwell time: scenario input, else fitted parameter, else corridor default."""
+    for value in (scenario.inputs.get(DWELL_INPUT), params.get(PARAM_DWELL), spec.default_dwell_s):
+        if value is not None:
+            if value < 0:
+                raise SumoSpecError(f"dwell time must be >= 0, got {value}")
+            return float(value)
+    raise SumoSpecError(
+        f"no dwell time: set scenario input {DWELL_INPUT!r}, parameter {PARAM_DWELL!r}, or default_dwell_s"
+    )
+
+
+def _fmt(x: float) -> str:
+    return f"{x:.6g}"
+
+
+def _write(root: ET.Element, path: Path) -> Path:
+    ET.indent(root)
+    ET.ElementTree(root).write(path, encoding="UTF-8", xml_declaration=True)
+    return path
+
+
+def write_bus_routes(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping[str, float], path: Path) -> Path:
+    dwell = resolve_dwell(spec, scenario, params)
+    root = ET.Element("routes")
+    vtype = ET.SubElement(root, "vType", id=BUS_VTYPE, vClass="bus")
+    if PARAM_BUS_SPEED_FACTOR in params:
+        vtype.set("speedFactor", _fmt(params[PARAM_BUS_SPEED_FACTOR]))
+    if PARAM_BUS_SIGMA in params:
+        vtype.set("sigma", _fmt(params[PARAM_BUS_SIGMA]))
+    ET.SubElement(root, "route", id="bus_route", edges=" ".join(spec.bus_route_edges))
+    flow = ET.SubElement(
+        root, "flow", id="bus_flow", type=BUS_VTYPE, route="bus_route",
+        begin=_fmt(spec.begin_s), end=_fmt(spec.end_s), period=_fmt(spec.bus_headway_s),
+        departLane="best",
+    )
+    for stop in spec.bus_stops:
+        ET.SubElement(flow, "stop", busStop=stop.id, duration=_fmt(dwell))
+    return _write(root, path)
+
+
+def write_additional(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping[str, float], path: Path) -> Path:
+    """Bus stops plus obstruction flows.
+
+    The corridor-wide obstruction rate (events/hour) is split evenly across
+    blockage sites. Each site gets a flow with per-second departure
+    probability ``rate_per_site / 3600``, which approximates Poisson arrivals.
+    TODO: weight sites by observed violation locations once camera data
+    with locations is available.
+    """
+    root = ET.Element("additional")
+    for stop in spec.bus_stops:
+        ET.SubElement(
+            root, "busStop", id=stop.id, lane=stop.lane,
+            startPos=_fmt(stop.start_pos), endPos=_fmt(stop.end_pos),
+        )
+
+    rate = float(scenario.inputs.get(OBSTRUCTION_INPUT, 0.0))
+    if rate < 0:
+        raise SumoSpecError(f"{OBSTRUCTION_INPUT} must be >= 0, got {rate}")
+    if rate > 0:
+        if not spec.blockage_sites:
+            raise SumoSpecError("obstruction rate > 0 but the corridor spec has no blockage_sites")
+        if PARAM_BLOCKAGE_DURATION not in params:
+            raise SumoSpecError(f"obstruction rate > 0 needs parameter {PARAM_BLOCKAGE_DURATION!r}")
+        duration = params[PARAM_BLOCKAGE_DURATION]
+        if duration <= 0:
+            raise SumoSpecError(f"{PARAM_BLOCKAGE_DURATION} must be positive, got {duration}")
+        prob = rate / len(spec.blockage_sites) / 3600.0
+        if prob > 1:
+            raise SumoSpecError(f"obstruction rate {rate}/h is too high for {len(spec.blockage_sites)} site(s)")
+        ET.SubElement(
+            root, "vType", id=BLOCKER_VTYPE, vClass=spec.blocker_vclass,
+            length=_fmt(spec.blocker_length_m),
+        )
+        for i, site in enumerate(spec.blockage_sites):
+            edge, lane_idx = split_lane_id(site.lane)
+            front = site.pos + spec.blocker_length_m
+            ET.SubElement(root, "route", id=f"blocker_route_{i}", edges=edge)
+            flow = ET.SubElement(
+                root, "flow", id=f"blocker_{i}", type=BLOCKER_VTYPE, route=f"blocker_route_{i}",
+                begin=_fmt(spec.begin_s), end=_fmt(spec.end_s), probability=_fmt(prob),
+                departLane=str(lane_idx), departPos=_fmt(front), departSpeed="0",
+            )
+            ET.SubElement(
+                flow, "stop", lane=site.lane, startPos=_fmt(site.pos), endPos=_fmt(front),
+                duration=_fmt(duration), parking="false",
+            )
+    return _write(root, path)
+
+
+def write_config(spec: SumoCorridorSpec, routes: Path, additional: Path, tripinfo: Path, path: Path) -> Path:
+    root = ET.Element("configuration")
+    inp = ET.SubElement(root, "input")
+    ET.SubElement(inp, "net-file", value=str(Path(spec.net_file).resolve()))
+    route_files = [str(routes)] + [str(Path(p).resolve()) for p in spec.background_route_files]
+    ET.SubElement(inp, "route-files", value=",".join(route_files))
+    ET.SubElement(inp, "additional-files", value=str(additional))
+    t = ET.SubElement(root, "time")
+    ET.SubElement(t, "begin", value=_fmt(spec.begin_s))
+    ET.SubElement(t, "end", value=_fmt(spec.end_s))
+    out = ET.SubElement(root, "output")
+    ET.SubElement(out, "tripinfo-output", value=str(tripinfo))
+    return _write(root, path)
+
+
+def write_inputs(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping[str, float], run_dir: Path) -> Path:
+    """Write all SUMO inputs for one run into ``run_dir``; return the .sumocfg path."""
+    unknown = set(params) - SUPPORTED_PARAMS
+    if unknown:
+        raise SumoSpecError(f"unsupported SUMO parameters {sorted(unknown)}; supported: {sorted(SUPPORTED_PARAMS)}")
+    if not Path(spec.net_file).is_file():
+        raise SumoSpecError(f"SUMO network file not found: {spec.net_file}")
+    run_dir = Path(run_dir)
+    routes = write_bus_routes(spec, scenario, params, run_dir / ROUTES_FILE)
+    additional = write_additional(spec, scenario, params, run_dir / ADDITIONAL_FILE)
+    return write_config(spec, routes, additional, run_dir / TRIPINFO_FILE, run_dir / CONFIG_FILE)
