@@ -111,7 +111,7 @@ def test_parse_tripinfo_bad_file_raises(tmp_path):
 def test_build_command(tmp_path):
     a = SumoAdapter(spec=synthetic_sumo_spec(tmp_path))
     cmd = a.build_command(tmp_path / "c.sumocfg", tmp_path / "t.xml", seed=7)
-    assert cmd[0] == "sumo"
+    assert Path(cmd[0]).name == "sumo"
     assert cmd[cmd.index("-c") + 1] == str(tmp_path / "c.sumocfg")
     assert cmd[cmd.index("--tripinfo-output") + 1] == str(tmp_path / "t.xml")
     assert cmd[cmd.index("--seed") + 1] == "7"

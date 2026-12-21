@@ -80,10 +80,14 @@ Development:
 
 - `pytest`: test runner.
 
-External (not installed by pip, optional for tests):
+Optional development tool (not a runtime dependency):
 
-- SUMO (Eclipse SUMO): the first microsimulator backend. Tests do not
-  require it; SUMO calls are isolated in the adapter and mocked in tests.
+- SUMO (Eclipse SUMO), the first microsimulator backend. Install with
+  `.venv/bin/pip install eclipse-sumo`. `citylab.sumo_env` locates the
+  binaries and `SUMO_HOME` from the pip package; to export it for shell
+  tools, run `export SUMO_HOME="$(.venv/bin/python -m citylab.sumo_env)"`.
+  Unit tests do not need SUMO; tests that run real SUMO are skipped when
+  it is not installed. See [docs/sumo_network_build.md](docs/sumo_network_build.md).
 
 ## Running the ACE rediscovery test
 
