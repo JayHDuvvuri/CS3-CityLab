@@ -30,6 +30,8 @@ from citylab.scenario import (
     DWELL_INDEX_INPUT,
     DWELL_INPUT,
     HEADWAY_INPUT,
+    LOADING_DURATION_INPUT,
+    LOADING_RATE_INPUT,
     OBSTRUCTION_INPUT,
     Scenario,
 )
@@ -37,6 +39,8 @@ from citylab.scenario import (
 BUS_VTYPE = "bus"
 BLOCKER_VTYPE = "bus_lane_blocker"
 BACKGROUND_VTYPE = "background"
+LOADING_VTYPE = "loading_vehicle"
+DEFAULT_LOADING_DURATION_S = 600.0
 
 # Fitted parameters the SUMO adapter understands. Anything else is rejected
 # so a typo in a calibration grid cannot be silently ignored.
@@ -130,6 +134,9 @@ class SumoCorridorSpec:
     """Cross-street through paths (edge lists); each gets the cross-street volume."""
     additional_files: tuple[Path, ...] = ()
     """Extra SUMO additional files, e.g. coordinated signal offsets."""
+    loading_sites: tuple[BlockageSite, ...] = ()
+    """Sites of a proposed curb or loading change (see citylab.stress). Used by
+    the ``loading_events_per_hour`` input; empty means no proposal."""
     blockage_durations: tuple[tuple[float, float], ...] = ()
     """Observed blockage duration classes as (duration_s, share). Used when the
     ``blockage_duration_s`` parameter is not given; each site gets one
@@ -160,6 +167,10 @@ class SumoCorridorSpec:
                 raise SumoSpecError(f"blockage site on {site.lane!r}: pos must be >= 0")
             if not site.weight > 0:
                 raise SumoSpecError(f"blockage site on {site.lane!r}: weight must be > 0")
+        for site in self.loading_sites:
+            split_lane_id(site.lane)
+            if site.pos < 0 or not site.weight > 0:
+                raise SumoSpecError(f"loading site on {site.lane!r}: need pos >= 0 and weight > 0")
         if self.blockage_durations:
             total = sum(sh for _, sh in self.blockage_durations)
             if any(d <= 0 or sh <= 0 for d, sh in self.blockage_durations) or abs(total - 1.0) > 1e-6:
@@ -209,6 +220,7 @@ class SumoCorridorSpec:
                 background_route_edges=tuple(raw.get("background_route_edges", [])),
                 cross_routes=tuple(tuple(r) for r in raw.get("cross_routes", [])),
                 additional_files=tuple(resolve(p) for p in raw.get("additional_files", [])),
+                loading_sites=tuple(BlockageSite(**x) for x in raw.get("loading_sites", [])),
                 blockage_durations=tuple(
                     (float(c["duration_s"]), float(c["share"])) for c in raw.get("blockage_durations", [])
                 ),
@@ -348,7 +360,40 @@ def write_additional(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping
                     flow, "stop", lane=site.lane, startPos=_fmt(site.pos), endPos=_fmt(front),
                     duration=_fmt(duration), parking="false",
                 )
+    _write_loading(spec, scenario, root)
     return _write(root, path)
+
+
+def _write_loading(spec: SumoCorridorSpec, scenario: Scenario, root: ET.Element) -> None:
+    """Vehicles using a proposed curb or loading site: same mechanics as
+    obstructions (stand in the lane for the loading duration), separate
+    vType so they can be told apart in outputs."""
+    rate = float(scenario.inputs.get(LOADING_RATE_INPUT, 0.0))
+    if rate < 0:
+        raise SumoSpecError(f"{LOADING_RATE_INPUT} must be >= 0, got {rate}")
+    if rate == 0:
+        return
+    if not spec.loading_sites:
+        raise SumoSpecError(f"{LOADING_RATE_INPUT} > 0 but the spec has no loading_sites")
+    duration = float(scenario.inputs.get(LOADING_DURATION_INPUT, DEFAULT_LOADING_DURATION_S))
+    if duration <= 0:
+        raise SumoSpecError(f"{LOADING_DURATION_INPUT} must be positive, got {duration}")
+    total_w = sum(site.weight for site in spec.loading_sites)
+    ET.SubElement(root, "vType", id=LOADING_VTYPE, vClass=spec.blocker_vclass, length=_fmt(spec.blocker_length_m))
+    for i, site in enumerate(spec.loading_sites):
+        prob = rate * site.weight / total_w / 3600.0
+        if prob > 1:
+            raise SumoSpecError(f"loading rate {rate}/h is too high")
+        edge, lane_idx = split_lane_id(site.lane)
+        front = site.pos + spec.blocker_length_m
+        ET.SubElement(root, "route", id=f"loading_route_{i}", edges=edge)
+        flow = ET.SubElement(
+            root, "flow", id=f"loading_{i}", type=LOADING_VTYPE, route=f"loading_route_{i}",
+            begin=_fmt(spec.begin_s), end=_fmt(spec.end_s), probability=_fmt(prob),
+            departLane=str(lane_idx), departPos=_fmt(front), departSpeed="0",
+        )
+        ET.SubElement(flow, "stop", lane=site.lane, startPos=_fmt(site.pos), endPos=_fmt(front),
+                      duration=_fmt(duration), parking="false")
 
 
 def write_config(spec: SumoCorridorSpec, routes: Path, additional: Path, tripinfo: Path, path: Path) -> Path:

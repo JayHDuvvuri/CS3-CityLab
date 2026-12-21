@@ -288,3 +288,21 @@ def test_dwell_index_scales_dwell(tmp_path):
     assert resolve_dwell(spec, _scenario(dwell_index=1.2), {"bus_dwell_s": 50.0}) == pytest.approx(60.0)
     with pytest.raises(SumoSpecError, match="dwell_index"):
         resolve_dwell(spec, _scenario(dwell_index=0.0), {"bus_dwell_s": 50.0})
+
+
+def test_loading_sites_flows(tmp_path):
+    from citylab.adapters.sumo_inputs import LOADING_VTYPE, BlockageSite
+
+    run_dir, _ = _write(
+        tmp_path, _scenario(loading_events_per_hour=7.2, loading_duration_s=900.0), {"bus_dwell_s": 20.0},
+        loading_sites=(BlockageSite("e2_0", 150.0),),
+    )
+    root = ET.parse(run_dir / ADDITIONAL_FILE).getroot()
+    flows = [f for f in root.findall("flow") if f.get("type") == LOADING_VTYPE]
+    assert len(flows) == 1 and flows[0].get("probability") == "0.002"
+    assert flows[0].find("stop").get("duration") == "900"
+
+
+def test_loading_rate_needs_sites(tmp_path):
+    with pytest.raises(SumoSpecError, match="loading_sites"):
+        _write(tmp_path, _scenario(loading_events_per_hour=5.0), {"bus_dwell_s": 20.0})

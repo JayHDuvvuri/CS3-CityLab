@@ -109,3 +109,22 @@ def test_obstruction_slows_buses_when_passing_lane_has_traffic(tmp_path):
     free = adapter.run(Scenario("SYN", "f", {**inputs, "bus_lane_violations_per_hour": 0.0}, seed=1), PARAMS)
     blocked = adapter.run(Scenario("SYN", "b", {**inputs, "bus_lane_violations_per_hour": 30.0}, seed=1), PARAMS)
     assert blocked.mean_bus_speed_mph < free.mean_bus_speed_mph
+
+
+def test_stress_sweep_with_diagnostics_on_single_lane(tmp_path):
+    from citylab.stress import CurbChange, CurbSite, explain, find_thresholds, stress_sweep
+
+    spec = _spec(tmp_path, 1)
+    adapter = SumoAdapter(spec=spec, work_dir=tmp_path, diagnostics=True)
+    change = CurbChange("synthetic loading zone", "test", (CurbSite("e2_0", 300.0),), duration_s=300.0)
+    rows = stress_sweep(adapter, Scenario("SYN", "s", {"bus_lane_violations_per_hour": 0.0}), PARAMS, change,
+                        levels=(4, 12), seeds=(1, 2), workers=4)
+    assert [r.level for r in rows] == [0.0, 4.0, 12.0]
+    assert rows[-1].mean_speed_mph < rows[0].mean_speed_mph
+    diag = rows[-1].diagnostics
+    assert "e2" in diag["edges"] and diag["loading_edges"] == ["e2"]
+    (th,) = find_thresholds(rows)
+    out = explain(rows, th, change)
+    assert out["summary"]
+    if th.first_failing_level is not None:
+        assert out["chain"] and out["deltas"][0]["edge"] == "e2"
