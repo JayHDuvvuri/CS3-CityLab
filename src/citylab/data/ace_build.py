@@ -16,6 +16,10 @@ over total bus-hours, where bus-miles = road_distance x bus_trip_count and
 bus-hours = average_travel_time x bus_trip_count. The bus-hours are written
 as ``bus_hours`` so the loader combines routes the same way.
 
+Headway: weekday period-hours in the month x 3600 / total bus trips on the
+segment (M2 and M4 combined) in those hours. ``bus_trip_count`` in the segment
+datasets is a monthly total per (day of week, hour).
+
 Obstruction rate: violations whose previous bus stop lies on the test
 segment, during the period's hours on weekdays, divided by the number of
 weekday period-hours in the month (counting only days on or after the
@@ -114,6 +118,19 @@ def aggregate_segment_speeds(rows: Iterable[Mapping[str, str]], segment: Segment
     return {k: (v[0], v[1]) for k, v in acc.items() if v[1] > 0}
 
 
+def aggregate_trips(rows: Iterable[Mapping[str, str]], segment: SegmentDef) -> dict[tuple[str, str], float]:
+    """(month, period) -> total bus trips on the segment, all segment routes combined."""
+    out: dict[tuple[str, str], float] = defaultdict(float)
+    for r in rows:
+        if (r["timepoint_stop_id"], r["next_timepoint_stop_id"]) not in segment.timepoint_pairs.get(r["route_id"], ()):
+            continue
+        period = period_of(r["day_of_week"], int(r["hour_of_day"]))
+        if period is None:
+            continue
+        out[(month_key(int(r["year"]), int(r["month"])), period)] += float(r["bus_trip_count"] or 0)
+    return dict(out)
+
+
 def _parse_ts(s: str) -> datetime:
     return datetime.fromisoformat(s.replace("Z", "")[:19])
 
@@ -192,6 +209,7 @@ __all__ = [
     "SegmentDef",
     "ViolationFilter",
     "aggregate_segment_speeds",
+    "aggregate_trips",
     "count_in_window",
     "count_violations",
     "input_name_for_type",

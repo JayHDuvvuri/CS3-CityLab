@@ -12,6 +12,9 @@ OBSTRUCTION_INPUT = "bus_lane_violations_per_hour"
 DWELL_INPUT = "bus_dwell_s"
 """Mean bus dwell time per stop, in seconds."""
 
+HEADWAY_INPUT = "bus_headway_s"
+"""Observed mean headway of the modeled bus routes combined, in seconds."""
+
 
 @dataclass(frozen=True)
 class Scenario:

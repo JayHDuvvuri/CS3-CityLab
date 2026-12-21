@@ -32,6 +32,7 @@ from citylab.data.ace_build import (
     SegmentDef,
     ViolationFilter,
     aggregate_segment_speeds,
+    aggregate_trips,
     count_in_window,
     count_violations,
     input_name_for_type,
@@ -40,6 +41,7 @@ from citylab.data.ace_build import (
     write_csv,
 )
 from citylab.data.loader import _load_corridors
+from citylab.scenario import HEADWAY_INPUT
 
 TEMPLATE = Path("tests/fixtures/ace_m2_m4_template.csv")
 
@@ -109,14 +111,24 @@ def main(argv: list[str] | None = None) -> int:
         speed_rows,
     )
 
-    # scenario_inputs.csv: months from camera start onward
+    # scenario_inputs.csv: headway for every month with speeds; obstruction
+    # rates for months from the camera start onward
+    trips = aggregate_trips(seg_rows, SEGMENT)
+    input_rows = []
+    for m in sorted({m for _, m, _ in agg}):
+        hours = month_period_hours(m)
+        for period in ("peak", "off_peak"):
+            n = trips.get((m, period), 0.0)
+            if n > 0 and hours[period] > 0:
+                input_rows.append([corridor.corridor_id, m, period, HEADWAY_INPUT,
+                                   f"{hours[period] * 3600.0 / n:.1f}",
+                                   seg_src[m[:4]] + f"; {n:.0f} M2+M4 trips over {hours[period]} weekday {period} hours"])
     viol = list(_read(args.raw / files["kh8p-hcbm"]["file"]))
     totals, by_type = count_violations(viol, SEGMENT, flt)
     types = sorted({t for _, _, t in by_type})
     cam = corridor.camera_start
     first_month = f"{cam.year:04d}-{cam.month:02d}"
     months = sorted({m for _, m, _ in agg if m >= first_month})
-    input_rows = []
     for m in months:
         hours = month_period_hours(m, not_before=cam if m == first_month else None)
         for period in ("peak", "off_peak"):

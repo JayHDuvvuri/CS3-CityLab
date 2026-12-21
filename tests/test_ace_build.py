@@ -96,3 +96,10 @@ def test_count_violations_filters():
 def test_count_in_window():
     rows = [viol(ts="2025-05-19T08:00:00.000"), viol(ts="2025-07-18T08:00:00.000"), viol(ts="2025-07-17T11:00:00.000")]
     assert count_in_window(rows, SEG, ViolationFilter(), date(2025, 5, 19), date(2025, 7, 18)) == {"peak": 1, "off_peak": 1}
+
+
+def test_aggregate_trips_combines_routes():
+    from citylab.data.ace_build import aggregate_trips
+
+    rows = [seg_row(trips=10), seg_row(route="R2", nxt="C", trips=5), seg_row(hour=12, trips=3), seg_row(nxt="Z", trips=99)]
+    assert aggregate_trips(rows, SEG) == {("2024-03", "peak"): 15.0, ("2024-03", "off_peak"): 3.0}

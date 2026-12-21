@@ -46,15 +46,16 @@ resolved against the JSON file's directory.
 | `bus_stops`              | list of objects   | no       | `{id, lane, start_pos, end_pos}`; lane ids are `<edge>_<index>`. |
 | `blockage_sites`         | list of objects   | no       | `{lane, pos}`; where bus-lane obstructions are placed. Required if any obstruction rate is above 0. |
 | `bus_headway_s`          | float             | yes      | Seconds between bus departures. |
-| `begin_s`, `end_s`       | float             | no       | Simulated window, default 0 to 3600. |
+| `begin_s`, `end_s`       | float             | no       | Departure window for buses and obstructions, default 0 to 3600. |
+| `drain_s`                | float             | no       | Extra simulated seconds after `end_s` with no new departures, so late buses finish. Default 0. |
 | `background_route_files` | list of paths     | no       | General traffic demand. |
 | `default_dwell_s`        | float             | no       | Used only if neither a `bus_dwell_s` scenario input nor a fitted `bus_dwell_s` parameter is given. |
 | `blocker_vclass`         | string            | no       | vClass of obstruction vehicles, default `bus` (permitted on bus lanes). |
 | `blocker_length_m`       | float             | no       | Obstruction vehicle length, default 6.5. |
 
 Scenario inputs read by the SUMO adapter: `bus_lane_violations_per_hour`
-(obstruction events per hour, split evenly across blockage sites) and
-`bus_dwell_s`. Fitted parameters it accepts: `blockage_duration_s`,
+(obstruction events per hour, split evenly across blockage sites),
+`bus_dwell_s`, and `bus_headway_s` (overrides the spec's `bus_headway_s`). Fitted parameters it accepts: `blockage_duration_s`,
 `bus_dwell_s`, `bus_speed_factor`, `bus_sigma`. Other parameter names are
 rejected.
 
