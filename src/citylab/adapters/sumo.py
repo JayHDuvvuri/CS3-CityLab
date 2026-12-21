@@ -3,7 +3,8 @@
 All interaction with SUMO goes through three methods so that tests can run
 without SUMO installed:
 
-- ``_prepare_inputs``: write scenario-specific SUMO input files (TODO).
+- ``_prepare_inputs``: write scenario-specific SUMO input files
+  (see ``sumo_inputs``).
 - ``_invoke``: run the SUMO binary as a subprocess.
 - ``parse_tripinfo``: read SUMO's tripinfo XML output.
 """
@@ -18,6 +19,7 @@ from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
 from citylab.adapters.base import SimulatorAdapter, SimulatorError, SimulatorUnavailableError
+from citylab.adapters.sumo_inputs import BUS_VTYPE, TRIPINFO_FILE, SumoCorridorSpec, write_inputs
 from citylab.scenario import Scenario, SimulationResult
 
 MPS_TO_MPH = 3600.0 / 1609.344
@@ -60,72 +62,57 @@ def parse_tripinfo(path: Path, bus_vtypes: Iterable[str]) -> SimulationResult:
 class SumoAdapter(SimulatorAdapter):
     """Runs a corridor scenario in SUMO and reports bus speed.
 
-    ``sumo_config`` points at a prepared ``.sumocfg`` for the corridor
-    (network, bus routes, background demand). Building that network for a
-    real ACE corridor is outside this package and is still TODO.
+    ``spec`` describes the corridor network, bus service, and blockage sites
+    (see ``sumo_inputs.SumoCorridorSpec``). For each run the adapter writes a
+    fresh .sumocfg, bus route file, and additional file into a temporary run
+    directory, so runs never share mutable state.
     """
 
     name = "sumo"
 
     def __init__(
         self,
-        sumo_config: Path | None = None,
+        spec: SumoCorridorSpec | None = None,
         sumo_binary: str = "sumo",
-        bus_vtypes: Sequence[str] = ("bus",),
+        bus_vtypes: Sequence[str] = (BUS_VTYPE,),
         work_dir: Path | None = None,
         timeout_s: float = 3600.0,
     ) -> None:
-        self.sumo_config = Path(sumo_config) if sumo_config else None
+        self.spec = spec
         self.sumo_binary = sumo_binary
         self.bus_vtypes = tuple(bus_vtypes)
         self.work_dir = Path(work_dir) if work_dir else None
         self.timeout_s = timeout_s
 
     def is_available(self) -> bool:
-        return shutil.which(self.sumo_binary) is not None and self.sumo_config is not None
+        return shutil.which(self.sumo_binary) is not None and self.spec is not None
 
     def run(self, scenario: Scenario, params: Mapping[str, float]) -> SimulationResult:
         if not self.is_available():
             raise SimulatorUnavailableError(
-                f"SUMO not available (binary={self.sumo_binary!r}, config={self.sumo_config})"
+                f"SUMO not available (binary={self.sumo_binary!r}, spec={'set' if self.spec else 'missing'})"
             )
         run_dir = Path(tempfile.mkdtemp(prefix="citylab_sumo_", dir=self.work_dir))
-        additional = self._prepare_inputs(scenario, params, run_dir)
-        tripinfo = run_dir / "tripinfo.xml"
-        cmd = self.build_command(additional, tripinfo, scenario.seed)
-        self._invoke(cmd)
+        config = self._prepare_inputs(scenario, params, run_dir)
+        tripinfo = run_dir / TRIPINFO_FILE
+        self._invoke(self.build_command(config, tripinfo, scenario.seed))
         return self.check_result(parse_tripinfo(tripinfo, self.bus_vtypes))
 
-    def build_command(
-        self, additional_files: Sequence[Path], tripinfo_out: Path, seed: int
-    ) -> list[str]:
-        cmd = [
+    def build_command(self, config: Path, tripinfo_out: Path, seed: int) -> list[str]:
+        return [
             self.sumo_binary,
-            "-c", str(self.sumo_config),
+            "-c", str(config),
             "--tripinfo-output", str(tripinfo_out),
             "--seed", str(seed),
             "--no-step-log", "true",
             "--no-warnings", "true",
         ]
-        if additional_files:
-            cmd += ["--additional-files", ",".join(str(p) for p in additional_files)]
-        return cmd
 
-    def _prepare_inputs(
-        self, scenario: Scenario, params: Mapping[str, float], run_dir: Path
-    ) -> list[Path]:
-        """Write SUMO additional files encoding the scenario and parameters.
-
-        TODO: map scenario inputs and fitted parameters onto SUMO objects for
-        the chosen corridor, e.g.
-          - bus-lane blockages as stops/parking on bus-lane edges, with
-            frequency from the observed violation rate and duration from a
-            fitted parameter;
-          - driver/vehicle parameters (speedFactor, sigma) via vType overrides;
-          - bus dwell times at stops.
-        This depends on the corridor network, which does not exist yet.
-        """
-        raise NotImplementedError("SUMO scenario generation is not implemented yet (TODO)")
+    def _prepare_inputs(self, scenario: Scenario, params: Mapping[str, float], run_dir: Path) -> Path:
+        """Write .sumocfg, bus routes, and scenario additional file; return the .sumocfg path."""
+        if self.spec is None:
+            raise SimulatorUnavailableError("no SUMO corridor spec configured")
+        return write_inputs(self.spec, scenario, params, run_dir)
 
     def _invoke(self, cmd: Sequence[str]) -> None:
         try:

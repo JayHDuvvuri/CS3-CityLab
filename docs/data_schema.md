@@ -22,7 +22,7 @@ One row per corridor.
 | `route_ids`         | `;`-separated strings | yes      | Bus routes whose speeds describe this corridor. |
 | `camera_start`      | date `YYYY-MM-DD`     | no       | Date cameras began operating (warning period start). Defaults to `enforcement_start`. |
 | `enforcement_start` | date `YYYY-MM-DD`     | yes      | Date fines began. Must be on or after `camera_start`. |
-| `sumo_config`       | path                  | no       | `.sumocfg` for this corridor's SUMO model. |
+| `sumo_config`       | path                  | no       | JSON SUMO corridor spec (see below). The adapter generates the `.sumocfg` per run. |
 | `source`            | string                | yes      | Citation for the dates and route list. |
 
 ### Pre / post classification
@@ -33,6 +33,30 @@ Each observation month is classified relative to the corridor dates:
 - **post**: the whole month is on or after `enforcement_start`.
 - **transition**: everything else, including the warning period. Transition
   months are loaded but not used for calibration or evaluation.
+
+### SUMO corridor spec (JSON)
+
+Read by `citylab.adapters.SumoCorridorSpec.from_json`. Relative paths are
+resolved against the JSON file's directory.
+
+| key                      | type              | required | notes |
+|--------------------------|-------------------|----------|-------|
+| `net_file`               | path              | yes      | SUMO `.net.xml` for the corridor. |
+| `bus_route_edges`        | list of edge ids  | yes      | Bus path in travel order. |
+| `bus_stops`              | list of objects   | no       | `{id, lane, start_pos, end_pos}`; lane ids are `<edge>_<index>`. |
+| `blockage_sites`         | list of objects   | no       | `{lane, pos}`; where bus-lane obstructions are placed. Required if any obstruction rate is above 0. |
+| `bus_headway_s`          | float             | yes      | Seconds between bus departures. |
+| `begin_s`, `end_s`       | float             | no       | Simulated window, default 0 to 3600. |
+| `background_route_files` | list of paths     | no       | General traffic demand. |
+| `default_dwell_s`        | float             | no       | Used only if neither a `bus_dwell_s` scenario input nor a fitted `bus_dwell_s` parameter is given. |
+| `blocker_vclass`         | string            | no       | vClass of obstruction vehicles, default `bus` (permitted on bus lanes). |
+| `blocker_length_m`       | float             | no       | Obstruction vehicle length, default 6.5. |
+
+Scenario inputs read by the SUMO adapter: `bus_lane_violations_per_hour`
+(obstruction events per hour, split evenly across blockage sites) and
+`bus_dwell_s`. Fitted parameters it accepts: `blockage_duration_s`,
+`bus_dwell_s`, `bus_speed_factor`, `bus_sigma`. Other parameter names are
+rejected.
 
 ## bus_speeds.csv
 

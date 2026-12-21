@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from typing import Callable, Sequence
 
-from citylab.adapters import SimulatorAdapter, SimulatorError, SumoAdapter
+from citylab.adapters import SimulatorAdapter, SimulatorError, SumoAdapter, SumoCorridorSpec, SumoSpecError
 from citylab.data import Corridor, DataValidationError, load_corridor_dataset
 from citylab.evaluation import format_summary, run_evaluation, write_report
 
@@ -15,7 +15,8 @@ AdapterFactory = Callable[[Corridor, argparse.Namespace], SimulatorAdapter]
 
 
 def _sumo_factory(corridor: Corridor, args: argparse.Namespace) -> SimulatorAdapter:
-    return SumoAdapter(sumo_config=corridor.sumo_config, sumo_binary=args.sumo_binary)
+    spec = SumoCorridorSpec.from_json(corridor.sumo_config) if corridor.sumo_config else None
+    return SumoAdapter(spec=spec, sumo_binary=args.sumo_binary)
 
 
 def parse_param(spec: str) -> tuple[str, list[float]]:
@@ -57,7 +58,7 @@ def main(argv: Sequence[str] | None = None, adapter_factory: AdapterFactory = _s
         ds = load_corridor_dataset(args.data_dir, args.corridor)
         adapter = adapter_factory(ds.corridor, args)
         report = run_evaluation(adapter, ds, space, seeds=range(args.seeds))
-    except (DataValidationError, SimulatorError, NotImplementedError) as exc:
+    except (DataValidationError, SimulatorError, SumoSpecError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     write_report(report, out)

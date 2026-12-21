@@ -33,3 +33,26 @@ class FakeAdapter(SimulatorAdapter):
         v = scenario.inputs.get("bus_lane_violations_per_hour", 0.0)
         speed = params["free_speed_mph"] / (1.0 + v * params["blockage_delay_s"] / 3600.0)
         return self.check_result(SimulationResult(mean_bus_speed_mph=speed, n_bus_trips=10))
+
+
+def synthetic_sumo_spec(tmp_path, **overrides):
+    """A SumoCorridorSpec for a made-up two-edge corridor.
+
+    SYNTHETIC: edge ids, positions, and headway are invented for tests. The
+    network file is an empty placeholder; it is never loaded by SUMO in tests.
+    """
+    from citylab.adapters.sumo_inputs import BlockageSite, BusStopSpec, SumoCorridorSpec
+
+    net = tmp_path / "synthetic.net.xml"
+    net.write_text("<net/>\n")
+    kwargs = dict(
+        net_file=net,
+        bus_route_edges=("e1", "e2"),
+        bus_stops=(BusStopSpec("stop_a", "e1_0", 50.0, 70.0), BusStopSpec("stop_b", "e2_0", 30.0, 50.0)),
+        blockage_sites=(BlockageSite("e1_0", 120.0), BlockageSite("e2_0", 90.0)),
+        bus_headway_s=300.0,
+        begin_s=0.0,
+        end_s=3600.0,
+    )
+    kwargs.update(overrides)
+    return SumoCorridorSpec(**kwargs)

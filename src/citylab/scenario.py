@@ -5,6 +5,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Mapping
 
+# Scenario input names shared by the data files, calibration, and adapters.
+OBSTRUCTION_INPUT = "bus_lane_violations_per_hour"
+"""Corridor-wide bus-lane obstruction events per hour."""
+
+DWELL_INPUT = "bus_dwell_s"
+"""Mean bus dwell time per stop, in seconds."""
+
 
 @dataclass(frozen=True)
 class Scenario:

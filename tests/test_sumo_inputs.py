@@ -1,0 +1,175 @@
+"""SUMO input generation. These tests inspect XML only; SUMO is not run."""
+
+from __future__ import annotations
+
+import json
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+import pytest
+
+from citylab.adapters import SumoAdapter
+from citylab.adapters.sumo_inputs import (
+    ADDITIONAL_FILE,
+    BLOCKER_VTYPE,
+    CONFIG_FILE,
+    ROUTES_FILE,
+    SumoCorridorSpec,
+    SumoSpecError,
+    resolve_dwell,
+    split_lane_id,
+    write_inputs,
+)
+from citylab.scenario import Scenario
+
+from fakes import synthetic_sumo_spec
+
+PARAMS = {"blockage_duration_s": 45.0, "bus_dwell_s": 20.0}
+
+
+def _scenario(**inputs) -> Scenario:
+    return Scenario("SYN-1", "pre:2023-01:peak", inputs, seed=3)
+
+
+def _write(tmp_path, scenario, params=PARAMS, **spec_overrides):
+    spec = synthetic_sumo_spec(tmp_path, **spec_overrides)
+    run_dir = tmp_path / "run"
+    run_dir.mkdir()
+    cfg = write_inputs(spec, scenario, params, run_dir)
+    return run_dir, cfg
+
+
+def test_writes_config_routes_and_additional(tmp_path):
+    run_dir, cfg = _write(tmp_path, _scenario(bus_lane_violations_per_hour=36.0))
+    assert cfg == run_dir / CONFIG_FILE
+
+    conf = ET.parse(cfg).getroot()
+    assert conf.find("input/net-file").get("value") == str((tmp_path / "synthetic.net.xml").resolve())
+    assert conf.find("input/route-files").get("value") == str(run_dir / ROUTES_FILE)
+    assert conf.find("input/additional-files").get("value") == str(run_dir / ADDITIONAL_FILE)
+    assert conf.find("time/end").get("value") == "3600"
+    assert conf.find("output/tripinfo-output").get("value") == str(run_dir / "tripinfo.xml")
+
+
+def test_bus_route_file(tmp_path):
+    run_dir, _ = _write(tmp_path, _scenario(), {"bus_dwell_s": 25.0, "bus_speed_factor": 0.9, "bus_sigma": 0.3})
+    routes = ET.parse(run_dir / ROUTES_FILE).getroot()
+    vtype = routes.find("vType")
+    assert (vtype.get("id"), vtype.get("vClass")) == ("bus", "bus")
+    assert vtype.get("speedFactor") == "0.9" and vtype.get("sigma") == "0.3"
+    assert routes.find("route").get("edges") == "e1 e2"
+    flow = routes.find("flow")
+    assert flow.get("period") == "300"
+    stops = flow.findall("stop")
+    assert [s.get("busStop") for s in stops] == ["stop_a", "stop_b"]
+    assert {s.get("duration") for s in stops} == {"25"}
+
+
+def test_additional_bus_stops_and_obstructions(tmp_path):
+    run_dir, _ = _write(tmp_path, _scenario(bus_lane_violations_per_hour=36.0))
+    add = ET.parse(run_dir / ADDITIONAL_FILE).getroot()
+    assert [b.get("id") for b in add.findall("busStop")] == ["stop_a", "stop_b"]
+    assert add.find("vType").get("id") == BLOCKER_VTYPE
+    flows = add.findall("flow")
+    assert len(flows) == 2
+    # 36/h split over 2 sites = 18/h per site = 0.005 per second
+    assert {f.get("probability") for f in flows} == {"0.005"}
+    first = flows[0]
+    assert first.get("departLane") == "0"
+    stop = first.find("stop")
+    assert stop.get("lane") == "e1_0"
+    assert stop.get("startPos") == "120"
+    assert stop.get("duration") == "45"
+    assert stop.get("parking") == "false"
+
+
+def test_zero_obstruction_writes_no_blockers(tmp_path):
+    run_dir, _ = _write(tmp_path, _scenario(bus_lane_violations_per_hour=0.0), {"bus_dwell_s": 20.0})
+    add = ET.parse(run_dir / ADDITIONAL_FILE).getroot()
+    assert add.findall("flow") == []
+    assert add.findall("vType") == []
+
+
+def test_dwell_resolution_order(tmp_path):
+    spec = synthetic_sumo_spec(tmp_path, default_dwell_s=15.0)
+    assert resolve_dwell(spec, _scenario(bus_dwell_s=30.0), {"bus_dwell_s": 20.0}) == 30.0
+    assert resolve_dwell(spec, _scenario(), {"bus_dwell_s": 20.0}) == 20.0
+    assert resolve_dwell(spec, _scenario(), {}) == 15.0
+    with pytest.raises(SumoSpecError, match="no dwell time"):
+        resolve_dwell(synthetic_sumo_spec(tmp_path), _scenario(), {})
+
+
+@pytest.mark.parametrize(
+    "inputs,params,overrides,match",
+    [
+        ({"bus_lane_violations_per_hour": 10.0}, {"bus_dwell_s": 20.0}, {}, "blockage_duration_s"),
+        ({"bus_lane_violations_per_hour": 10.0}, PARAMS, {"blockage_sites": ()}, "no blockage_sites"),
+        ({"bus_lane_violations_per_hour": -1.0}, PARAMS, {}, ">= 0"),
+        ({"bus_lane_violations_per_hour": 1e7}, PARAMS, {}, "too high"),
+        ({}, {**PARAMS, "free_speed_mph": 10.0}, {}, "unsupported"),
+    ],
+)
+def test_invalid_scenarios(tmp_path, inputs, params, overrides, match):
+    with pytest.raises(SumoSpecError, match=match):
+        _write(tmp_path, _scenario(**inputs), params, **overrides)
+
+
+def test_missing_net_file(tmp_path):
+    spec = synthetic_sumo_spec(tmp_path, net_file=tmp_path / "missing.net.xml")
+    with pytest.raises(SumoSpecError, match="not found"):
+        write_inputs(spec, _scenario(), PARAMS, tmp_path)
+
+
+@pytest.mark.parametrize(
+    "overrides,match",
+    [
+        ({"bus_route_edges": ()}, "bus_route_edges"),
+        ({"bus_headway_s": 0.0}, "headway"),
+        ({"end_s": 0.0}, "end_s"),
+    ],
+)
+def test_spec_validation(tmp_path, overrides, match):
+    with pytest.raises(SumoSpecError, match=match):
+        synthetic_sumo_spec(tmp_path, **overrides)
+
+
+def test_split_lane_id():
+    assert split_lane_id("edge_12_3") == ("edge_12", 3)
+    for bad in ("edge", "edge_x", "_0"):
+        with pytest.raises(SumoSpecError):
+            split_lane_id(bad)
+
+
+def test_spec_from_json_resolves_relative_paths(tmp_path):
+    (tmp_path / "net.xml").write_text("<net/>")
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps({
+        "net_file": "net.xml",
+        "bus_route_edges": ["a", "b"],
+        "bus_stops": [{"id": "s1", "lane": "a_0", "start_pos": 1, "end_pos": 20}],
+        "blockage_sites": [{"lane": "a_0", "pos": 40}],
+        "bus_headway_s": 600,
+        "background_route_files": ["bg.rou.xml"],
+    }))
+    spec = SumoCorridorSpec.from_json(path)
+    assert spec.net_file == tmp_path / "net.xml"
+    assert spec.background_route_files == (tmp_path / "bg.rou.xml",)
+    assert spec.default_dwell_s is None
+
+
+def test_spec_from_json_errors(tmp_path):
+    path = tmp_path / "spec.json"
+    path.write_text(json.dumps({"bus_route_edges": ["a"]}))
+    with pytest.raises(SumoSpecError, match="invalid"):
+        SumoCorridorSpec.from_json(path)
+    with pytest.raises(SumoSpecError, match="cannot read"):
+        SumoCorridorSpec.from_json(tmp_path / "nope.json")
+
+
+def test_adapter_prepare_inputs_writes_into_run_dir(tmp_path):
+    adapter = SumoAdapter(spec=synthetic_sumo_spec(tmp_path))
+    run_dir = tmp_path / "r"
+    run_dir.mkdir()
+    cfg = adapter._prepare_inputs(_scenario(bus_lane_violations_per_hour=5.0), PARAMS, run_dir)
+    assert sorted(p.name for p in run_dir.iterdir()) == sorted([CONFIG_FILE, ROUTES_FILE, ADDITIONAL_FILE])
+    assert cfg.parent == run_dir
