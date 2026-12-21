@@ -89,185 +89,185 @@ M2_N_01,2025-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt down
 M2_N_01,2025-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
 M2_N_01,2025-12,peak,dwell_index,0.8959,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_01,2025-12,peak,bus_lane_violations_per_hour,0.5000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday peak hours
-M2_N_02,2024-08,off_peak,bus_headway_s,9317.6,data.ny.gov 58t6-89vi downloaded 2026-12-21; 51 trips
+M2_N_02,2024-08,off_peak,bus_headway_s,893.2,data.ny.gov 58t6-89vi downloaded 2026-12-21; 532 trips
 M2_N_02,2024-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2024-08,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2024-08,off_peak,dwell_index,5.3748,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
-M2_N_02,2024-08,peak,bus_headway_s,7790.2,data.ny.gov 58t6-89vi downloaded 2026-12-21; 61 trips
+M2_N_02,2024-08,off_peak,dwell_index,1.0023,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2024-08,peak,bus_headway_s,749.5,data.ny.gov 58t6-89vi downloaded 2026-12-21; 634 trips
 M2_N_02,2024-08,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2024-08,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2024-08,peak,dwell_index,5.1423,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2024-08,peak,dwell_index,0.9244,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2024-09,off_peak,bus_headway_s,833.8,data.ny.gov 58t6-89vi downloaded 2026-12-21; 544 trips
 M2_N_02,2024-09,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2024-09,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2024-09,off_peak,dwell_index,0.5186,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2024-09,off_peak,dwell_index,1.0089,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2024-09,peak,bus_headway_s,723.4,data.ny.gov 58t6-89vi downloaded 2026-12-21; 627 trips
 M2_N_02,2024-09,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2024-09,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2024-09,peak,dwell_index,0.5691,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2024-09,peak,dwell_index,1.0633,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2024-10,off_peak,bus_headway_s,803.9,data.ny.gov 58t6-89vi downloaded 2026-12-21; 618 trips
 M2_N_02,2024-10,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2024-10,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2024-10,off_peak,dwell_index,0.5216,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2024-10,off_peak,dwell_index,1.0147,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2024-10,peak,bus_headway_s,687.1,data.ny.gov 58t6-89vi downloaded 2026-12-21; 723 trips
 M2_N_02,2024-10,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2024-10,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2024-10,peak,dwell_index,0.5692,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2024-10,peak,dwell_index,1.0634,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2024-11,off_peak,bus_headway_s,823.2,data.ny.gov 58t6-89vi downloaded 2026-12-21; 551 trips
 M2_N_02,2024-11,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2024-11,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2024-11,off_peak,dwell_index,0.4864,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2024-11,off_peak,dwell_index,0.9462,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2024-11,peak,bus_headway_s,692.5,data.ny.gov 58t6-89vi downloaded 2026-12-21; 655 trips
 M2_N_02,2024-11,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2024-11,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2024-11,peak,dwell_index,0.5048,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2024-11,peak,dwell_index,0.9431,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2024-12,off_peak,bus_headway_s,903.4,data.ny.gov 58t6-89vi downloaded 2026-12-21; 526 trips
 M2_N_02,2024-12,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2024-12,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2024-12,off_peak,dwell_index,0.5365,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2024-12,off_peak,dwell_index,1.0438,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2024-12,peak,bus_headway_s,790.7,data.ny.gov 58t6-89vi downloaded 2026-12-21; 601 trips
 M2_N_02,2024-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2024-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2024-12,peak,dwell_index,0.5333,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2024-12,peak,dwell_index,0.9964,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2025-08,off_peak,bus_headway_s,797.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 569 trips
 M2_N_02,2025-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2025-08,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2025-08,off_peak,dwell_index,0.5138,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2025-08,off_peak,dwell_index,0.9996,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2025-08,off_peak,bus_lane_violations_per_hour,1.6825,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 126 weekday off_peak hours
 M2_N_02,2025-08,peak,bus_headway_s,680.1,data.ny.gov kufs-yh3x downloaded 2026-12-21; 667 trips
 M2_N_02,2025-08,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2025-08,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2025-08,peak,dwell_index,0.4942,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2025-08,peak,dwell_index,0.9234,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2025-08,peak,bus_lane_violations_per_hour,1.0317,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 126 weekday peak hours
 M2_N_02,2025-09,off_peak,bus_headway_s,867.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 548 trips
 M2_N_02,2025-09,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2025-09,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2025-09,off_peak,dwell_index,0.5666,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2025-09,off_peak,dwell_index,1.1023,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2025-09,off_peak,bus_lane_violations_per_hour,1.1894,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 132 weekday off_peak hours
 M2_N_02,2025-09,peak,bus_headway_s,770.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 617 trips
 M2_N_02,2025-09,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2025-09,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2025-09,peak,dwell_index,0.6337,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2025-09,peak,dwell_index,1.1840,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2025-09,peak,bus_lane_violations_per_hour,1.0076,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 132 weekday peak hours
 M2_N_02,2025-10,off_peak,bus_headway_s,853.6,data.ny.gov kufs-yh3x downloaded 2026-12-21; 582 trips
 M2_N_02,2025-10,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2025-10,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2025-10,off_peak,dwell_index,0.5460,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2025-10,off_peak,dwell_index,1.0621,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2025-10,off_peak,bus_lane_violations_per_hour,1.2174,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday off_peak hours
 M2_N_02,2025-10,peak,bus_headway_s,727.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 683 trips
 M2_N_02,2025-10,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2025-10,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2025-10,peak,dwell_index,0.5901,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2025-10,peak,dwell_index,1.1025,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2025-10,peak,bus_lane_violations_per_hour,0.8043,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday peak hours
 M2_N_02,2025-11,off_peak,bus_headway_s,797.0,data.ny.gov kufs-yh3x downloaded 2026-12-21; 542 trips
 M2_N_02,2025-11,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2025-11,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2025-11,off_peak,dwell_index,0.4786,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2025-11,off_peak,dwell_index,0.9310,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2025-11,off_peak,bus_lane_violations_per_hour,1.1917,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 120 weekday off_peak hours
 M2_N_02,2025-11,peak,bus_headway_s,682.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 633 trips
 M2_N_02,2025-11,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2025-11,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2025-11,peak,dwell_index,0.4967,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2025-11,peak,dwell_index,0.9281,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2025-11,peak,bus_lane_violations_per_hour,0.5583,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 120 weekday peak hours
 M2_N_02,2025-12,off_peak,bus_headway_s,825.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 602 trips
 M2_N_02,2025-12,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2025-12,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2025-12,off_peak,dwell_index,0.4570,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2025-12,off_peak,dwell_index,0.8890,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2025-12,off_peak,bus_lane_violations_per_hour,0.8551,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday off_peak hours
 M2_N_02,2025-12,peak,bus_headway_s,721.0,data.ny.gov kufs-yh3x downloaded 2026-12-21; 689 trips
 M2_N_02,2025-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_02,2025-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_02,2025-12,peak,dwell_index,0.4665,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_02,2025-12,peak,dwell_index,0.8715,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_02,2025-12,peak,bus_lane_violations_per_hour,0.5797,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday peak hours
-M2_N_03,2024-08,off_peak,bus_headway_s,9317.6,data.ny.gov 58t6-89vi downloaded 2026-12-21; 51 trips
+M2_N_03,2024-08,off_peak,bus_headway_s,888.2,data.ny.gov 58t6-89vi downloaded 2026-12-21; 535 trips
 M2_N_03,2024-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2024-08,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2024-08,off_peak,dwell_index,5.3860,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
-M2_N_03,2024-08,peak,bus_headway_s,8054.2,data.ny.gov 58t6-89vi downloaded 2026-12-21; 59 trips
+M2_N_03,2024-08,off_peak,dwell_index,1.0013,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2024-08,peak,bus_headway_s,772.7,data.ny.gov 58t6-89vi downloaded 2026-12-21; 615 trips
 M2_N_03,2024-08,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2024-08,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2024-08,peak,dwell_index,5.1943,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2024-08,peak,dwell_index,0.9395,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2024-09,off_peak,bus_headway_s,824.7,data.ny.gov 58t6-89vi downloaded 2026-12-21; 550 trips
 M2_N_03,2024-09,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2024-09,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2024-09,off_peak,dwell_index,0.5140,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2024-09,off_peak,dwell_index,1.0025,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2024-09,peak,bus_headway_s,731.6,data.ny.gov 58t6-89vi downloaded 2026-12-21; 620 trips
 M2_N_03,2024-09,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2024-09,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2024-09,peak,dwell_index,0.5623,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2024-09,peak,dwell_index,1.0601,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2024-10,off_peak,bus_headway_s,807.8,data.ny.gov 58t6-89vi downloaded 2026-12-21; 615 trips
 M2_N_03,2024-10,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2024-10,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2024-10,off_peak,dwell_index,0.5253,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2024-10,off_peak,dwell_index,1.0244,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2024-10,peak,bus_headway_s,694.8,data.ny.gov 58t6-89vi downloaded 2026-12-21; 715 trips
 M2_N_03,2024-10,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2024-10,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2024-10,peak,dwell_index,0.5623,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2024-10,peak,dwell_index,1.0601,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2024-11,off_peak,bus_headway_s,823.2,data.ny.gov 58t6-89vi downloaded 2026-12-21; 551 trips
 M2_N_03,2024-11,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2024-11,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2024-11,off_peak,dwell_index,0.4874,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2024-11,off_peak,dwell_index,0.9506,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2024-11,peak,bus_headway_s,706.5,data.ny.gov 58t6-89vi downloaded 2026-12-21; 642 trips
 M2_N_03,2024-11,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2024-11,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2024-11,peak,dwell_index,0.5032,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2024-11,peak,dwell_index,0.9486,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2024-12,off_peak,bus_headway_s,917.4,data.ny.gov 58t6-89vi downloaded 2026-12-21; 518 trips
 M2_N_03,2024-12,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2024-12,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2024-12,off_peak,dwell_index,0.5460,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2024-12,off_peak,dwell_index,1.0648,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2024-12,peak,bus_headway_s,797.3,data.ny.gov 58t6-89vi downloaded 2026-12-21; 596 trips
 M2_N_03,2024-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2024-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2024-12,peak,dwell_index,0.5254,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2024-12,peak,dwell_index,0.9906,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2025-08,off_peak,bus_headway_s,800.0,data.ny.gov kufs-yh3x downloaded 2026-12-21; 567 trips
 M2_N_03,2025-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2025-08,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2025-08,off_peak,dwell_index,0.5167,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2025-08,off_peak,dwell_index,1.0078,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2025-08,off_peak,bus_lane_violations_per_hour,3.2302,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 126 weekday off_peak hours
 M2_N_03,2025-08,peak,bus_headway_s,698.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 649 trips
 M2_N_03,2025-08,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2025-08,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2025-08,peak,dwell_index,0.4962,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2025-08,peak,dwell_index,0.9356,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2025-08,peak,bus_lane_violations_per_hour,1.7222,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 126 weekday peak hours
 M2_N_03,2025-09,off_peak,bus_headway_s,865.6,data.ny.gov kufs-yh3x downloaded 2026-12-21; 549 trips
 M2_N_03,2025-09,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2025-09,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2025-09,off_peak,dwell_index,0.5668,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2025-09,off_peak,dwell_index,1.1054,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2025-09,off_peak,bus_lane_violations_per_hour,2.5152,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 132 weekday off_peak hours
 M2_N_03,2025-09,peak,bus_headway_s,782.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 607 trips
 M2_N_03,2025-09,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2025-09,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2025-09,peak,dwell_index,0.6293,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2025-09,peak,dwell_index,1.1865,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2025-09,peak,bus_lane_violations_per_hour,1.3636,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 132 weekday peak hours
 M2_N_03,2025-10,off_peak,bus_headway_s,823.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 603 trips
 M2_N_03,2025-10,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2025-10,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2025-10,off_peak,dwell_index,0.5280,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2025-10,off_peak,dwell_index,1.0298,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2025-10,off_peak,bus_lane_violations_per_hour,3.0362,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday off_peak hours
 M2_N_03,2025-10,peak,bus_headway_s,728.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 682 trips
 M2_N_03,2025-10,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2025-10,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2025-10,peak,dwell_index,0.5774,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2025-10,peak,dwell_index,1.0886,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2025-10,peak,bus_lane_violations_per_hour,1.8913,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday peak hours
 M2_N_03,2025-11,off_peak,bus_headway_s,785.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 550 trips
 M2_N_03,2025-11,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2025-11,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2025-11,off_peak,dwell_index,0.4726,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2025-11,off_peak,dwell_index,0.9217,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2025-11,off_peak,bus_lane_violations_per_hour,2.8417,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 120 weekday off_peak hours
 M2_N_03,2025-11,peak,bus_headway_s,694.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 622 trips
 M2_N_03,2025-11,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2025-11,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2025-11,peak,dwell_index,0.4939,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2025-11,peak,dwell_index,0.9312,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2025-11,peak,bus_lane_violations_per_hour,1.6417,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 120 weekday peak hours
 M2_N_03,2025-12,off_peak,bus_headway_s,823.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 603 trips
 M2_N_03,2025-12,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2025-12,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2025-12,off_peak,dwell_index,0.4572,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2025-12,off_peak,dwell_index,0.8917,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2025-12,off_peak,bus_lane_violations_per_hour,1.6667,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday off_peak hours
 M2_N_03,2025-12,peak,bus_headway_s,721.0,data.ny.gov kufs-yh3x downloaded 2026-12-21; 689 trips
 M2_N_03,2025-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_N_03,2025-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_N_03,2025-12,peak,dwell_index,0.4557,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_N_03,2025-12,peak,dwell_index,0.8592,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_N_03,2025-12,peak,bus_lane_violations_per_hour,0.9203,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday peak hours
 M2_N_04,2024-08,off_peak,bus_headway_s,815.1,data.ny.gov 58t6-89vi downloaded 2026-12-21; 583 trips
 M2_N_04,2024-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
@@ -719,185 +719,185 @@ M2_S_03,2025-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt down
 M2_S_03,2025-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
 M2_S_03,2025-12,peak,dwell_index,0.8985,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_03,2025-12,peak,bus_lane_violations_per_hour,1.1884,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday peak hours
-M2_S_04,2024-08,off_peak,bus_headway_s,9504.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 50 trips
+M2_S_04,2024-08,off_peak,bus_headway_s,906.9,data.ny.gov 58t6-89vi downloaded 2026-12-21; 524 trips
 M2_S_04,2024-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2024-08,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2024-08,off_peak,dwell_index,5.4295,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
-M2_S_04,2024-08,peak,bus_headway_s,7092.5,data.ny.gov 58t6-89vi downloaded 2026-12-21; 67 trips
+M2_S_04,2024-08,off_peak,dwell_index,1.0181,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2024-08,peak,bus_headway_s,698.8,data.ny.gov 58t6-89vi downloaded 2026-12-21; 680 trips
 M2_S_04,2024-08,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2024-08,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2024-08,peak,dwell_index,5.1606,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2024-08,peak,dwell_index,0.9508,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2024-09,off_peak,bus_headway_s,818.8,data.ny.gov 58t6-89vi downloaded 2026-12-21; 554 trips
 M2_S_04,2024-09,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2024-09,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2024-09,off_peak,dwell_index,0.5044,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2024-09,off_peak,dwell_index,0.9912,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2024-09,peak,bus_headway_s,649.9,data.ny.gov 58t6-89vi downloaded 2026-12-21; 698 trips
 M2_S_04,2024-09,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2024-09,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2024-09,peak,dwell_index,0.5635,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2024-09,peak,dwell_index,1.0537,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2024-10,off_peak,bus_headway_s,833.6,data.ny.gov 58t6-89vi downloaded 2026-12-21; 596 trips
 M2_S_04,2024-10,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2024-10,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2024-10,off_peak,dwell_index,0.5357,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2024-10,off_peak,dwell_index,1.0527,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2024-10,peak,bus_headway_s,630.5,data.ny.gov 58t6-89vi downloaded 2026-12-21; 788 trips
 M2_S_04,2024-10,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2024-10,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2024-10,peak,dwell_index,0.5756,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2024-10,peak,dwell_index,1.0763,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2024-11,off_peak,bus_headway_s,820.3,data.ny.gov 58t6-89vi downloaded 2026-12-21; 553 trips
 M2_S_04,2024-11,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2024-11,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2024-11,off_peak,dwell_index,0.4800,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2024-11,off_peak,dwell_index,0.9433,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2024-11,peak,bus_headway_s,647.1,data.ny.gov 58t6-89vi downloaded 2026-12-21; 701 trips
 M2_S_04,2024-11,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2024-11,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2024-11,peak,dwell_index,0.5199,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2024-11,peak,dwell_index,0.9721,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2024-12,off_peak,bus_headway_s,908.6,data.ny.gov 58t6-89vi downloaded 2026-12-21; 523 trips
 M2_S_04,2024-12,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2024-12,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2024-12,off_peak,dwell_index,0.5344,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2024-12,off_peak,dwell_index,1.0503,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2024-12,peak,bus_headway_s,720.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 660 trips
 M2_S_04,2024-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2024-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2024-12,peak,dwell_index,0.5353,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2024-12,peak,dwell_index,1.0010,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2025-08,off_peak,bus_headway_s,793.0,data.ny.gov kufs-yh3x downloaded 2026-12-21; 572 trips
 M2_S_04,2025-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2025-08,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2025-08,off_peak,dwell_index,0.5062,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2025-08,off_peak,dwell_index,0.9948,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2025-08,off_peak,bus_lane_violations_per_hour,1.9048,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 126 weekday off_peak hours
 M2_S_04,2025-08,peak,bus_headway_s,621.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 730 trips
 M2_S_04,2025-08,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2025-08,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2025-08,peak,dwell_index,0.4977,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2025-08,peak,dwell_index,0.9307,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2025-08,peak,bus_lane_violations_per_hour,1.4444,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 126 weekday peak hours
 M2_S_04,2025-09,off_peak,bus_headway_s,860.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 552 trips
 M2_S_04,2025-09,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2025-09,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2025-09,off_peak,dwell_index,0.5571,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2025-09,off_peak,dwell_index,1.0949,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2025-09,off_peak,bus_lane_violations_per_hour,1.3712,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 132 weekday off_peak hours
 M2_S_04,2025-09,peak,bus_headway_s,656.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 724 trips
 M2_S_04,2025-09,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2025-09,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2025-09,peak,dwell_index,0.5953,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2025-09,peak,dwell_index,1.1131,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2025-09,peak,bus_lane_violations_per_hour,1.3788,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 132 weekday peak hours
 M2_S_04,2025-10,off_peak,bus_headway_s,829.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 599 trips
 M2_S_04,2025-10,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2025-10,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2025-10,off_peak,dwell_index,0.5254,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2025-10,off_peak,dwell_index,1.0324,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2025-10,off_peak,bus_lane_violations_per_hour,1.3043,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday off_peak hours
 M2_S_04,2025-10,peak,bus_headway_s,634.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 783 trips
 M2_S_04,2025-10,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2025-10,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2025-10,peak,dwell_index,0.5674,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2025-10,peak,dwell_index,1.0610,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2025-10,peak,bus_lane_violations_per_hour,0.9420,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday peak hours
 M2_S_04,2025-11,off_peak,bus_headway_s,804.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 537 trips
 M2_S_04,2025-11,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2025-11,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2025-11,off_peak,dwell_index,0.4784,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2025-11,off_peak,dwell_index,0.9401,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2025-11,off_peak,bus_lane_violations_per_hour,1.5333,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 120 weekday off_peak hours
 M2_S_04,2025-11,peak,bus_headway_s,630.7,data.ny.gov kufs-yh3x downloaded 2026-12-21; 685 trips
 M2_S_04,2025-11,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2025-11,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2025-11,peak,dwell_index,0.5060,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2025-11,peak,dwell_index,0.9461,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2025-11,peak,bus_lane_violations_per_hour,0.8333,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 120 weekday peak hours
 M2_S_04,2025-12,off_peak,bus_headway_s,818.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 607 trips
 M2_S_04,2025-12,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2025-12,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2025-12,off_peak,dwell_index,0.4489,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2025-12,off_peak,dwell_index,0.8821,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2025-12,off_peak,bus_lane_violations_per_hour,1.1232,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday off_peak hours
 M2_S_04,2025-12,peak,bus_headway_s,671.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 740 trips
 M2_S_04,2025-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_04,2025-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_04,2025-12,peak,dwell_index,0.4787,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_04,2025-12,peak,dwell_index,0.8952,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_04,2025-12,peak,bus_lane_violations_per_hour,0.8551,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday peak hours
-M2_S_05,2024-08,off_peak,bus_headway_s,9504.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 50 trips
+M2_S_05,2024-08,off_peak,bus_headway_s,905.1,data.ny.gov 58t6-89vi downloaded 2026-12-21; 525 trips
 M2_S_05,2024-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2024-08,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2024-08,off_peak,dwell_index,5.3836,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
-M2_S_05,2024-08,peak,bus_headway_s,7092.5,data.ny.gov 58t6-89vi downloaded 2026-12-21; 67 trips
+M2_S_05,2024-08,off_peak,dwell_index,0.9996,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2024-08,peak,bus_headway_s,707.1,data.ny.gov 58t6-89vi downloaded 2026-12-21; 672 trips
 M2_S_05,2024-08,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2024-08,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2024-08,peak,dwell_index,5.0787,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2024-08,peak,dwell_index,0.9329,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2024-09,off_peak,bus_headway_s,830.8,data.ny.gov 58t6-89vi downloaded 2026-12-21; 546 trips
 M2_S_05,2024-09,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2024-09,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2024-09,off_peak,dwell_index,0.5074,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2024-09,off_peak,dwell_index,0.9893,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2024-09,peak,bus_headway_s,667.1,data.ny.gov 58t6-89vi downloaded 2026-12-21; 680 trips
 M2_S_05,2024-09,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2024-09,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2024-09,peak,dwell_index,0.5693,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2024-09,peak,dwell_index,1.0488,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2024-10,off_peak,bus_headway_s,817.1,data.ny.gov 58t6-89vi downloaded 2026-12-21; 608 trips
 M2_S_05,2024-10,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2024-10,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2024-10,off_peak,dwell_index,0.5207,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2024-10,off_peak,dwell_index,1.0151,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2024-10,peak,bus_headway_s,634.5,data.ny.gov 58t6-89vi downloaded 2026-12-21; 783 trips
 M2_S_05,2024-10,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2024-10,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2024-10,peak,dwell_index,0.5701,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2024-10,peak,dwell_index,1.0504,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2024-11,off_peak,bus_headway_s,832.3,data.ny.gov 58t6-89vi downloaded 2026-12-21; 545 trips
 M2_S_05,2024-11,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2024-11,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2024-11,off_peak,dwell_index,0.4829,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2024-11,off_peak,dwell_index,0.9415,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2024-11,peak,bus_headway_s,647.1,data.ny.gov 58t6-89vi downloaded 2026-12-21; 701 trips
 M2_S_05,2024-11,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2024-11,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2024-11,peak,dwell_index,0.5116,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2024-11,peak,dwell_index,0.9427,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2024-12,off_peak,bus_headway_s,922.7,data.ny.gov 58t6-89vi downloaded 2026-12-21; 515 trips
 M2_S_05,2024-12,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2024-12,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2024-12,off_peak,dwell_index,0.5381,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2024-12,off_peak,dwell_index,1.0492,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2024-12,peak,bus_headway_s,755.5,data.ny.gov 58t6-89vi downloaded 2026-12-21; 629 trips
 M2_S_05,2024-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2024-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2024-12,peak,dwell_index,0.5528,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2024-12,peak,dwell_index,1.0185,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2025-08,off_peak,bus_headway_s,800.0,data.ny.gov kufs-yh3x downloaded 2026-12-21; 567 trips
 M2_S_05,2025-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2025-08,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2025-08,off_peak,dwell_index,0.5064,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2025-08,off_peak,dwell_index,0.9872,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2025-08,off_peak,bus_lane_violations_per_hour,1.3333,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 126 weekday off_peak hours
 M2_S_05,2025-08,peak,bus_headway_s,624.8,data.ny.gov kufs-yh3x downloaded 2026-12-21; 726 trips
 M2_S_05,2025-08,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2025-08,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2025-08,peak,dwell_index,0.4925,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2025-08,peak,dwell_index,0.9075,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2025-08,peak,bus_lane_violations_per_hour,0.8413,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 126 weekday peak hours
 M2_S_05,2025-09,off_peak,bus_headway_s,894.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 531 trips
 M2_S_05,2025-09,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2025-09,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2025-09,off_peak,dwell_index,0.5743,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2025-09,off_peak,dwell_index,1.1196,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2025-09,off_peak,bus_lane_violations_per_hour,0.8333,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 132 weekday off_peak hours
 M2_S_05,2025-09,peak,bus_headway_s,692.7,data.ny.gov kufs-yh3x downloaded 2026-12-21; 686 trips
 M2_S_05,2025-09,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2025-09,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2025-09,peak,dwell_index,0.6183,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2025-09,peak,dwell_index,1.1391,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2025-09,peak,bus_lane_violations_per_hour,0.8258,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 132 weekday peak hours
 M2_S_05,2025-10,off_peak,bus_headway_s,879.3,data.ny.gov kufs-yh3x downloaded 2026-12-21; 565 trips
 M2_S_05,2025-10,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2025-10,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2025-10,off_peak,dwell_index,0.5523,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2025-10,off_peak,dwell_index,1.0767,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2025-10,off_peak,bus_lane_violations_per_hour,0.8261,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday off_peak hours
 M2_S_05,2025-10,peak,bus_headway_s,671.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 740 trips
 M2_S_05,2025-10,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2025-10,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2025-10,peak,dwell_index,0.5908,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2025-10,peak,dwell_index,1.0886,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2025-10,peak,bus_lane_violations_per_hour,0.6377,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday peak hours
 M2_S_05,2025-11,off_peak,bus_headway_s,819.7,data.ny.gov kufs-yh3x downloaded 2026-12-21; 527 trips
 M2_S_05,2025-11,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2025-11,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2025-11,off_peak,dwell_index,0.4833,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2025-11,off_peak,dwell_index,0.9424,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2025-11,off_peak,bus_lane_violations_per_hour,0.6583,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 120 weekday off_peak hours
 M2_S_05,2025-11,peak,bus_headway_s,657.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 657 trips
 M2_S_05,2025-11,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2025-11,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2025-11,peak,dwell_index,0.5192,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2025-11,peak,dwell_index,0.9565,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2025-11,peak,bus_lane_violations_per_hour,0.4167,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 120 weekday peak hours
 M2_S_05,2025-12,off_peak,bus_headway_s,829.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 599 trips
 M2_S_05,2025-12,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2025-12,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2025-12,off_peak,dwell_index,0.4510,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2025-12,off_peak,dwell_index,0.8793,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2025-12,off_peak,bus_lane_violations_per_hour,0.5725,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday off_peak hours
 M2_S_05,2025-12,peak,bus_headway_s,707.7,data.ny.gov kufs-yh3x downloaded 2026-12-21; 702 trips
 M2_S_05,2025-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)
 M2_S_05,2025-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays) (proxy)
-M2_S_05,2025-12,peak,dwell_index,0.4966,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
+M2_S_05,2025-12,peak,dwell_index,0.9150,data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; M2 boardings per segment trip relative to the window mean
 M2_S_05,2025-12,peak,bus_lane_violations_per_hour,0.3406,data.ny.gov kh8p-hcbm downloaded 2026-12-21; M2 violations at the segment's stops; 138 weekday peak hours
 M2_S_06,2024-08,off_peak,bus_headway_s,856.2,data.ny.gov 58t6-89vi downloaded 2026-12-21; 555 trips
 M2_S_06,2024-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays) (5 Av proxy)

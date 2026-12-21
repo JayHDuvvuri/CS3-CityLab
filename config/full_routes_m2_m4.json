@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T08:25:26+00:00",
+ "generated_at": "2026-12-21T10:36:59+00:00",
  "pre_months": [
   "2024-08",
   "2024-09",
@@ -66,6 +66,10 @@
     [
      "405380",
      "400024"
+    ],
+    [
+     "405380",
+     "400363"
     ]
    ],
    "from_stop": "405380",
@@ -78,7 +82,7 @@
     40.762701,
     -73.971959
    ],
-   "road_distance_mi": 1.46
+   "road_distance_mi": 1.463
   },
   {
    "route": "M2",
@@ -91,6 +95,10 @@
    "timepoint_pairs": [
     [
      "400024",
+     "404191"
+    ],
+    [
+     "400363",
      "404191"
     ]
    ],
@@ -282,6 +290,10 @@
     [
      "400124",
      "400135"
+    ],
+    [
+     "400124",
+     "400518"
     ]
    ],
    "from_stop": "400124",
@@ -294,7 +306,7 @@
     40.753348,
     -73.981034
    ],
-   "road_distance_mi": 1.484
+   "road_distance_mi": 1.48
   },
   {
    "route": "M2",
@@ -308,6 +320,10 @@
     [
      "400135",
      "400329"
+    ],
+    [
+     "400518",
+     "400329"
     ]
    ],
    "from_stop": "400135",
@@ -320,7 +336,7 @@
     40.74124,
     -73.990062
    ],
-   "road_distance_mi": 0.946
+   "road_distance_mi": 0.947
   },
   {
    "route": "M2",
@@ -331,6 +347,10 @@
    "post_months": 9,
    "id": "M2_S_06",
    "timepoint_pairs": [
+    [
+     "400329",
+     "403793"
+    ],
     [
      "400329",
      "404010"
@@ -346,7 +366,7 @@
     40.730069,
     -73.991279
    ],
-   "road_distance_mi": 1.008
+   "road_distance_mi": 1.01
   },
   {
    "route": "M4",
@@ -884,49 +904,9 @@
   },
   {
    "route": "M2",
-   "direction": "N",
-   "from_name": "MADISON AV/E 28 ST",
-   "to_name": "MADISON AV/E 57 ST",
-   "pre_months": 1,
-   "post_months": 0
-  },
-  {
-   "route": "M2",
-   "direction": "N",
-   "from_name": "MADISON AV/E 57 ST",
-   "to_name": "MADISON AV/E 95 ST",
-   "pre_months": 1,
-   "post_months": 0
-  },
-  {
-   "route": "M2",
    "direction": "S",
    "from_name": "5 AV/W 72 ST",
    "to_name": "5 AV/W 23 ST",
-   "pre_months": 1,
-   "post_months": 0
-  },
-  {
-   "route": "M2",
-   "direction": "S",
-   "from_name": "5 AV/W 72 ST",
-   "to_name": "5 AV/W 41 ST",
-   "pre_months": 1,
-   "post_months": 0
-  },
-  {
-   "route": "M2",
-   "direction": "S",
-   "from_name": "5 AV/W 41 ST",
-   "to_name": "5 AV/W 23 ST",
-   "pre_months": 1,
-   "post_months": 0
-  },
-  {
-   "route": "M2",
-   "direction": "S",
-   "from_name": "5 AV/W 23 ST",
-   "to_name": "4 AV/E 9 ST",
    "pre_months": 1,
    "post_months": 0
   },

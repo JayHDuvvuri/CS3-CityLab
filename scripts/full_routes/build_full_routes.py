@@ -11,7 +11,8 @@ are defined by one street name:
 
 - Segments are timepoint pairs from the MTA segment speed datasets, per route
   and direction. Pairs are grouped across stop-id and name changes (shared
-  stop ids or normalized names) and kept when at least 7 of the 9 pre months
+  stop ids, normalized names, or one shared end with the other within 200 m)
+  and kept when at least 7 of the 9 pre months
   and 7 of the 9 post months have data. Terminal loops whose pairs change
   during the window are therefore excluded.
 - The bus path follows the GTFS shape between the two timepoint stops: shape
@@ -99,14 +100,17 @@ def derive_segments() -> dict:
             m = f"{int(r['year']):04d}-{int(r['month']):02d}"
             key_names = (norm(r["timepoint_stop_name"]), norm(r["next_timepoint_stop_name"]))
             ids = (r["timepoint_stop_id"], r["next_timepoint_stop_id"])
+            a_ll = (float(r["timepoint_stop_latitude"]), float(r["timepoint_stop_longitude"]))
+            b_ll = (float(r["next_timepoint_stop_latitude"]), float(r["next_timepoint_stop_longitude"]))
             g = next((g for g in groups if g["route"] == r["route_id"] and g["direction"] == r["direction"]
-                      and (ids in g["ids"] or key_names in g["names"])), None)
+                      and (ids in g["ids"] or key_names in g["names"] or same_pair(g, ids, a_ll, b_ll))), None)
             if g is None:
                 g = {"route": r["route_id"], "direction": r["direction"], "ids": set(), "names": set(),
                      "months": set(), "dist": [], "order": int(r["stop_order"]), "last": {}}
                 groups.append(g)
             g["ids"].add(ids)
             g["names"].add(key_names)
+            g.setdefault("ends", {}).setdefault(ids, (a_ll, b_ll))
             g["months"].add(m)
             g["dist"].append(float(r["road_distance"]))
             if m >= g["last"].get("month", ""):
@@ -130,6 +134,18 @@ def derive_segments() -> dict:
     return {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "pre_months": SELECT_PRE, "post_months": SELECT_POST, "min_months": MIN_MONTHS,
             "segments": segs, "excluded": excluded}
+
+
+def same_pair(g: dict, ids: tuple[str, str], a_ll, b_ll, tol_m: float = 200.0) -> bool:
+    """Same timepoint pair under a timepoint change: one end shared and the
+    other end within ``tol_m`` (about one block), e.g. M2's Madison pair moving
+    its end from E 57 St to E 58 St in 2024-08."""
+    for (ga, gb), (ga_ll, gb_ll) in g.get("ends", {}).items():
+        if ids[0] == ga and dist_m(b_ll, gb_ll) <= tol_m:
+            return True
+        if ids[1] == gb and dist_m(a_ll, ga_ll) <= tol_m:
+            return True
+    return False
 
 
 # ---------------------------------------------------------------- GTFS
@@ -586,7 +602,7 @@ def specs_and_data(cfg):
                "2026": f"data.ny.gov kufs-yh3x downloaded {stamp['kufs-yh3x']}"}
     binfo = json.loads((SUMO_FULL / "build_info.json").read_text())["segments"]
     months = PRE + POST
-    corridor_rows, speed_rows, input_rows = [], [], []
+    corridor_rows, speed_rows, input_rows, dropped = [], [], [], []
     for seg in cfg["segments"]:
         sid = seg["id"]
         if binfo.get(sid, {}).get("status") != "built":
@@ -696,6 +712,15 @@ def specs_and_data(cfg):
             a[0] += float(r["road_distance"]) * n
             a[1] += float(r["average_travel_time"]) / 60 * n
             a[2] += n
+        # drop month-periods with partial coverage (e.g. a timepoint change mid-month):
+        # bus-hours below 25% of the segment's median for that period
+        for per in PERIOD_HOURS:
+            hrs = sorted(v[1] for (m, p_), v in agg.items() if p_ == per)
+            if hrs:
+                med = hrs[len(hrs) // 2]
+                for k in [k for k, v in agg.items() if k[1] == per and v[1] < 0.25 * med]:
+                    dropped.append((cid, *k))
+                    del agg[k]
         per_trip = {k: rides.get(k, 0) / v[2] for k, v in agg.items() if v[2] > 0 and rides.get(k)}
         mean_pt = {p: (sum(v for (m, q), v in per_trip.items() if q == p) / max(1, sum(1 for (m, q) in per_trip if q == p)))
                    for p in PERIOD_HOURS}
@@ -718,6 +743,8 @@ def specs_and_data(cfg):
     write_csv(DATA_OUT / "corridors.csv", header, corridor_rows)
     write_csv(DATA_OUT / "bus_speeds.csv", ["corridor_id", "route_id", "month", "time_period", "avg_speed_mph", "source", "bus_hours"], speed_rows)
     write_csv(DATA_OUT / "scenario_inputs.csv", ["corridor_id", "month", "time_period", "input_name", "value", "source"], input_rows)
+    (DATA_OUT / "dropped_months.json").write_text(json.dumps(dropped, indent=1) + "\n")
+    print(f"dropped {len(dropped)} partial-coverage month-periods: {dropped}", file=sys.stderr)
     print(f"wrote {DATA_OUT}: {len(corridor_rows)} segments, {len(speed_rows)} speed rows, {len(input_rows)} input rows", file=sys.stderr)
 
 
