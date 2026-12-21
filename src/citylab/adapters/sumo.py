@@ -11,6 +11,7 @@ without SUMO installed:
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import tempfile
@@ -21,6 +22,7 @@ from typing import Iterable, Mapping, Sequence
 from citylab.adapters.base import SimulatorAdapter, SimulatorError, SimulatorUnavailableError
 from citylab.adapters.sumo_inputs import BUS_VTYPE, TRIPINFO_FILE, SumoCorridorSpec, write_inputs
 from citylab.scenario import Scenario, SimulationResult
+from citylab.sumo_env import find_binary
 
 MPS_TO_MPH = 3600.0 / 1609.344
 
@@ -84,8 +86,13 @@ class SumoAdapter(SimulatorAdapter):
         self.work_dir = Path(work_dir) if work_dir else None
         self.timeout_s = timeout_s
 
+    def _resolved_binary(self) -> str | None:
+        return find_binary(self.sumo_binary) if os.sep not in self.sumo_binary else (
+            self.sumo_binary if shutil.which(self.sumo_binary) else None
+        )
+
     def is_available(self) -> bool:
-        return shutil.which(self.sumo_binary) is not None and self.spec is not None
+        return self._resolved_binary() is not None and self.spec is not None
 
     def run(self, scenario: Scenario, params: Mapping[str, float]) -> SimulationResult:
         if not self.is_available():
@@ -100,7 +107,7 @@ class SumoAdapter(SimulatorAdapter):
 
     def build_command(self, config: Path, tripinfo_out: Path, seed: int) -> list[str]:
         return [
-            self.sumo_binary,
+            self._resolved_binary() or self.sumo_binary,
             "-c", str(config),
             "--tripinfo-output", str(tripinfo_out),
             "--seed", str(seed),
