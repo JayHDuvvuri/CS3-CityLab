@@ -22,7 +22,7 @@ from statistics import fmean
 from typing import Mapping, Sequence
 
 from citylab.adapters.base import SimulatorAdapter
-from citylab.calibration import CalibrationResult, Key, calibrate, predict
+from citylab.calibration import CalibrationResult, Key, ObstructionConfig, calibrate, predict
 from citylab.data.loader import CorridorDataset, Phase
 
 ALL_PERIODS = "all"
@@ -141,6 +141,9 @@ class EvaluationReport:
                 "n_targets": cal.n_targets,
                 "n_candidates": cal.n_candidates,
                 "n_failed_candidates": cal.n_failed_candidates,
+                "obstruction_option": cal.obstruction_option,
+                "fitted_pre_obstruction": cal.fitted_pre_obstruction,
+                "near_best": list(cal.near_best),
                 "observed_pre": keyed(cal.observed_mph),
                 "simulated_pre": keyed(cal.simulated_mph),
             },
@@ -155,9 +158,11 @@ def run_evaluation(
     ds: CorridorDataset,
     space: Mapping[str, Sequence[float]],
     seeds: Sequence[int] = (0,),
+    obstruction: ObstructionConfig | None = None,
 ) -> EvaluationReport:
-    cal = calibrate(adapter, ds, space, seeds)
-    predicted = predict(adapter, ds, cal.params, Phase.POST, seeds)
+    obstruction = obstruction or ObstructionConfig()
+    cal = calibrate(adapter, ds, space, seeds, obstruction)
+    predicted = predict(adapter, ds, cal.params, Phase.POST, seeds, obstruction.input_name)
     observed_post = ds.corridor_speeds(Phase.POST)
     sources = sorted({ds.corridor.source} | {o.source for o in ds.speeds})
     return EvaluationReport(
@@ -185,6 +190,16 @@ def format_summary(report: EvaluationReport) -> str:
         f"Adapter: {report.adapter}",
         f"Data sources: {', '.join(report.data_sources)}",
         f"Calibrated params: {report.calibration.params}  (pre RMSE {report.calibration.rmse_mph:.3f} mph)",
+        f"Pre-period obstruction: option {report.calibration.obstruction_option}"
+        + (f", fitted {report.calibration.fitted_pre_obstruction}" if report.calibration.fitted_pre_obstruction else ""),
+    ]
+    n_near = len(report.calibration.near_best)
+    if n_near > 1:
+        lines.append(
+            f"WARNING: {n_near} candidates are within the tie tolerance of the best fit; "
+            "the pre-period data does not pin down a unique parameter set (see near_best in the results file)."
+        )
+    lines += [
         "",
         f"{'period':<10} {'obs chg mph':>12} {'pred chg mph':>13} {'error mph':>10} {'obs %':>7} {'pred %':>7} {'err pp':>7}",
     ]

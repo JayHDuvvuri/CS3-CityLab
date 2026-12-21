@@ -248,12 +248,17 @@ def _load_inputs(path: Path, corridor: Corridor) -> dict[tuple[str, str], dict[s
 
 
 def _check_coverage(ds: CorridorDataset) -> None:
+    """Both phases need speeds. Post needs scenario inputs.
+
+    Pre-period inputs are not required here, because some obstruction
+    options fit the pre-period value instead of reading it. Calibration
+    checks for the inputs it needs.
+    """
     for phase in (Phase.PRE, Phase.POST):
-        keys = ds.corridor_speeds(phase).keys()
-        if not keys:
+        if not ds.corridor_speeds(phase):
             raise DataValidationError(
                 f"corridor {ds.corridor.corridor_id!r} has no {phase.value}-enforcement speed observations"
             )
-        missing = [k for k in keys if k not in ds.inputs]
-        if missing:
-            raise DataValidationError(f"no scenario inputs for {phase.value} month/time_period {missing}")
+    missing = [k for k in ds.corridor_speeds(Phase.POST) if k not in ds.inputs]
+    if missing:
+        raise DataValidationError(f"no scenario inputs for post month/time_period {missing}")
