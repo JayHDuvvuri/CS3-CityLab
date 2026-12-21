@@ -117,3 +117,37 @@ def test_progress_callback(ds):
     seen = []
     calibrate(FakeAdapter(), ds, SPACE, obstruction=OBSERVED, progress=lambda i, n, runs: seen.append((i, n)))
     assert seen[-1] == (16, 16)
+
+
+def test_params_for_period():
+    from citylab.calibration import params_for
+
+    p = {"a": 1.0, "b": 2.0, "b@peak": 3.0, "c@off_peak": 4.0}
+    assert params_for(p, "peak") == {"a": 1.0, "b": 3.0}
+    assert params_for(p, "off_peak") == {"a": 1.0, "b": 2.0, "c": 4.0}
+
+
+def test_per_period_parameters_fit_separately(tmp_path):
+    """Synthetic fixture with different free speeds per period is recovered."""
+    import shutil
+
+    d = tmp_path / "data"
+    shutil.copytree(FIXTURE, d)
+    path = d / "bus_speeds.csv"
+    lines = path.read_text().splitlines()
+    out = [lines[0]]
+    for line in lines[1:]:
+        f = line.split(",")
+        if f[3] == "peak":
+            f[4] = f"{float(f[4]) * 0.9:.4f}"  # peak generated with free speed 9 instead of 10
+        out.append(",".join(f))
+    path.write_text("\n".join(out) + "\n")
+    ds2 = load_corridor_dataset(d, "SYN-1")
+    space = {"free_speed_mph@peak": [9.0, 10.0], "free_speed_mph@off_peak": [9.0, 10.0], "blockage_delay_s": [40.0]}
+    adapter = FakeAdapter()
+    result = calibrate(adapter, ds2, space, obstruction=OBSERVED)
+    assert result.params == {"free_speed_mph@peak": 9.0, "free_speed_mph@off_peak": 10.0, "blockage_delay_s": 40.0}
+    assert result.rmse_mph < 1e-3
+    # 2 peak values x 3 peak scenarios + 2 off-peak values x 3 off-peak scenarios
+    assert len(adapter.calls) == 12
+    assert all("free_speed_mph@peak" not in p for _, p in adapter.calls)
