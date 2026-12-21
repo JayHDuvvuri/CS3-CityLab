@@ -1,4 +1,4 @@
-# SYNTHETIC test fixture — not real data
+# SYNTHETIC test fixture: not real data
 
 Every value in this directory is invented for unit tests. The corridor,
 routes, dates, violation rates, and speeds do not describe any real place
