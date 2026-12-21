@@ -1,0 +1,109 @@
+  [calibration] candidate 264/5292, 1116 unique runs, 313 s
+  [calibration] candidate 528/5292, 1908 unique runs, 547 s
+  [calibration] candidate 792/5292, 2700 unique runs, 760 s
+  [calibration] candidate 1056/5292, 2916 unique runs, 831 s
+  [calibration] candidate 1320/5292, 2916 unique runs, 831 s
+  [calibration] candidate 1584/5292, 3132 unique runs, 871 s
+  [calibration] candidate 1848/5292, 3240 unique runs, 919 s
+  [calibration] candidate 2112/5292, 3240 unique runs, 919 s
+  [calibration] candidate 2376/5292, 3564 unique runs, 1007 s
+  [calibration] candidate 2640/5292, 3564 unique runs, 1007 s
+  [calibration] candidate 2904/5292, 3564 unique runs, 1007 s
+  [calibration] candidate 3168/5292, 3888 unique runs, 1095 s
+  [calibration] candidate 3432/5292, 3888 unique runs, 1095 s
+  [calibration] candidate 3696/5292, 3888 unique runs, 1095 s
+  [calibration] candidate 3960/5292, 4212 unique runs, 1185 s
+  [calibration] candidate 4224/5292, 4212 unique runs, 1185 s
+  [calibration] candidate 4488/5292, 4212 unique runs, 1185 s
+  [calibration] candidate 4752/5292, 4536 unique runs, 1276 s
+  [calibration] candidate 5016/5292, 4536 unique runs, 1276 s
+  [calibration] candidate 5280/5292, 4536 unique runs, 1276 s
+  [calibration] candidate 5292/5292, 4536 unique runs, 1276 s
+  [sweep] candidate 7/147, 180 unique runs, 46 s
+  [sweep] candidate 14/147, 306 unique runs, 82 s
+  [sweep] candidate 21/147, 432 unique runs, 120 s
+  [sweep] candidate 28/147, 486 unique runs, 135 s
+  [sweep] candidate 35/147, 486 unique runs, 135 s
+  [sweep] candidate 42/147, 486 unique runs, 135 s
+  [sweep] candidate 49/147, 540 unique runs, 150 s
+  [sweep] candidate 56/147, 540 unique runs, 150 s
+  [sweep] candidate 63/147, 540 unique runs, 150 s
+  [sweep] candidate 70/147, 594 unique runs, 165 s
+  [sweep] candidate 77/147, 594 unique runs, 165 s
+  [sweep] candidate 84/147, 594 unique runs, 165 s
+  [sweep] candidate 91/147, 648 unique runs, 180 s
+  [sweep] candidate 98/147, 648 unique runs, 180 s
+  [sweep] candidate 105/147, 648 unique runs, 180 s
+  [sweep] candidate 112/147, 702 unique runs, 195 s
+  [sweep] candidate 119/147, 702 unique runs, 195 s
+  [sweep] candidate 126/147, 702 unique runs, 195 s
+  [sweep] candidate 133/147, 756 unique runs, 210 s
+  [sweep] candidate 140/147, 756 unique runs, 210 s
+  [sweep] candidate 147/147, 756 unique runs, 210 s
+  [sweep] candidate 7/147, 180 unique runs, 267 s
+  [sweep] candidate 14/147, 306 unique runs, 300 s
+  [sweep] candidate 21/147, 432 unique runs, 338 s
+  [sweep] candidate 28/147, 486 unique runs, 353 s
+  [sweep] candidate 35/147, 486 unique runs, 353 s
+  [sweep] candidate 42/147, 486 unique runs, 353 s
+  [sweep] candidate 49/147, 540 unique runs, 368 s
+  [sweep] candidate 56/147, 540 unique runs, 368 s
+  [sweep] candidate 63/147, 540 unique runs, 368 s
+  [sweep] candidate 70/147, 594 unique runs, 383 s
+  [sweep] candidate 77/147, 594 unique runs, 383 s
+  [sweep] candidate 84/147, 594 unique runs, 383 s
+  [sweep] candidate 91/147, 648 unique runs, 399 s
+  [sweep] candidate 98/147, 648 unique runs, 399 s
+  [sweep] candidate 105/147, 648 unique runs, 399 s
+  [sweep] candidate 112/147, 702 unique runs, 414 s
+  [sweep] candidate 119/147, 702 unique runs, 414 s
+  [sweep] candidate 126/147, 702 unique runs, 414 s
+  [sweep] candidate 133/147, 756 unique runs, 429 s
+  [sweep] candidate 140/147, 756 unique runs, 429 s
+  [sweep] candidate 147/147, 756 unique runs, 429 s
+  [sweep] candidate 7/147, 180 unique runs, 482 s
+  [sweep] candidate 14/147, 306 unique runs, 516 s
+  [sweep] candidate 21/147, 432 unique runs, 554 s
+  [sweep] candidate 28/147, 486 unique runs, 569 s
+  [sweep] candidate 35/147, 486 unique runs, 569 s
+  [sweep] candidate 42/147, 486 unique runs, 569 s
+  [sweep] candidate 49/147, 540 unique runs, 584 s
+  [sweep] candidate 56/147, 540 unique runs, 584 s
+  [sweep] candidate 63/147, 540 unique runs, 584 s
+  [sweep] candidate 70/147, 594 unique runs, 599 s
+  [sweep] candidate 77/147, 594 unique runs, 599 s
+  [sweep] candidate 84/147, 594 unique runs, 599 s
+  [sweep] candidate 91/147, 648 unique runs, 615 s
+  [sweep] candidate 98/147, 648 unique runs, 615 s
+  [sweep] candidate 105/147, 648 unique runs, 615 s
+  [sweep] candidate 112/147, 702 unique runs, 630 s
+  [sweep] candidate 119/147, 702 unique runs, 630 s
+  [sweep] candidate 126/147, 702 unique runs, 630 s
+  [sweep] candidate 133/147, 756 unique runs, 645 s
+  [sweep] candidate 140/147, 756 unique runs, 645 s
+  [sweep] candidate 147/147, 756 unique runs, 645 s
+Corridor: M2_M4_5AV_SB (5 Av southbound, E 72 St to W 41/42 St (M2, M4))
+Adapter: sumo
+Data sources: camera_start: data.ny.gov ki2b-sg5y implementation_date for M2 and M4, and first M2/M4 records in kh8p-hcbm (checked 2026-12-21); the announced warning start (2025-04-28, https://www.mta.info/press-release/mta-announces-automated-camera-enforcement-expanding-two-manhattan-bus-routes) is not what the data shows, see docs/corridor_candidates.md. enforcement_start: https://www.mta.info/press-release/automated-camera-enforcement-fines-begin-july-18-two-manhattan-bus-routes (read via the Internet Archive). Corridor chosen in docs/decisions.md., data.ny.gov 58t6-89vi downloaded 2026-12-21, data.ny.gov kufs-yh3x downloaded 2026-12-21
+Calibrated params: {'bus_dwell_s@peak': 50.0, 'bus_dwell_s@off_peak': 60.0, 'background_scale': 0.3}  (pre RMSE 0.418 mph)
+Pre-period obstruction: option fit_pre, fitted {'off_peak': 4.0, 'peak': 2.0}
+WARNING: 2 candidates are within the tie tolerance of the best fit; the pre-period data does not pin down a unique parameter set (see near_best in the results file).
+
+period      obs chg mph  pred chg mph  error mph   obs %  pred %  err pp
+off_peak         -0.155         0.810      0.965   -3.66   18.95   22.61
+peak             -0.194         0.480      0.674   -4.04   10.06   14.10
+all              -0.174         0.645      0.819   -3.86   14.27   18.13
+
+Option D sensitivity sweep; reference: warning-period violation rate 2025-05-19 to 2025-07-17 (provisional choice) {'peak': 1.6288, 'off_peak': 2.7803}
+ mult period     pre rate/h  pre RMSE  obs chg  pred chg  err mph  err pp
+  0.5 off_peak         1.39     0.507   -0.155     0.310    0.465   11.06
+  0.5 peak            0.814     0.507   -0.194    -0.466   -0.272   -5.80
+  0.5 all                       0.507   -0.174    -0.078    0.096    2.11
+    1 off_peak         2.78     0.416   -0.155     0.800    0.955   22.33
+    1 peak             1.63     0.416   -0.194     0.479    0.673   14.08
+    1 all                       0.416   -0.174     0.639    0.814   17.99
+    2 off_peak         5.56     0.604   -0.155     0.895    1.050   25.02
+    2 peak             3.26     0.604   -0.194     1.025    1.219   28.33
+    2 all                       0.604   -0.174     0.960    1.135   26.69
+
+Wrote results/ace_rediscovery_M2_M4_5AV_SB.json
