@@ -72,6 +72,8 @@ class SpeedObservation:
     time_period: str
     avg_speed_mph: float
     source: str
+    bus_hours: float | None = None
+    """Total bus operating hours behind ``avg_speed_mph`` (optional weight)."""
 
 
 @dataclass
@@ -86,13 +88,22 @@ class CorridorDataset:
     def corridor_speeds(self, phase: Phase) -> dict[tuple[str, str], float]:
         """Corridor-level observed speed per (month, time_period).
 
-        Route-level speeds are combined with an unweighted mean.
-        TODO: weight by bus trips or bus-miles once that data is available.
+        If ``bus_hours`` is given, route speeds are combined as total bus-miles
+        over total bus-hours (sum(speed * hours) / sum(hours)), which is the
+        same distance-over-time aggregation the SUMO adapter uses. Otherwise
+        they are combined with an unweighted mean.
         """
-        groups: dict[tuple[str, str], list[float]] = defaultdict(list)
+        groups: dict[tuple[str, str], list[SpeedObservation]] = defaultdict(list)
         for o in self.observations(phase):
-            groups[(o.month, o.time_period)].append(o.avg_speed_mph)
-        return {k: fmean(v) for k, v in sorted(groups.items())}
+            groups[(o.month, o.time_period)].append(o)
+        out: dict[tuple[str, str], float] = {}
+        for k, obs in sorted(groups.items()):
+            if all(o.bus_hours is not None for o in obs):
+                hours = sum(o.bus_hours for o in obs)  # type: ignore[misc]
+                out[k] = sum(o.avg_speed_mph * o.bus_hours for o in obs) / hours  # type: ignore[operator]
+            else:
+                out[k] = fmean(o.avg_speed_mph for o in obs)
+        return out
 
     def inputs_for(self, month: str, time_period: str) -> dict[str, float]:
         try:
@@ -210,6 +221,7 @@ def _load_corridors(path: Path) -> list[Corridor]:
 def _load_speeds(path: Path, corridor: Corridor) -> list[SpeedObservation]:
     seen: set[tuple[str, str, str]] = set()
     out: list[SpeedObservation] = []
+    has_hours: set[bool] = set()
     for line, row in _rows(path, SPEED_COLUMNS):
         if _required(path, line, row, "corridor_id") != corridor.corridor_id:
             continue
@@ -225,7 +237,17 @@ def _load_speeds(path: Path, corridor: Corridor) -> list[SpeedObservation]:
         if key in seen:
             raise _err(path, line, f"duplicate observation for route/month/time_period {key}")
         seen.add(key)
-        out.append(SpeedObservation(corridor.corridor_id, route, month, tp, speed, _required(path, line, row, "source")))
+        hours = None
+        if row.get("bus_hours"):
+            hours = _parse_float(path, line, "bus_hours", row["bus_hours"])
+            if hours <= 0:
+                raise _err(path, line, f"bus_hours must be > 0, got {hours}")
+        has_hours.add(hours is not None)
+        if len(has_hours) > 1:
+            raise _err(path, line, "bus_hours must be given for every row of a corridor or for none")
+        out.append(
+            SpeedObservation(corridor.corridor_id, route, month, tp, speed, _required(path, line, row, "source"), hours)
+        )
     if not out:
         raise DataValidationError(f"{path}: no speed observations for corridor {corridor.corridor_id!r}")
     return out
@@ -248,12 +270,17 @@ def _load_inputs(path: Path, corridor: Corridor) -> dict[tuple[str, str], dict[s
 
 
 def _check_coverage(ds: CorridorDataset) -> None:
+    """Both phases need speeds. Post needs scenario inputs.
+
+    Pre-period inputs are not required here, because some obstruction
+    options fit the pre-period value instead of reading it. Calibration
+    checks for the inputs it needs.
+    """
     for phase in (Phase.PRE, Phase.POST):
-        keys = ds.corridor_speeds(phase).keys()
-        if not keys:
+        if not ds.corridor_speeds(phase):
             raise DataValidationError(
                 f"corridor {ds.corridor.corridor_id!r} has no {phase.value}-enforcement speed observations"
             )
-        missing = [k for k in keys if k not in ds.inputs]
-        if missing:
-            raise DataValidationError(f"no scenario inputs for {phase.value} month/time_period {missing}")
+    missing = [k for k in ds.corridor_speeds(Phase.POST) if k not in ds.inputs]
+    if missing:
+        raise DataValidationError(f"no scenario inputs for post month/time_period {missing}")
