@@ -250,3 +250,21 @@ def test_sensitivity_table_output(ds):
     assert len(table.splitlines()) == 1 + len(rows)
     dicts = rows_as_dicts(rows)
     assert dicts[0]["multiplier"] == 0.5 and "error_mph" in dicts[0]
+
+
+def test_cli_sweep(tmp_path, capsys):
+    ref = tmp_path / "ref.csv"
+    ref.write_text("time_period,violations_per_hour\npeak,30\noff_peak,12\n")
+    out = tmp_path / "r.json"
+    argv = ["--data-dir", str(FIXTURE), "--corridor", "SYN-1", "--param", "free_speed_mph=10",
+            "--param", "blockage_delay_s=40", "--pre-obstruction", "12,30", "--out", str(out),
+            "--sweep-reference-file", str(ref), "--sweep-reference-label", "test reference, provisional",
+            "--workers", "2"]
+    assert main(argv, adapter_factory=lambda c, a: FakeAdapter()) == 0
+    data = json.loads(out.read_text())
+    sweep = data["sensitivity_sweep"]
+    assert sweep["reference_label"] == "test reference, provisional"
+    assert sweep["reference_rate"] == {"peak": 30.0, "off_peak": 12.0}
+    assert len(sweep["rows"]) == 9
+    assert "wall_time_s" in data and data["workers"] == 2
+    assert "Option D sensitivity sweep" in capsys.readouterr().out
