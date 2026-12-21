@@ -70,11 +70,12 @@ Observed average bus speed. One row per route, month, and time period.
 | `time_period`   | string          | yes      | Free label, e.g. `peak`, `off_peak`. Must match `scenario_inputs.csv`. |
 | `avg_speed_mph` | float           | yes      | In (0, 60]. |
 | `source`        | string          | yes      | |
+| `bus_hours`     | float           | no       | Total bus operating hours behind the speed. If present, must be present on every row of the corridor. |
 
 `(route_id, month, time_period)` must be unique. Route-level speeds are
-combined into a corridor-level speed per `(month, time_period)` with an
-unweighted mean. TODO: weight by bus trips or bus-miles if that data is
-obtained.
+combined into a corridor-level speed per `(month, time_period)` as total
+bus-miles over total bus-hours when `bus_hours` is given, otherwise with an
+unweighted mean.
 
 ## scenario_inputs.csv
 

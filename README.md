@@ -154,8 +154,6 @@ Stubbed / TODO:
   obstruction events per hour. Whether and how to convert them is an open
   decision (TODO in `citylab/calibration.py`).
 - The sensitivity sweep's reference rate has no agreed source (TODO).
-- Route speeds are combined with an unweighted mean; weighting by trips or
-  bus-miles is TODO.
 - Calibration is a plain grid search. A finer search may be needed once
   real simulator runs and their cost are known.
 
