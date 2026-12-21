@@ -39,6 +39,7 @@ from __future__ import annotations
 import enum
 import itertools
 import math
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from statistics import fmean
 from typing import Mapping, Sequence, Union
@@ -127,21 +128,48 @@ def build_scenarios(ds: CorridorDataset, phase: Phase, require_inputs: bool = Tr
     return out
 
 
+RunCache = dict
+"""Maps a run key (scenario, inputs, params, seed) to mean bus speed."""
+
+
+def _run_key(sc: Scenario, params: Mapping[str, float], seed: int) -> tuple:
+    return (sc.corridor_id, sc.label, tuple(sorted(sc.inputs.items())), tuple(sorted(params.items())), seed)
+
+
 def simulate(
     adapter: SimulatorAdapter,
     scenarios: Mapping[Key, Scenario],
     params: Mapping[str, float],
     seeds: Sequence[int] = (0,),
+    cache: RunCache | None = None,
+    workers: int = 1,
 ) -> dict[Key, float]:
-    """Mean simulated bus speed per scenario, averaged over ``seeds``."""
-    out: dict[Key, float] = {}
+    """Mean simulated bus speed per scenario, averaged over ``seeds``.
+
+    ``cache`` (optional) reuses results of identical runs, which recur in a
+    grid search when a parameter only affects some scenarios. ``workers``
+    runs simulations in parallel threads; adapters must be safe to call
+    concurrently (the SUMO adapter uses a separate run directory per call).
+    """
+    cache = {} if cache is None else cache
+    jobs = {}
     for key, sc in scenarios.items():
-        speeds = [
-            adapter.run(Scenario(sc.corridor_id, sc.label, sc.inputs, seed=s), params).mean_bus_speed_mph
-            for s in seeds
-        ]
-        out[key] = fmean(speeds)
-    return out
+        for s in seeds:
+            rk = _run_key(sc, params, s)
+            if rk not in cache:
+                jobs[rk] = Scenario(sc.corridor_id, sc.label, sc.inputs, seed=s)
+
+    def run(item):
+        rk, scn = item
+        return rk, adapter.run(scn, params).mean_bus_speed_mph
+
+    if workers > 1 and len(jobs) > 1:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            results = list(pool.map(run, jobs.items()))
+    else:
+        results = [run(item) for item in jobs.items()]
+    cache.update(results)
+    return {key: fmean(cache[_run_key(sc, params, s)] for s in seeds) for key, sc in scenarios.items()}
 
 
 def rmse(predicted: Mapping[Key, float], observed: Mapping[Key, float]) -> float:
@@ -174,6 +202,8 @@ def calibrate(
     seeds: Sequence[int] = (0,),
     obstruction: ObstructionConfig | None = None,
     tie_tol_mph: float = DEFAULT_TIE_TOL_MPH,
+    workers: int = 1,
+    progress: "callable | None" = None,
 ) -> CalibrationResult:
     """Pick the parameter combination with lowest RMSE on pre-enforcement data.
 
@@ -203,6 +233,8 @@ def calibrate(
     names = list(grid)
     scored: list[tuple[float, dict[str, float], dict[Key, float]]] = []
     n_candidates = n_failed = 0
+    cache: RunCache = {}
+    n_total = math.prod(len(grid[n]) for n in names)
     for combo in itertools.product(*(grid[n] for n in names)):
         n_candidates += 1
         full = dict(zip(names, map(float, combo)))
@@ -210,13 +242,15 @@ def calibrate(
         rates = {k[len(PRE_RATE_PREFIX):]: v for k, v in full.items() if k.startswith(PRE_RATE_PREFIX)}
         scenarios = _with_pre_rates(base, rates, obstruction.input_name) if fit_pre else base
         try:
-            sim = simulate(adapter, scenarios, params, seeds)
+            sim = simulate(adapter, scenarios, params, seeds, cache=cache, workers=workers)
         except SimulatorUnavailableError:
             raise
         except SimulatorError:
             n_failed += 1
             continue
         scored.append((rmse(sim, observed), full, sim))
+        if progress is not None:
+            progress(n_candidates, n_total, len(cache))
     if not scored:
         raise SimulatorError(f"all {n_candidates} parameter combinations failed to simulate")
 
@@ -245,6 +279,7 @@ def predict(
     phase: Phase = Phase.POST,
     seeds: Sequence[int] = (0,),
     obstruction_input: str | None = OBSTRUCTION_INPUT,
+    workers: int = 1,
 ) -> dict[Key, float]:
     """Simulate ``phase`` with fixed (calibrated) parameters.
 
@@ -256,4 +291,4 @@ def predict(
     scenarios = build_scenarios(ds, phase)
     if obstruction_input:
         _require_input(scenarios, obstruction_input, phase)
-    return simulate(adapter, scenarios, params, seeds)
+    return simulate(adapter, scenarios, params, seeds, workers=workers)

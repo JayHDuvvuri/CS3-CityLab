@@ -90,3 +90,30 @@ def test_unavailable_adapter_raises_immediately(ds):
     with pytest.raises(SimulatorUnavailableError):
         calibrate(adapter, ds, SPACE, obstruction=OBSERVED)
     assert adapter.calls == []
+
+
+def test_cache_avoids_repeat_runs_and_keeps_result(ds):
+    space = {"free_speed_mph": [9.0, 10.0], "blockage_delay_s": [40.0]}
+    cfg = ObstructionConfig(pre_candidates=(12.0, 30.0))
+    adapter = FakeAdapter()
+    result = calibrate(adapter, ds, space, obstruction=cfg)
+    # 2 free speeds x (peak rate only affects 3 peak scenarios, off-peak rate 3 off-peak):
+    # unique runs = 2 x (2 x 3 + 2 x 3) = 24, not 2 x 4 combos x 6 scenarios = 48
+    assert result.n_candidates == 8
+    assert len(adapter.calls) == 24
+    assert result.fitted_pre_obstruction == {"off_peak": 12.0, "peak": 30.0}
+
+
+def test_parallel_workers_match_serial(ds):
+    space = {"free_speed_mph": [9.0, 10.0, 11.0], "blockage_delay_s": [30.0, 40.0]}
+    serial = calibrate(FakeAdapter(), ds, space, obstruction=OBSERVED)
+    parallel = calibrate(FakeAdapter(), ds, space, obstruction=OBSERVED, workers=4)
+    assert serial.params == parallel.params
+    assert serial.rmse_mph == pytest.approx(parallel.rmse_mph)
+    assert serial.simulated_mph == parallel.simulated_mph
+
+
+def test_progress_callback(ds):
+    seen = []
+    calibrate(FakeAdapter(), ds, SPACE, obstruction=OBSERVED, progress=lambda i, n, runs: seen.append((i, n)))
+    assert seen[-1] == (16, 16)
