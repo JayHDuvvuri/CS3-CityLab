@@ -41,7 +41,8 @@ from citylab.data.ace_build import (
     write_csv,
 )
 from citylab.data.loader import _load_corridors
-from citylab.scenario import HEADWAY_INPUT
+from citylab.data.ace_build import PERIOD_HOURS
+from citylab.scenario import BACKGROUND_INPUT, HEADWAY_INPUT
 
 TEMPLATE = Path("tests/fixtures/ace_m2_m4_template.csv")
 
@@ -61,6 +62,37 @@ SEGMENT = SegmentDef(
 )
 
 
+def background_volume(path: Path, locations: list[str], downloaded: str) -> tuple[dict[str, float], str]:
+    """Weekday vehicles per hour per period, averaged over count days and locations.
+
+    NYC DOT 7ym2-wayt rows are 15-minute volumes. The counts predate the study
+    window (2017); the fitted background_scale parameter absorbs the level.
+    """
+    import datetime as _dt
+    from collections import defaultdict as _dd
+
+    rows = json.loads(path.read_text())
+    per_loc = {}
+    detail = []
+    for loc in locations:
+        hourly = _dd(float)
+        days = set()
+        for r in rows:
+            if r["fromst"] != loc:
+                continue
+            d = _dt.date(int(r["yr"]), int(r["m"]), int(r["d"]))
+            if d.weekday() >= 5:
+                continue
+            days.add(d)
+            hourly[int(r["hh"])] += float(r["vol"])
+        if not days:
+            raise SystemExit(f"no weekday NYC DOT counts for {loc!r}")
+        per_loc[loc] = {p: sum(hourly[h] for h in hs) / len(days) / len(hs) for p, hs in PERIOD_HOURS.items()}
+        detail.append(f"{loc} {min(days)}..{max(days)} ({len(days)} weekdays)")
+    out = {p: sum(v[p] for v in per_loc.values()) / len(per_loc) for p in PERIOD_HOURS}
+    return out, f"NYC Open Data 7ym2-wayt downloaded {downloaded}; 5 Av SB; mean of " + "; ".join(detail)
+
+
 def _read(path: Path):
     with path.open(newline="", encoding="utf-8") as fh:
         yield from csv.DictReader(fh)
@@ -77,8 +109,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--raw", type=Path, default=Path("data/raw"))
     ap.add_argument("--out", type=Path, default=Path("data/ace_m2_m4"))
     ap.add_argument("--violation-types", default=None, help="comma list; default all types")
-    ap.add_argument("--exclude-statuses", default="", help="comma list of violation_status values to drop; default none")
-    ap.add_argument("--sumo-config", default="", help="path to the SUMO corridor spec JSON, written into corridors.csv")
+    ap.add_argument("--exclude-statuses", default="TECHNICAL ISSUE/OTHER",
+                    help="comma list of violation_status values to drop (default: TECHNICAL ISSUE/OTHER)")
+    ap.add_argument("--sumo-config", default="data/sumo/m2_m4/spec.json",
+                    help="path to the SUMO corridor spec JSON, written into corridors.csv")
+    ap.add_argument("--first-month", default="2024-08", help="first month of speeds kept (default 2024-08)")
+    ap.add_argument("--last-month", default="2026-04", help="last month of speeds kept (default 2026-04)")
+    ap.add_argument("--atr-locations", default="East 61 Street,East 52 Street",
+                    help="NYC DOT count locations (fromst) averaged for background traffic")
     args = ap.parse_args(argv)
 
     manifest = json.loads((args.raw / "manifest.json").read_text())
@@ -99,7 +137,8 @@ def main(argv: list[str] | None = None) -> int:
 
     # bus_speeds.csv
     seg_rows = list(_read(args.raw / files["58t6-89vi"]["file"])) + list(_read(args.raw / files["kufs-yh3x"]["file"]))
-    agg = aggregate_segment_speeds(seg_rows, SEGMENT)
+    agg = {k: v for k, v in aggregate_segment_speeds(seg_rows, SEGMENT).items()
+           if args.first_month <= k[1] <= args.last_month}
     seg_src = {"2024": src("58t6-89vi"), "2025": src("kufs-yh3x"), "2026": src("kufs-yh3x")}
     speed_rows = [
         [corridor.corridor_id, route, month, period, f"{miles / hours:.4f}", seg_src[month[:4]], f"{hours:.3f}"]
@@ -114,7 +153,12 @@ def main(argv: list[str] | None = None) -> int:
     # scenario_inputs.csv: headway for every month with speeds; obstruction
     # rates for months from the camera start onward
     trips = aggregate_trips(seg_rows, SEGMENT)
+    background, bg_src = background_volume(args.raw / files["7ym2-wayt"]["file"],
+                                           [x.strip() for x in args.atr_locations.split(",")], stamp["7ym2-wayt"])
     input_rows = []
+    for m in sorted({m for _, m, _ in agg}):
+        for period in ("peak", "off_peak"):
+            input_rows.append([corridor.corridor_id, m, period, BACKGROUND_INPUT, f"{background[period]:.1f}", bg_src])
     for m in sorted({m for _, m, _ in agg}):
         hours = month_period_hours(m)
         for period in ("peak", "off_peak"):

@@ -133,6 +133,42 @@ def fetch_all(q: dict, out: Path) -> int:
     return n
 
 
+NYC_ATR = "https://data.cityofnewyork.us/resource/7ym2-wayt.json"
+# NYC DOT automated traffic counts on southbound 5 Av inside the test segment
+# (61 St and 52 St, 2017) and just south of it (35 St, 2021).
+ATR_WHERE = (
+    "boro='Manhattan' AND street='5 AVENUE' AND direction='SB' AND ((fromst='East 52 Street' AND yr=2017) "
+    "OR (fromst='East 61 Street' AND yr=2017) OR (fromst='East 35 Street' AND yr=2021))"
+)
+GTFS_URL = "http://web.mta.info/developers/data/nyct/bus/google_transit_manhattan.zip"
+
+
+def fetch_extra(out: Path) -> list[dict]:
+    """NYC DOT traffic counts and the MTA Manhattan bus GTFS."""
+    files = []
+    started = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    url = NYC_ATR + "?" + urllib.parse.urlencode({"$where": ATR_WHERE, "$limit": 50000})
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=300) as resp:
+        data = resp.read()
+    (out / "nycdot").mkdir(exist_ok=True)
+    (out / "nycdot" / "atr_5av_7ym2-wayt.json").write_bytes(data)
+    files.append({"dataset_id": "7ym2-wayt", "file": "nycdot/atr_5av_7ym2-wayt.json", "where": ATR_WHERE,
+                  "rows": len(json.loads(data)), "downloaded_at": started})
+    import zipfile
+    req = urllib.request.Request(GTFS_URL, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=300) as resp:
+        blob = resp.read()
+    gtfs = out / "gtfs"
+    gtfs.mkdir(exist_ok=True)
+    (gtfs / "google_transit_manhattan.zip").write_bytes(blob)
+    with zipfile.ZipFile(gtfs / "google_transit_manhattan.zip") as z:
+        z.extractall(gtfs / "manhattan")
+    files.append({"dataset_id": "mta-gtfs-manhattan-bus", "file": "gtfs/manhattan", "url": GTFS_URL,
+                  "downloaded_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    return files
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=Path("data/raw"))
@@ -153,6 +189,7 @@ def main(argv: list[str] | None = None) -> int:
             "rows": n,
             "downloaded_at": started.isoformat(timespec="seconds"),
         })
+    manifest["files"].extend(fetch_extra(args.out))
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps(manifest, indent=2))
     return 0

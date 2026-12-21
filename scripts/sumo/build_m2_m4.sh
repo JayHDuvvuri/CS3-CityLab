@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Rebuild the M2/M4 test-segment network and corridor spec from scratch.
 # Downloads the OSM extract (Overpass) and NYC DOT bus lanes (ycrg-ses3) into
-# data/raw/ if they are missing. See docs/sumo_network_build.md.
+# data/raw/ if they are missing. Needs scripts/fetch_ace_data.py to have run
+# first (violations and GTFS). See docs/sumo_network_build.md.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 PY=.venv/bin/python
@@ -39,5 +40,6 @@ netconvert --sumo-net-file "$OUT/m2_m4_base.net.xml" --edge-files "$OUT/bus_lane
 $PY scripts/sumo/check_network.py "$OUT/m2_m4.net.xml" "$RAW/osm/m2_m4_5av.osm" "$DOT" "${CHECK_ARGS[@]}" \
     --json "$OUT/check_patched.json" > /dev/null
 $PY scripts/sumo/build_corridor_spec.py "$OUT/m2_m4.net.xml" "$RAW/osm/m2_m4_5av.osm" "$OUT/check_patched.json" \
-    "$OUT/spec.json" --stop "400124,40.772446,-73.967247" --stop "400518,40.753191,-73.981154"
+    "$OUT/spec.json" --gtfs "$RAW/gtfs/manhattan" --routes M2,M4 --first-stop 400124 --last-stop 400135 \
+    --violations "$RAW/violations_kh8p-hcbm.csv" --violations-from 2025-08-01 --violations-to 2026-05-01
 echo "built $OUT"
