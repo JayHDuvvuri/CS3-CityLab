@@ -48,7 +48,28 @@ If the predicted change is close to the measured change, that is evidence the
 modeling chain can reproduce a known real-world effect before it is used on
 proposals whose outcome is unknown.
 
-### Status
+### M2/M4 run
+
+The rediscovery test has been run on M2/M4 (southbound 5 Av, 72 St to
+41/42 St). Results: [docs/results_ace_m2_m4.md](docs/results_ace_m2_m4.md).
+Every modeling and data decision: [docs/decisions.md](docs/decisions.md).
+To reproduce:
+
+```
+.venv/bin/pip install eclipse-sumo
+.venv/bin/python scripts/fetch_ace_data.py
+.venv/bin/python scripts/build_ace_dataset.py
+scripts/sumo/build_m2_m4.sh
+.venv/bin/python scripts/run_ace_rediscovery.py --data-dir data/ace_m2_m4 \
+  --corridor M2_M4_5AV_MADISON \
+  --param "bus_dwell_s@peak=50,60,70,80,90,100" --param "bus_dwell_s@off_peak=50,60,70,80,90,100" \
+  --param "blockage_duration_s=300,600" --param "background_scale=0.5,0.85" \
+  --obstruction-option fit_pre --pre-obstruction 0.5,1,2,4,8,16 --seeds 3 --workers 10 \
+  --sweep-reference-file data/ace_m2_m4/warning_period_rates.csv \
+  --sweep-reference-label "warning-period violation rate (provisional choice)"
+```
+
+## Status
 
 See the "Status" section at the end of this file for what is implemented,
 what is stubbed, and what data is still needed.
@@ -149,9 +170,6 @@ Stubbed / TODO:
   (dwell as stop durations), and an additional file (bus stops and
   bus-lane obstruction flows) from a JSON corridor spec. The generated
   files have not been run through SUMO yet.
-- An M2/M4 test-segment network and spec exist (docs/sumo_network_build.md),
-  but the network has no general traffic. On it, bus speed does not respond
-  to the obstruction input, so the M2/M4 rediscovery run has not been done.
 - Camera violation counts are passed to the simulator unscaled as
   obstruction events per hour. Whether and how to convert them is an open
   decision (TODO in `citylab/calibration.py`).
