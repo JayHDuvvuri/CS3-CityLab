@@ -72,6 +72,8 @@ class SpeedObservation:
     time_period: str
     avg_speed_mph: float
     source: str
+    bus_hours: float | None = None
+    """Total bus operating hours behind ``avg_speed_mph`` (optional weight)."""
 
 
 @dataclass
@@ -86,13 +88,22 @@ class CorridorDataset:
     def corridor_speeds(self, phase: Phase) -> dict[tuple[str, str], float]:
         """Corridor-level observed speed per (month, time_period).
 
-        Route-level speeds are combined with an unweighted mean.
-        TODO: weight by bus trips or bus-miles once that data is available.
+        If ``bus_hours`` is given, route speeds are combined as total bus-miles
+        over total bus-hours (sum(speed * hours) / sum(hours)), which is the
+        same distance-over-time aggregation the SUMO adapter uses. Otherwise
+        they are combined with an unweighted mean.
         """
-        groups: dict[tuple[str, str], list[float]] = defaultdict(list)
+        groups: dict[tuple[str, str], list[SpeedObservation]] = defaultdict(list)
         for o in self.observations(phase):
-            groups[(o.month, o.time_period)].append(o.avg_speed_mph)
-        return {k: fmean(v) for k, v in sorted(groups.items())}
+            groups[(o.month, o.time_period)].append(o)
+        out: dict[tuple[str, str], float] = {}
+        for k, obs in sorted(groups.items()):
+            if all(o.bus_hours is not None for o in obs):
+                hours = sum(o.bus_hours for o in obs)  # type: ignore[misc]
+                out[k] = sum(o.avg_speed_mph * o.bus_hours for o in obs) / hours  # type: ignore[operator]
+            else:
+                out[k] = fmean(o.avg_speed_mph for o in obs)
+        return out
 
     def inputs_for(self, month: str, time_period: str) -> dict[str, float]:
         try:
@@ -210,6 +221,7 @@ def _load_corridors(path: Path) -> list[Corridor]:
 def _load_speeds(path: Path, corridor: Corridor) -> list[SpeedObservation]:
     seen: set[tuple[str, str, str]] = set()
     out: list[SpeedObservation] = []
+    has_hours: set[bool] = set()
     for line, row in _rows(path, SPEED_COLUMNS):
         if _required(path, line, row, "corridor_id") != corridor.corridor_id:
             continue
@@ -225,7 +237,17 @@ def _load_speeds(path: Path, corridor: Corridor) -> list[SpeedObservation]:
         if key in seen:
             raise _err(path, line, f"duplicate observation for route/month/time_period {key}")
         seen.add(key)
-        out.append(SpeedObservation(corridor.corridor_id, route, month, tp, speed, _required(path, line, row, "source")))
+        hours = None
+        if row.get("bus_hours"):
+            hours = _parse_float(path, line, "bus_hours", row["bus_hours"])
+            if hours <= 0:
+                raise _err(path, line, f"bus_hours must be > 0, got {hours}")
+        has_hours.add(hours is not None)
+        if len(has_hours) > 1:
+            raise _err(path, line, "bus_hours must be given for every row of a corridor or for none")
+        out.append(
+            SpeedObservation(corridor.corridor_id, route, month, tp, speed, _required(path, line, row, "source"), hours)
+        )
     if not out:
         raise DataValidationError(f"{path}: no speed observations for corridor {corridor.corridor_id!r}")
     return out
