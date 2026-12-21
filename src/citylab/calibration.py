@@ -10,7 +10,7 @@ Pre-period obstruction input
 ----------------------------
 Camera violation records only exist once cameras run, so there is no
 camera-based obstruction rate for the pre period. How to fill that gap is an
-open decision (see docs/obstruction_measure.md on the docs branch). The
+open decision (see docs/obstruction_measure.md). The
 choice is an explicit ``ObstructionConfig`` argument:
 
 - ``FIT_PRE`` (default, "Option C"): the pre-period obstruction rate is a
@@ -24,7 +24,12 @@ The sensitivity sweep ("Option D") is in ``citylab.sensitivity``.
 
 TODO (open decision): camera violation counts are not the same quantity as
 obstruction events per hour seen by the simulator; cameras sample only when
-an equipped bus passes. No conversion is applied here. Under FIT_PRE the
+an equipped bus passes. Per MTA's ACE page (as quoted in the project brief,
+not retrieved here), a vehicle standing in a bus lane is ticketed only if it
+stays more than 5 minutes and is seen by two buses, so shorter blockages
+that still delay buses are not counted. Which violation types and statuses
+count is also a choice (see docs/obstruction_measure.md). No conversion is
+applied here. Under FIT_PRE the
 pre value is fitted in simulator units while the post value is in camera
 units, so any scale mismatch goes straight into the predicted change.
 """

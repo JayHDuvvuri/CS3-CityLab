@@ -104,12 +104,11 @@ Nothing below has been collected. Candidate sources should be checked
 before use; none of them have been downloaded or verified in this
 repository.
 
-- **M2/M4 template.** `tests/fixtures/ace_m2_m4_template.csv` holds a
-  corridors.csv row for 5 Av / Madison Av (M2, M4) with camera_start
-  2025-04-28 and enforcement_start 2025-07-18. The dates are not yet
-  confirmed by the team, and the `source` field is a TODO until the MTA
-  press release URLs are copied in. No bus_speeds.csv or
-  scenario_inputs.csv rows exist for this corridor.
+- **M2/M4 template.** `tests/fixtures/ace_m2_m4_template.csv` holds the
+  corridors.csv row for 5 Av / Madison Av (M2, M4): camera_start
+  2025-05-19 (verified in data.ny.gov data), enforcement_start 2025-07-18
+  (press release, not retrievable). See docs/corridor_candidates.md for
+  the date discrepancy. The corridor is a working choice, not confirmed.
 - **Corridor choice and dates.** One ACE corridor with its route list,
   camera start date, and enforcement start date, with a citation.
   Candidate: MTA announcements of ACE route expansions.
