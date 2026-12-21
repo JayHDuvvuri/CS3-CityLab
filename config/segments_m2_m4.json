@@ -1,0 +1,38 @@
+{
+ "corridor_template": "tests/fixtures/ace_m2_m4_template.csv",
+ "osm_bbox": [40.7400, -73.9900, 40.7760, -73.9620],
+ "segments": [
+  {
+   "corridor_id": "M2_M4_5AV_SB",
+   "corridor_name": "5 Av southbound, E 72 St to W 41/42 St (M2, M4)",
+   "note": "M2 timepoint pair ends at W 41 St until 2024-08 and W 42 St after; M4 ends at W 41 St throughout.",
+   "osm_street": "5th Avenue",
+   "dot_street": "5 AVENUE",
+   "violation_stop_prefix": "5 AV/",
+   "first_stop_lat": 40.772446,
+   "last_stop_lat": 40.753191,
+   "timepoint_pairs": {"M2": [["400124", "400518"], ["400124", "400135"]], "M4": [["400124", "400518"]]},
+   "check_stops": ["40.772446,-73.967247", "40.753191,-73.981154"],
+   "gtfs_first_stop": "400124",
+   "gtfs_last_stop": "400135",
+   "atr_locations": ["5 AVENUE|East 61 Street", "5 AVENUE|East 52 Street", "5 AVENUE|East 35 Street"],
+   "atr_cross_locations": ["WEST 53 STREET|5 Avenue"]
+  },
+  {
+   "corridor_id": "M2_M4_MADISON_NB",
+   "corridor_name": "Madison Av northbound, E 28/32 St to E 57/58 St (M2, M4)",
+   "note": "M4 timepoint pair is E 32 St to E 57 St; M2 is E 28 St to E 57 St until 2024-08 and E 28 St to E 58 St after. The model runs both from the E 28 St stop to the E 58 St stop. No NYC DOT count exists on Madison in the segment since 2017; the 5 Av counts are used as a proxy and background_scale is fitted per corridor.",
+   "osm_street": "Madison Avenue",
+   "dot_street": "MADISON AVENUE",
+   "violation_stop_prefix": "MADISON AV/",
+   "first_stop_lat": 40.744189,
+   "last_stop_lat": 40.762702,
+   "timepoint_pairs": {"M2": [["405380", "400363"], ["405380", "400024"]], "M4": [["400353", "400363"]]},
+   "check_stops": ["40.744189,-73.985425", "40.762702,-73.971997"],
+   "gtfs_first_stop": "405380",
+   "gtfs_last_stop": "400024",
+   "atr_locations": ["5 AVENUE|East 61 Street", "5 AVENUE|East 52 Street", "5 AVENUE|East 35 Street"],
+   "atr_cross_locations": ["WEST 53 STREET|5 Avenue"]
+  }
+ ]
+}

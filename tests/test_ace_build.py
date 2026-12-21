@@ -103,3 +103,14 @@ def test_aggregate_trips_combines_routes():
 
     rows = [seg_row(trips=10), seg_row(route="R2", nxt="C", trips=5), seg_row(hour=12, trips=3), seg_row(nxt="Z", trips=99)]
     assert aggregate_trips(rows, SEG) == {("2024-03", "peak"): 15.0, ("2024-03", "off_peak"): 3.0}
+
+
+def test_on_segment_northbound():
+    from citylab.data.ace_build import on_segment
+
+    nb = SegmentDef(first_stop_lat=40.744, last_stop_lat=40.763, violation_stop_prefix="MADISON AV/", timepoint_pairs={})
+    row = {"stop_name": "MADISON AV/E 40 ST", "bus_stop_latitude": "40.744"}
+    assert on_segment(row, nb)  # at the first timepoint
+    assert not on_segment({**row, "bus_stop_latitude": "40.763"}, nb)  # at the last: past the segment
+    assert not on_segment({**row, "bus_stop_latitude": "40.740"}, nb)
+    assert not on_segment({**row, "stop_name": "5 AV/E 40 ST"}, nb)

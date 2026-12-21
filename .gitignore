@@ -35,3 +35,5 @@ sumo_runs/
 # Generated SUMO networks (rebuild with scripts/sumo/build_m2_m4.sh)
 data/sumo/**/*.net.xml
 data/sumo/**/*.netconvert.log
+data/sumo/base/
+data/sumo/**/progression.rou.xml
