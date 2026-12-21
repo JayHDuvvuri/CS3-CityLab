@@ -306,3 +306,31 @@ def test_loading_sites_flows(tmp_path):
 def test_loading_rate_needs_sites(tmp_path):
     with pytest.raises(SumoSpecError, match="loading_sites"):
         _write(tmp_path, _scenario(loading_events_per_hour=5.0), {"bus_dwell_s": 20.0})
+
+
+def test_explicit_events_common_random_numbers(tmp_path):
+    from citylab.adapters.sumo_inputs import BlockageSite
+
+    kw = dict(explicit_events=True, loading_sites=(BlockageSite("e2_0", 150.0),),
+              blockage_durations=((300.0, 0.5), (900.0, 0.5)))
+
+    def blockers(load, seed=3, sub="a"):
+        d = tmp_path / f"{sub}{load}{seed}"
+        d.mkdir()
+        spec = synthetic_sumo_spec(tmp_path, **kw)
+        write_inputs(spec, Scenario("SYN", "x", {"bus_lane_violations_per_hour": 20.0, "loading_events_per_hour": load}, seed),
+                     {"bus_dwell_s": 20.0}, d)
+        root = ET.parse(d / ADDITIONAL_FILE).getroot()
+        vs = root.findall("vehicle")
+        assert root.findall("flow") == []
+        departs = [float(v.get("depart")) for v in vs]
+        assert departs == sorted(departs)
+        return ([(v.get("depart"), v.get("route"), v.find("stop").get("duration")) for v in vs if v.get("type") == "bus_lane_blocker"],
+                sum(1 for v in vs if v.get("type") == "loading_vehicle"))
+
+    b0, n0 = blockers(0.0)
+    b8, n8 = blockers(8.0)
+    assert b0 == b8 and b0  # same obstruction events whatever the loading rate
+    assert n0 == 0 and n8 > 0
+    b_other, _ = blockers(0.0, seed=4, sub="b")
+    assert b_other != b0

@@ -3,21 +3,64 @@
  "corridor_id": "M2_M4_5AV_SB",
  "data_dir": "data/ace_m2_m4",
  "calibration_results": "results/ace_rediscovery_M2_M4_5AV_SB.json",
- "base": {"month": "2025-10", "period": "peak"},
+ "base": {
+  "month": "2025-10",
+  "period": "peak"
+ },
  "change": {
   "name": "Curbside loading zone, 5 Av between E 65 and E 64 St (hypothetical)",
   "description": "A loading zone on the west curb of southbound 5 Av, mid-block, in the curb lane that is otherwise a bus lane from 7 AM to 7 PM. Delivery vehicles stand in that lane while loading.",
-  "sites": [{"location": "1533402211#0_0", "pos": 30.0}],
+  "sites": [
+   {
+    "location": "1533402211#0_0",
+    "pos": 30.0
+   }
+  ],
   "duration_s": 600
  },
  "fix": {
   "name": "Same loading zone moved to E 64 St just east of 5 Av (hypothetical)",
   "description": "The same deliveries use the curb of E 64 St 20 m past 5 Av instead of the 5 Av bus lane.",
-  "sites": [{"location": "5670029#0_0", "pos": 20.0}],
+  "sites": [
+   {
+    "location": "5670029#0_0",
+    "pos": 20.0
+   }
+  ],
   "duration_s": 600
  },
- "levels": [2, 4, 6, 8, 12, 16, 24],
- "traffic_factors": [0.5, 1.0, 1.5],
- "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
- "criterion": {"max_mean_speed_drop_pct": 10.0, "max_p90_time_increase_pct": 20.0}
+ "levels": [
+  2,
+  4,
+  8,
+  12,
+  16,
+  24,
+  36,
+  48
+ ],
+ "traffic_factors": [
+  1.0,
+  2.0,
+  3.33
+ ],
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "criterion": {
+  "max_mean_speed_drop_pct": 10.0,
+  "max_p90_time_increase_pct": 20.0
+ },
+ "traffic_note": "Traffic factors multiply the calibrated background_scale (0.3). 3.33 brings general traffic to the NYC DOT counted volume; the pre-period speed data fit background_scale 0.3 and 0.9 almost equally well."
 }
