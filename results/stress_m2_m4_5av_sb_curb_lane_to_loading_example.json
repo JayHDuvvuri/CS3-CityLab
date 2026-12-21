@@ -1,0 +1,1225 @@
+{
+ "proposal": "config/proposals/m2_m4_5av_sb_curb_lane_to_loading_example.json",
+ "note": "HYPOTHETICAL example to exercise the stress test. It is not a real NYC DOT or MTA proposal.",
+ "corridor_id": "M2_M4_5AV_SB",
+ "base": {
+  "month": "2025-10",
+  "period": "peak"
+ },
+ "inputs": {
+  "background_veh_per_hour": 1106.8,
+  "cross_street_veh_per_hour": 411.6,
+  "bus_headway_s": 278.3,
+  "dwell_index": 1.0546,
+  "bus_lane_violations_per_hour": 1.3261,
+  "violations_mobile_bus_lane_per_hour": 0.2609,
+  "violations_mobile_bus_stop_per_hour": 1.0652,
+  "violations_mobile_double_parked_per_hour": 0.0
+ },
+ "params": {
+  "background_scale": 0.3,
+  "bus_dwell_s": 60.0
+ },
+ "criterion": {
+  "max_mean_speed_drop_pct": 10.0,
+  "max_p90_time_increase_pct": 20.0
+ },
+ "wall_time_s": 413.9,
+ "change": {
+  "name": "Curb bus lane between E 72 and E 61 St converted to loading, 7 AM to 7 PM (hypothetical)",
+  "description": "Loading allowed in the curb lane mid-block on every block without a bus stop from edge 1530262945#0 to 1174928402#0 (6 blocks; skipped ['1530567894#0', '195743342#0', '1532515756#0', '1532178066#0', '1174928402#0']).",
+  "sites": [
+   {
+    "location": "1530262945#0_0",
+    "pos": 31.52
+   },
+   {
+    "location": "195743339#0_0",
+    "pos": 30.65
+   },
+   {
+    "location": "1530526470#0_0",
+    "pos": 30.87
+   },
+   {
+    "location": "195743335#0_0",
+    "pos": 30.42
+   },
+   {
+    "location": "1533402211#0_0",
+    "pos": 29.58
+   },
+   {
+    "location": "1532515755#0_0",
+    "pos": 31.06
+   }
+  ],
+  "duration_s": 600
+ },
+ "fix": {
+  "name": "The same loading moved to the adjoining cross streets (2 sites) (hypothetical)",
+  "description": "Each block's loading moved onto the first cross street leaving the corridor at the block's downstream end, 20 m from the avenue: East 64th Street, East 70th Street",
+  "sites": [
+   {
+    "location": "1498953220#0_0",
+    "pos": 20.0
+   },
+   {
+    "location": "5670029#0_0",
+    "pos": 20.0
+   }
+  ],
+  "duration_s": 600
+ },
+ "rows_change": [
+  {
+   "traffic_factor": 1.0,
+   "level": 0.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.422900708657671,
+   "p90_time_per_mile_s": 786.6945957648278,
+   "buffer_index": 0.317612001944851,
+   "bus_lane_changes_per_trip": 11.322222222222223,
+   "speed_se_mph": 0.04281099293827365
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 6.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.442636695957962,
+   "p90_time_per_mile_s": 786.0808954643031,
+   "buffer_index": 0.32142253399942966,
+   "bus_lane_changes_per_trip": 12.738888888888889,
+   "speed_se_mph": 0.04945618433432423
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 12.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.443472068405605,
+   "p90_time_per_mile_s": 788.0012265008056,
+   "buffer_index": 0.3217165598955705,
+   "bus_lane_changes_per_trip": 14.28888888888889,
+   "speed_se_mph": 0.04289542690819024
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 24.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.4457057424807305,
+   "p90_time_per_mile_s": 800.3313632224933,
+   "buffer_index": 0.3222140985216738,
+   "bus_lane_changes_per_trip": 15.677777777777777,
+   "speed_se_mph": 0.04770442107768569
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 36.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.429673070398182,
+   "p90_time_per_mile_s": 786.7866565805978,
+   "buffer_index": 0.3192550844600526,
+   "bus_lane_changes_per_trip": 16.605555555555554,
+   "speed_se_mph": 0.04194378033232902
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 48.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.445166437562852,
+   "p90_time_per_mile_s": 801.5009822947511,
+   "buffer_index": 0.3220794233766536,
+   "bus_lane_changes_per_trip": 16.866666666666667,
+   "speed_se_mph": 0.049165702012468074
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 72.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.4307473220626,
+   "p90_time_per_mile_s": 799.0939723931966,
+   "buffer_index": 0.3186268690343296,
+   "bus_lane_changes_per_trip": 16.93888888888889,
+   "speed_se_mph": 0.044660515210821525
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 96.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.428523655146707,
+   "p90_time_per_mile_s": 798.5078398951088,
+   "buffer_index": 0.31799534278845315,
+   "bus_lane_changes_per_trip": 17.227777777777778,
+   "speed_se_mph": 0.048466684348020414
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 144.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.439796499924779,
+   "p90_time_per_mile_s": 817.329205667043,
+   "buffer_index": 0.32078048503138235,
+   "bus_lane_changes_per_trip": 17.183333333333334,
+   "speed_se_mph": 0.05014513774695541
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 0.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.4008768768888045,
+   "p90_time_per_mile_s": 831.0438523638218,
+   "buffer_index": 0.3122540610827197,
+   "bus_lane_changes_per_trip": 11.355555555555556,
+   "speed_se_mph": 0.046425216607859435
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 6.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.4048424016756975,
+   "p90_time_per_mile_s": 786.0459032419124,
+   "buffer_index": 0.3132235329371174,
+   "bus_lane_changes_per_trip": 12.777777777777779,
+   "speed_se_mph": 0.042301278399164095
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 12.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.402746749901074,
+   "p90_time_per_mile_s": 801.4776812978257,
+   "buffer_index": 0.31182749265542237,
+   "bus_lane_changes_per_trip": 14.327777777777778,
+   "speed_se_mph": 0.043323446150415126
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 24.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.414954446532007,
+   "p90_time_per_mile_s": 799.1590982263175,
+   "buffer_index": 0.31474953075218054,
+   "bus_lane_changes_per_trip": 15.833333333333334,
+   "speed_se_mph": 0.04517002306179361
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 36.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.3949911903753645,
+   "p90_time_per_mile_s": 817.3943315001638,
+   "buffer_index": 0.31082977130589357,
+   "bus_lane_changes_per_trip": 16.783333333333335,
+   "speed_se_mph": 0.03710169177615792
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 48.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.383550565937072,
+   "p90_time_per_mile_s": 800.9593395315298,
+   "buffer_index": 0.30712093845155203,
+   "bus_lane_changes_per_trip": 17.022222222222222,
+   "speed_se_mph": 0.03994276361030356
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 72.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.3870342445217165,
+   "p90_time_per_mile_s": 793.1675215791965,
+   "buffer_index": 0.30889853163375797,
+   "bus_lane_changes_per_trip": 17.244444444444444,
+   "speed_se_mph": 0.04275918004179198
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 96.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.403542388377039,
+   "p90_time_per_mile_s": 800.9826215537021,
+   "buffer_index": 0.3129089050304116,
+   "bus_lane_changes_per_trip": 17.461111111111112,
+   "speed_se_mph": 0.040933892521560926
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 144.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.404037144255425,
+   "p90_time_per_mile_s": 819.3481064937902,
+   "buffer_index": 0.31214025154682434,
+   "bus_lane_changes_per_trip": 17.322222222222223,
+   "speed_se_mph": 0.04746276145793197
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 0.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.314508975912889,
+   "p90_time_per_mile_s": 787.9319465363121,
+   "buffer_index": 0.2912630004583162,
+   "bus_lane_changes_per_trip": 11.894444444444444,
+   "speed_se_mph": 0.0476221523155848
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 6.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.1683916124687626,
+   "p90_time_per_mile_s": 874.0311241152403,
+   "buffer_index": 0.2605768559051692,
+   "bus_lane_changes_per_trip": 13.177777777777777,
+   "speed_se_mph": 0.057407150069105656
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 12.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.004710790868122,
+   "p90_time_per_mile_s": 903.2660631836227,
+   "buffer_index": 0.27388902098609014,
+   "bus_lane_changes_per_trip": 14.916666666666666,
+   "speed_se_mph": 0.048503144828850646
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 24.0,
+   "n_trips": 180,
+   "mean_speed_mph": 4.783489017635873,
+   "p90_time_per_mile_s": 954.0625685392986,
+   "buffer_index": 0.29452894605012153,
+   "bus_lane_changes_per_trip": 16.994444444444444,
+   "speed_se_mph": 0.05575065137797082
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 36.0,
+   "n_trips": 180,
+   "mean_speed_mph": 4.644288850718898,
+   "p90_time_per_mile_s": 962.5317878161338,
+   "buffer_index": 0.32409028708105675,
+   "bus_lane_changes_per_trip": 18.533333333333335,
+   "speed_se_mph": 0.036339575365677154
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 48.0,
+   "n_trips": 180,
+   "mean_speed_mph": 4.550445267791693,
+   "p90_time_per_mile_s": 1013.3251581209206,
+   "buffer_index": 0.29933827446622235,
+   "bus_lane_changes_per_trip": 19.52777777777778,
+   "speed_se_mph": 0.02710800746617144
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 72.0,
+   "n_trips": 180,
+   "mean_speed_mph": 4.452870198865949,
+   "p90_time_per_mile_s": 1014.5625088924049,
+   "buffer_index": 0.2776050582749398,
+   "bus_lane_changes_per_trip": 19.905555555555555,
+   "speed_se_mph": 0.02963733549974692
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 96.0,
+   "n_trips": 180,
+   "mean_speed_mph": 4.488082169808715,
+   "p90_time_per_mile_s": 1013.3251581209206,
+   "buffer_index": 0.2726062434279894,
+   "bus_lane_changes_per_trip": 20.355555555555554,
+   "speed_se_mph": 0.03381157698629881
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 144.0,
+   "n_trips": 180,
+   "mean_speed_mph": 4.480412192146533,
+   "p90_time_per_mile_s": 1013.9763953690702,
+   "buffer_index": 0.2882701215991932,
+   "bus_lane_changes_per_trip": 20.2,
+   "speed_se_mph": 0.036751462027619246
+  }
+ ],
+ "rows_fix": [
+  {
+   "traffic_factor": 1.0,
+   "level": 0.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.422900708657671,
+   "p90_time_per_mile_s": 786.6945957648278,
+   "buffer_index": 0.317612001944851,
+   "bus_lane_changes_per_trip": 11.322222222222223,
+   "speed_se_mph": 0.04281099293827365
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 6.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.433564491693466,
+   "p90_time_per_mile_s": 786.709242309968,
+   "buffer_index": 0.31922033292150087,
+   "bus_lane_changes_per_trip": 11.28888888888889,
+   "speed_se_mph": 0.04299465239449746
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 12.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.433564002916582,
+   "p90_time_per_mile_s": 786.6945957648278,
+   "buffer_index": 0.319216927670347,
+   "bus_lane_changes_per_trip": 11.28888888888889,
+   "speed_se_mph": 0.04403893595807666
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 24.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.429880893490177,
+   "p90_time_per_mile_s": 786.0433585166782,
+   "buffer_index": 0.3183747773019776,
+   "bus_lane_changes_per_trip": 11.316666666666666,
+   "speed_se_mph": 0.04143830881098759
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 36.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.425357287167313,
+   "p90_time_per_mile_s": 786.0433585166782,
+   "buffer_index": 0.3172270691332502,
+   "bus_lane_changes_per_trip": 11.3,
+   "speed_se_mph": 0.043061930643038045
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 48.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.431012616051985,
+   "p90_time_per_mile_s": 786.2401920261439,
+   "buffer_index": 0.31860045262723596,
+   "bus_lane_changes_per_trip": 11.283333333333333,
+   "speed_se_mph": 0.041402674061890354
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 72.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.430657287578061,
+   "p90_time_per_mile_s": 786.6945957648278,
+   "buffer_index": 0.31851437518549897,
+   "bus_lane_changes_per_trip": 11.283333333333333,
+   "speed_se_mph": 0.044654659213766254
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 96.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.4339150684869795,
+   "p90_time_per_mile_s": 786.2401920261439,
+   "buffer_index": 0.31930535521200404,
+   "bus_lane_changes_per_trip": 11.316666666666666,
+   "speed_se_mph": 0.04280815026595945
+  },
+  {
+   "traffic_factor": 1.0,
+   "level": 144.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.42790010787605,
+   "p90_time_per_mile_s": 786.0579929371949,
+   "buffer_index": 0.3178415786705186,
+   "bus_lane_changes_per_trip": 11.322222222222223,
+   "speed_se_mph": 0.04431268870436734
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 0.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.4008768768888045,
+   "p90_time_per_mile_s": 831.0438523638218,
+   "buffer_index": 0.3122540610827197,
+   "bus_lane_changes_per_trip": 11.355555555555556,
+   "speed_se_mph": 0.046425216607859435
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 6.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.403446020985334,
+   "p90_time_per_mile_s": 786.0433585166782,
+   "buffer_index": 0.31190304882946535,
+   "bus_lane_changes_per_trip": 11.422222222222222,
+   "speed_se_mph": 0.04503763458251948
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 12.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.408684764775219,
+   "p90_time_per_mile_s": 786.0579929371949,
+   "buffer_index": 0.313174847463916,
+   "bus_lane_changes_per_trip": 11.344444444444445,
+   "speed_se_mph": 0.04636057937368043
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 24.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.402840191856997,
+   "p90_time_per_mile_s": 787.4775427976282,
+   "buffer_index": 0.31273396443885476,
+   "bus_lane_changes_per_trip": 11.38888888888889,
+   "speed_se_mph": 0.04413823558355956
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 36.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.409712244299437,
+   "p90_time_per_mile_s": 791.8393700252101,
+   "buffer_index": 0.3134779865571212,
+   "bus_lane_changes_per_trip": 11.422222222222222,
+   "speed_se_mph": 0.04193923118407868
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 48.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.402944514543372,
+   "p90_time_per_mile_s": 824.46635615751,
+   "buffer_index": 0.3118352376344611,
+   "bus_lane_changes_per_trip": 11.394444444444444,
+   "speed_se_mph": 0.03910208491832078
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 72.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.396064181171887,
+   "p90_time_per_mile_s": 786.0433585166782,
+   "buffer_index": 0.31016288666551445,
+   "bus_lane_changes_per_trip": 11.36111111111111,
+   "speed_se_mph": 0.04227295916795852
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 96.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.416814504486415,
+   "p90_time_per_mile_s": 786.0579929371949,
+   "buffer_index": 0.3152022126953583,
+   "bus_lane_changes_per_trip": 11.455555555555556,
+   "speed_se_mph": 0.04366239471984143
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": 144.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.4061731780265445,
+   "p90_time_per_mile_s": 786.0579929371949,
+   "buffer_index": 0.31354674442871305,
+   "bus_lane_changes_per_trip": 11.444444444444445,
+   "speed_se_mph": 0.044518792318935706
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 0.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.314508975912889,
+   "p90_time_per_mile_s": 787.9319465363121,
+   "buffer_index": 0.2912630004583162,
+   "bus_lane_changes_per_trip": 11.894444444444444,
+   "speed_se_mph": 0.0476221523155848
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 6.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.310199576547626,
+   "p90_time_per_mile_s": 786.0579929371949,
+   "buffer_index": 0.2902639194072071,
+   "bus_lane_changes_per_trip": 11.86111111111111,
+   "speed_se_mph": 0.050240345644161716
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 12.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.321619546719984,
+   "p90_time_per_mile_s": 789.7511382050536,
+   "buffer_index": 0.2920839519214556,
+   "bus_lane_changes_per_trip": 12.05,
+   "speed_se_mph": 0.04163224229983021
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 24.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.287397644049093,
+   "p90_time_per_mile_s": 828.065744004817,
+   "buffer_index": 0.2837537133050644,
+   "bus_lane_changes_per_trip": 11.783333333333333,
+   "speed_se_mph": 0.040177559852720895
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 36.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.306587644818437,
+   "p90_time_per_mile_s": 786.1084822414931,
+   "buffer_index": 0.2893862193514915,
+   "bus_lane_changes_per_trip": 11.977777777777778,
+   "speed_se_mph": 0.04888750065828924
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 48.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.31877077181614,
+   "p90_time_per_mile_s": 800.8913987185487,
+   "buffer_index": 0.2913818064278935,
+   "bus_lane_changes_per_trip": 11.983333333333333,
+   "speed_se_mph": 0.050594044934875626
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 72.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.297405561063127,
+   "p90_time_per_mile_s": 827.5401290695643,
+   "buffer_index": 0.28708736258254525,
+   "bus_lane_changes_per_trip": 11.927777777777777,
+   "speed_se_mph": 0.04499564776961822
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 96.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.304952361586643,
+   "p90_time_per_mile_s": 787.9319465363121,
+   "buffer_index": 0.2889340580967952,
+   "bus_lane_changes_per_trip": 11.955555555555556,
+   "speed_se_mph": 0.03951817803355382
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 144.0,
+   "n_trips": 180,
+   "mean_speed_mph": 5.311152023595092,
+   "p90_time_per_mile_s": 823.2516108992161,
+   "buffer_index": 0.28948710696700164,
+   "bus_lane_changes_per_trip": 11.972222222222221,
+   "speed_se_mph": 0.04593259380814414
+  }
+ ],
+ "thresholds_change": [
+  {
+   "traffic_factor": 1.0,
+   "level": null,
+   "first_failing_level": null,
+   "reasons": []
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": null,
+   "first_failing_level": null,
+   "reasons": []
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": 21.98153846153844,
+   "first_failing_level": 24.0,
+   "reasons": [
+    "90th percentile travel time per mile 21.1% above baseline (limit 20%)"
+   ]
+  }
+ ],
+ "thresholds_fix": [
+  {
+   "traffic_factor": 1.0,
+   "level": null,
+   "first_failing_level": null,
+   "reasons": []
+  },
+  {
+   "traffic_factor": 2.0,
+   "level": null,
+   "first_failing_level": null,
+   "reasons": []
+  },
+  {
+   "traffic_factor": 3.33,
+   "level": null,
+   "first_failing_level": null,
+   "reasons": []
+  }
+ ],
+ "explanations_change": [
+  {
+   "summary": "Bus reliability did not break for 'Curb bus lane between E 72 and E 61 St converted to loading, 7 AM to 7 PM (hypothetical)' up to 144 arrivals/hour at traffic factor 1; the chain below is for that highest level.",
+   "broke": false,
+   "level": 144.0,
+   "chain": [
+    "At 144 arrivals/hour, vehicles at 'Curb bus lane between E 72 and E 61 St converted to loading, 7 AM to 7 PM (hypothetical)' stand in the curb lane for 600 s each, so each site is occupied about 100% of the time.",
+    "Buses change lanes 17.2 times per trip, against 11.3 without the change.",
+    "General-traffic occupancy on the site block(s) changes by +3.1 percentage points on average, and general-traffic speed there by -14.4 mph.",
+    "Upstream of the first site, the largest general-traffic occupancy rise is +0.0 points (route block 1 of 33 (1 block(s) before the first site block)); a large rise there would mean the queue spills back past the sites.",
+    "Buses lose 6 s more per trip in total; 49% of it on the site blocks. The largest increases: route block 3 of 33 (a site block) (+1 s per trip); route block 24 of 33 (15 block(s) after a site block) (+1 s per trip); route block 13 of 33 (4 block(s) after a site block) (+1 s per trip) (52% of the added delay).",
+    "Mean bus speed changes +0.3% and 90th percentile travel time per mile +3.9% against the baseline."
+   ],
+   "deltas": [
+    {
+     "edge": "195743339#0",
+     "where": "route block 3 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 1.2993888888888887,
+     "general_occupancy_pct_change": 3.0899999999999994,
+     "general_speed_change_mps": -6.310833333333335
+    },
+    {
+     "edge": "1352944235#0",
+     "where": "route block 24 of 33 (15 block(s) after a site block)",
+     "bus_time_loss_per_trip_s": 1.0376666666666665,
+     "general_occupancy_pct_change": 0.00749999999999984,
+     "general_speed_change_mps": -0.006666666666666821
+    },
+    {
+     "edge": "198924778#0",
+     "where": "route block 13 of 33 (4 block(s) after a site block)",
+     "bus_time_loss_per_trip_s": 0.6696111111111112,
+     "general_occupancy_pct_change": 0.02000000000000024,
+     "general_speed_change_mps": -0.05500000000000149
+    },
+    {
+     "edge": "195743335#0",
+     "where": "route block 6 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 0.5988333333333334,
+     "general_occupancy_pct_change": 3.13,
+     "general_speed_change_mps": -6.677500000000001
+    },
+    {
+     "edge": "1532515755#0",
+     "where": "route block 9 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 0.3881666666666667,
+     "general_occupancy_pct_change": 3.0683333333333334,
+     "general_speed_change_mps": -6.147500000000001
+    },
+    {
+     "edge": "1530262945#0",
+     "where": "route block 2 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 0.3746666666666667,
+     "general_occupancy_pct_change": 3.0691666666666673,
+     "general_speed_change_mps": -6.674166666666665
+    },
+    {
+     "edge": "1530567894#0",
+     "where": "route block 4 of 33 (1 block(s) after a site block)",
+     "bus_time_loss_per_trip_s": 0.3693333333333335,
+     "general_occupancy_pct_change": 0.0033333333333334103,
+     "general_speed_change_mps": -0.010833333333334139
+    },
+    {
+     "edge": "1532178066#0",
+     "where": "route block 11 of 33 (2 block(s) after a site block)",
+     "bus_time_loss_per_trip_s": 0.31194444444444613,
+     "general_occupancy_pct_change": 0.011666666666667158,
+     "general_speed_change_mps": -0.0500000000000016
+    },
+    {
+     "edge": "1533402211#0",
+     "where": "route block 8 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 0.20905555555555555,
+     "general_occupancy_pct_change": 3.1558333333333337,
+     "general_speed_change_mps": -6.655833333333334
+    },
+    {
+     "edge": "458180190#0",
+     "where": "route block 25 of 33 (16 block(s) after a site block)",
+     "bus_time_loss_per_trip_s": 0.18305555555555664,
+     "general_occupancy_pct_change": 0.0016666666666667052,
+     "general_speed_change_mps": -0.05083333333333506
+    }
+   ],
+   "speed_change_pct": 0.31156372160999457,
+   "p90_change_pct": 3.894091820019696,
+   "bus_lane_changes_per_trip": {
+    "baseline": 11.322222222222223,
+    "at_level": 17.183333333333334
+   }
+  },
+  {
+   "summary": "Bus reliability did not break for 'Curb bus lane between E 72 and E 61 St converted to loading, 7 AM to 7 PM (hypothetical)' up to 144 arrivals/hour at traffic factor 2; the chain below is for that highest level.",
+   "broke": false,
+   "level": 144.0,
+   "chain": [
+    "At 144 arrivals/hour, vehicles at 'Curb bus lane between E 72 and E 61 St converted to loading, 7 AM to 7 PM (hypothetical)' stand in the curb lane for 600 s each, so each site is occupied about 100% of the time.",
+    "Buses change lanes 17.3 times per trip, against 11.4 without the change.",
+    "General-traffic occupancy on the site block(s) changes by +3.1 percentage points on average, and general-traffic speed there by -10.5 mph.",
+    "Upstream of the first site, the largest general-traffic occupancy rise is +0.1 points (route block 1 of 33 (1 block(s) before the first site block)); a large rise there would mean the queue spills back past the sites.",
+    "Buses lose 7 s more per trip in total; 78% of it on the site blocks. The largest increases: route block 3 of 33 (a site block) (+2 s per trip); route block 9 of 33 (a site block) (+1 s per trip); route block 8 of 33 (a site block) (+1 s per trip) (57% of the added delay).",
+    "Mean bus speed changes +0.1% and 90th percentile travel time per mile -1.4% against the baseline."
+   ],
+   "deltas": [
+    {
+     "edge": "195743339#0",
+     "where": "route block 3 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 1.8723888888888884,
+     "general_occupancy_pct_change": 3.0941666666666667,
+     "general_speed_change_mps": -4.5183333333333335
+    },
+    {
+     "edge": "1532515755#0",
+     "where": "route block 9 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 1.3273888888888887,
+     "general_occupancy_pct_change": 3.0900000000000003,
+     "general_speed_change_mps": -4.444999999999999
+    },
+    {
+     "edge": "1533402211#0",
+     "where": "route block 8 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 0.7284444444444447,
+     "general_occupancy_pct_change": 3.161666666666667,
+     "general_speed_change_mps": -4.905833333333334
+    },
+    {
+     "edge": "195743335#0",
+     "where": "route block 6 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 0.6056111111111111,
+     "general_occupancy_pct_change": 3.1274999999999995,
+     "general_speed_change_mps": -4.881666666666667
+    },
+    {
+     "edge": "1530526470#0",
+     "where": "route block 5 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 0.44533333333333225,
+     "general_occupancy_pct_change": 3.0908333333333338,
+     "general_speed_change_mps": -4.455833333333333
+    },
+    {
+     "edge": "1530567894#0",
+     "where": "route block 4 of 33 (1 block(s) after a site block)",
+     "bus_time_loss_per_trip_s": 0.42372222222222167,
+     "general_occupancy_pct_change": 0.004999999999999893,
+     "general_speed_change_mps": -0.012499999999997513
+    },
+    {
+     "edge": "1530262945#0",
+     "where": "route block 2 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 0.3716666666666666,
+     "general_occupancy_pct_change": 3.07,
+     "general_speed_change_mps": -4.913333333333334
+    },
+    {
+     "edge": "511699184#0",
+     "where": "route block 32 of 33 (23 block(s) after a site block)",
+     "bus_time_loss_per_trip_s": 0.3135000000000001,
+     "general_occupancy_pct_change": 0.006666666666667709,
+     "general_speed_change_mps": 0.0
+    },
+    {
+     "edge": "195743336#0",
+     "where": "route block 17 of 33 (8 block(s) after a site block)",
+     "bus_time_loss_per_trip_s": 0.2917777777777779,
+     "general_occupancy_pct_change": -0.03583333333333316,
+     "general_speed_change_mps": 0.25166666666666515
+    },
+    {
+     "edge": "1532515756#0",
+     "where": "route block 10 of 33 (1 block(s) after a site block)",
+     "bus_time_loss_per_trip_s": 0.16883333333333272,
+     "general_occupancy_pct_change": -0.0066666666666663765,
+     "general_speed_change_mps": 0.024166666666666003
+    }
+   ],
+   "speed_change_pct": 0.058513967984420275,
+   "p90_change_pct": -1.4073560422550762,
+   "bus_lane_changes_per_trip": {
+    "baseline": 11.355555555555556,
+    "at_level": 17.322222222222223
+   }
+  },
+  {
+   "summary": "Bus reliability breaks at about 22.0 arrivals/hour at 'Curb bus lane between E 72 and E 61 St converted to loading, 7 AM to 7 PM (hypothetical)' (traffic factor 3.33).",
+   "broke": true,
+   "level": 24.0,
+   "chain": [
+    "At 24 arrivals/hour, vehicles at 'Curb bus lane between E 72 and E 61 St converted to loading, 7 AM to 7 PM (hypothetical)' stand in the curb lane for 600 s each, so each site is occupied about 67% of the time.",
+    "Buses change lanes 17.0 times per trip, against 11.9 without the change.",
+    "General-traffic occupancy on the site block(s) changes by +1.5 percentage points on average, and general-traffic speed there by -0.1 mph.",
+    "Upstream of the first site, the largest general-traffic occupancy rise is +0.1 points (route block 1 of 33 (1 block(s) before the first site block)); a large rise there would mean the queue spills back past the sites.",
+    "Buses lose 138 s more per trip in total; 90% of it on the site blocks. The largest increases: route block 5 of 33 (a site block) (+28 s per trip); route block 3 of 33 (a site block) (+27 s per trip); route block 9 of 33 (a site block) (+27 s per trip) (59% of the added delay).",
+    "Mean bus speed changes -10.0% and 90th percentile travel time per mile +21.1% against the baseline.",
+    "Result: 90th percentile travel time per mile 21.1% above baseline (limit 20%)."
+   ],
+   "deltas": [
+    {
+     "edge": "1530526470#0",
+     "where": "route block 5 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 28.05755555555556,
+     "general_occupancy_pct_change": 1.471666666666664,
+     "general_speed_change_mps": -0.043333333333333224
+    },
+    {
+     "edge": "195743339#0",
+     "where": "route block 3 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 26.80922222222222,
+     "general_occupancy_pct_change": 1.5841666666666647,
+     "general_speed_change_mps": -0.0499999999999996
+    },
+    {
+     "edge": "1532515755#0",
+     "where": "route block 9 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 26.59644444444444,
+     "general_occupancy_pct_change": 1.0916666666666615,
+     "general_speed_change_mps": -0.01750000000000007
+    },
+    {
+     "edge": "195743335#0",
+     "where": "route block 6 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 18.330666666666666,
+     "general_occupancy_pct_change": 1.4166666666666679,
+     "general_speed_change_mps": -0.05166666666666653
+    },
+    {
+     "edge": "1533402211#0",
+     "where": "route block 8 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 17.91211111111111,
+     "general_occupancy_pct_change": 1.9750000000000085,
+     "general_speed_change_mps": -0.1124999999999996
+    },
+    {
+     "edge": "1530262945#0",
+     "where": "route block 2 of 33 (a site block)",
+     "bus_time_loss_per_trip_s": 7.150666666666667,
+     "general_occupancy_pct_change": 1.2191666666666663,
+     "general_speed_change_mps": -0.10166666666666657
+    },
+    {
+     "edge": "1530567894#0",
+     "where": "route block 4 of 33 (1 block(s) after a site block)",
+     "bus_time_loss_per_trip_s": 3.2768333333333333,
+     "general_occupancy_pct_change": 0.034166666666664014,
+     "general_speed_change_mps": -0.0008333333333334636
+    },
+    {
+     "edge": "458180190#0",
+     "where": "route block 25 of 33 (16 block(s) after a site block)",
+     "bus_time_loss_per_trip_s": 2.388444444444442,
+     "general_occupancy_pct_change": 0.021666666666665613,
+     "general_speed_change_mps": -0.0408333333333335
+    },
+    {
+     "edge": "1529544426#0",
+     "where": "route block 1 of 33 (1 block(s) before the first site block)",
+     "bus_time_loss_per_trip_s": 2.122000000000014,
+     "general_occupancy_pct_change": 0.12333333333332774,
+     "general_speed_change_mps": -0.004166666666666652
+    },
+    {
+     "edge": "988984235#0",
+     "where": "route block 20 of 33 (11 block(s) after a site block)",
+     "bus_time_loss_per_trip_s": 1.1415000000000006,
+     "general_occupancy_pct_change": 0.15083333333333382,
+     "general_speed_change_mps": -0.11500000000000021
+    }
+   ],
+   "speed_change_pct": -9.991891267542767,
+   "p90_change_pct": 21.08438713943302,
+   "bus_lane_changes_per_trip": {
+    "baseline": 11.894444444444444,
+    "at_level": 16.994444444444444
+   }
+  }
+ ],
+ "explanations_fix": [
+  {
+   "summary": "Bus reliability did not break for 'The same loading moved to the adjoining cross streets (2 sites) (hypothetical)' up to 144 arrivals/hour at traffic factor 1; the chain below is for that highest level.",
+   "broke": false,
+   "level": 144.0,
+   "chain": [
+    "At 144 arrivals/hour, vehicles at 'The same loading moved to the adjoining cross streets (2 sites) (hypothetical)' stand in the curb lane for 600 s each, so each site is occupied about 100% of the time.",
+    "Buses change lanes 11.3 times per trip, against 11.3 without the change.",
+    "Buses lose 2 s more per trip in total; 0% of it on the site blocks. The largest increases: route block 20 of 33 (+1 s per trip); route block 29 of 33 (+0 s per trip); route block 30 of 33 (+0 s per trip) (64% of the added delay).",
+    "Mean bus speed changes +0.1% and 90th percentile travel time per mile -0.1% against the baseline."
+   ],
+   "deltas": [
+    {
+     "edge": "988984235#0",
+     "where": "route block 20 of 33",
+     "bus_time_loss_per_trip_s": 0.8621111111111093,
+     "general_occupancy_pct_change": 0.015833333333333255,
+     "general_speed_change_mps": -0.14583333333333215
+    },
+    {
+     "edge": "458180183#0",
+     "where": "route block 29 of 33",
+     "bus_time_loss_per_trip_s": 0.315722222222222,
+     "general_occupancy_pct_change": 0.01083333333333325,
+     "general_speed_change_mps": -0.6791666666666671
+    },
+    {
+     "edge": "438397345#0",
+     "where": "route block 30 of 33",
+     "bus_time_loss_per_trip_s": 0.26455555555555677,
+     "general_occupancy_pct_change": -0.0008333333333331305,
+     "general_speed_change_mps": 0.09583333333333499
+    },
+    {
+     "edge": "384178816#3",
+     "where": "route block 27 of 33",
+     "bus_time_loss_per_trip_s": 0.16349999999999998,
+     "general_occupancy_pct_change": 0.003333333333333355,
+     "general_speed_change_mps": -0.27749999999999986
+    },
+    {
+     "edge": "1530526470#0",
+     "where": "route block 5 of 33",
+     "bus_time_loss_per_trip_s": 0.14177777777777756,
+     "general_occupancy_pct_change": 0.0008333333333332416,
+     "general_speed_change_mps": 0.01666666666666572
+    },
+    {
+     "edge": "1352944235#0",
+     "where": "route block 24 of 33",
+     "bus_time_loss_per_trip_s": 0.10477777777777675,
+     "general_occupancy_pct_change": 0.004999999999999893,
+     "general_speed_change_mps": -0.004999999999999005
+    },
+    {
+     "edge": "1532178066#0",
+     "where": "route block 11 of 33",
+     "bus_time_loss_per_trip_s": 0.08394444444444815,
+     "general_occupancy_pct_change": 0.009166666666666767,
+     "general_speed_change_mps": -0.04916666666666725
+    },
+    {
+     "edge": "464515891#0",
+     "where": "route block 31 of 33",
+     "bus_time_loss_per_trip_s": 0.06294444444444336,
+     "general_occupancy_pct_change": 0.020833333333333315,
+     "general_speed_change_mps": -0.9625000000000021
+    },
+    {
+     "edge": "962626218#0",
+     "where": "route block 14 of 33",
+     "bus_time_loss_per_trip_s": 0.05222222222222328,
+     "general_occupancy_pct_change": 0.005833333333333357,
+     "general_speed_change_mps": -0.024999999999999467
+    },
+    {
+     "edge": "458180190#0",
+     "where": "route block 25 of 33",
+     "bus_time_loss_per_trip_s": 0.05222222222222328,
+     "general_occupancy_pct_change": 0.0008333333333334636,
+     "general_speed_change_mps": -0.011666666666666714
+    }
+   ],
+   "speed_change_pct": 0.09219049890398043,
+   "p90_change_pct": -0.08092121530516345,
+   "bus_lane_changes_per_trip": {
+    "baseline": 11.322222222222223,
+    "at_level": 11.322222222222223
+   }
+  },
+  {
+   "summary": "Bus reliability did not break for 'The same loading moved to the adjoining cross streets (2 sites) (hypothetical)' up to 144 arrivals/hour at traffic factor 2; the chain below is for that highest level.",
+   "broke": false,
+   "level": 144.0,
+   "chain": [
+    "At 144 arrivals/hour, vehicles at 'The same loading moved to the adjoining cross streets (2 sites) (hypothetical)' stand in the curb lane for 600 s each, so each site is occupied about 100% of the time.",
+    "Buses change lanes 11.4 times per trip, against 11.4 without the change.",
+    "Buses lose 2 s more per trip in total; 0% of it on the site blocks. The largest increases: route block 27 of 33 (+1 s per trip); route block 3 of 33 (+1 s per trip); route block 7 of 33 (+0 s per trip) (80% of the added delay).",
+    "Mean bus speed changes +0.1% and 90th percentile travel time per mile -5.4% against the baseline."
+   ],
+   "deltas": [
+    {
+     "edge": "384178816#3",
+     "where": "route block 27 of 33",
+     "bus_time_loss_per_trip_s": 1.1893888888888888,
+     "general_occupancy_pct_change": 0.032500000000000084,
+     "general_speed_change_mps": -0.6541666666666686
+    },
+    {
+     "edge": "195743339#0",
+     "where": "route block 3 of 33",
+     "bus_time_loss_per_trip_s": 0.5634444444444444,
+     "general_occupancy_pct_change": 0.011666666666666714,
+     "general_speed_change_mps": -0.02916666666666501
+    },
+    {
+     "edge": "195743342#0",
+     "where": "route block 7 of 33",
+     "bus_time_loss_per_trip_s": 0.1538888888888721,
+     "general_occupancy_pct_change": -0.007500000000000284,
+     "general_speed_change_mps": 0.019166666666665222
+    },
+    {
+     "edge": "511699185#0",
+     "where": "route block 33 of 33",
+     "bus_time_loss_per_trip_s": 0.11711111111111183,
+     "general_occupancy_pct_change": 0.0016666666666667052,
+     "general_speed_change_mps": -0.007500000000002061
+    },
+    {
+     "edge": "1530567894#0",
+     "where": "route block 4 of 33",
+     "bus_time_loss_per_trip_s": 0.10288888888888703,
+     "general_occupancy_pct_change": -0.0024999999999999467,
+     "general_speed_change_mps": 0.007500000000002061
+    },
+    {
+     "edge": "1174928402#0",
+     "where": "route block 12 of 33",
+     "bus_time_loss_per_trip_s": 0.076277777777781,
+     "general_occupancy_pct_change": -0.009166666666666767,
+     "general_speed_change_mps": 0.02250000000000263
+    },
+    {
+     "edge": "195743336#3",
+     "where": "route block 18 of 33",
+     "bus_time_loss_per_trip_s": 0.0568888888888921,
+     "general_occupancy_pct_change": -0.03166666666666673,
+     "general_speed_change_mps": 0.15583333333333194
+    },
+    {
+     "edge": "1532178066#0",
+     "where": "route block 11 of 33",
+     "bus_time_loss_per_trip_s": 0.050888888888884765,
+     "general_occupancy_pct_change": -0.019166666666666998,
+     "general_speed_change_mps": 0.06083333333333307
+    },
+    {
+     "edge": "458180191#3",
+     "where": "route block 23 of 33",
+     "bus_time_loss_per_trip_s": 0.024499999999999966,
+     "general_occupancy_pct_change": -0.02083333333333348,
+     "general_speed_change_mps": 0.11416666666666764
+    },
+    {
+     "edge": "1150705656#0",
+     "where": "route block 15 of 33",
+     "bus_time_loss_per_trip_s": 0.01433333333333342,
+     "general_occupancy_pct_change": 0.015833333333333144,
+     "general_speed_change_mps": -0.02083333333333215
+    }
+   ],
+   "speed_change_pct": 0.0980637266589754,
+   "p90_change_pct": -5.41317516502518,
+   "bus_lane_changes_per_trip": {
+    "baseline": 11.355555555555556,
+    "at_level": 11.444444444444445
+   }
+  },
+  {
+   "summary": "Bus reliability did not break for 'The same loading moved to the adjoining cross streets (2 sites) (hypothetical)' up to 144 arrivals/hour at traffic factor 3.33; the chain below is for that highest level.",
+   "broke": false,
+   "level": 144.0,
+   "chain": [
+    "At 144 arrivals/hour, vehicles at 'The same loading moved to the adjoining cross streets (2 sites) (hypothetical)' stand in the curb lane for 600 s each, so each site is occupied about 100% of the time.",
+    "Buses change lanes 12.0 times per trip, against 11.9 without the change.",
+    "Buses lose 9 s more per trip in total; 0% of it on the site blocks. The largest increases: route block 25 of 33 (+3 s per trip); route block 20 of 33 (+1 s per trip); route block 33 of 33 (+1 s per trip) (59% of the added delay).",
+    "Mean bus speed changes -0.1% and 90th percentile travel time per mile +4.5% against the baseline."
+   ],
+   "deltas": [
+    {
+     "edge": "458180190#0",
+     "where": "route block 25 of 33",
+     "bus_time_loss_per_trip_s": 3.2747222222222234,
+     "general_occupancy_pct_change": 0.05249999999999977,
+     "general_speed_change_mps": -0.08000000000000007
+    },
+    {
+     "edge": "988984235#0",
+     "where": "route block 20 of 33",
+     "bus_time_loss_per_trip_s": 0.9942222222222226,
+     "general_occupancy_pct_change": 0.009166666666667211,
+     "general_speed_change_mps": -0.0008333333333334636
+    },
+    {
+     "edge": "511699185#0",
+     "where": "route block 33 of 33",
+     "bus_time_loss_per_trip_s": 0.9872777777777797,
+     "general_occupancy_pct_change": 0.00416666666666643,
+     "general_speed_change_mps": -0.0024999999999977263
+    },
+    {
+     "edge": "1532515755#0",
+     "where": "route block 9 of 33",
+     "bus_time_loss_per_trip_s": 0.9619999999999996,
+     "general_occupancy_pct_change": -0.08666666666666956,
+     "general_speed_change_mps": 0.0024999999999997247
+    },
+    {
+     "edge": "195743339#0",
+     "where": "route block 3 of 33",
+     "bus_time_loss_per_trip_s": 0.828333333333333,
+     "general_occupancy_pct_change": -0.06250000000000355,
+     "general_speed_change_mps": 0.0050000000000001155
+    },
+    {
+     "edge": "195743336#3",
+     "where": "route block 18 of 33",
+     "bus_time_loss_per_trip_s": 0.44666666666666544,
+     "general_occupancy_pct_change": -0.19666666666666544,
+     "general_speed_change_mps": 0.058333333333334014
+    },
+    {
+     "edge": "1150705656#0",
+     "where": "route block 15 of 33",
+     "bus_time_loss_per_trip_s": 0.4403333333333337,
+     "general_occupancy_pct_change": 0.08750000000000036,
+     "general_speed_change_mps": -0.00749999999999984
+    },
+    {
+     "edge": "1352944235#0",
+     "where": "route block 24 of 33",
+     "bus_time_loss_per_trip_s": 0.272777777777776,
+     "general_occupancy_pct_change": 0.014166666666667105,
+     "general_speed_change_mps": 0.004166666666665542
+    },
+    {
+     "edge": "1174928402#0",
+     "where": "route block 12 of 33",
+     "bus_time_loss_per_trip_s": 0.2682222222222226,
+     "general_occupancy_pct_change": 0.17166666666666686,
+     "general_speed_change_mps": -0.008333333333333304
+    },
+    {
+     "edge": "384178816#0",
+     "where": "route block 26 of 33",
+     "bus_time_loss_per_trip_s": 0.23533333333333273,
+     "general_occupancy_pct_change": 0.014999999999999902,
+     "general_speed_change_mps": -0.21583333333333599
+    }
+   ],
+   "speed_change_pct": -0.06316580389669146,
+   "p90_change_pct": 4.482578034583629,
+   "bus_lane_changes_per_trip": {
+    "baseline": 11.894444444444444,
+    "at_level": 11.972222222222221
+   }
+  }
+ ],
+ "comparison": [
+  {
+   "traffic_factor": 1.0,
+   "threshold_without_fix": null,
+   "threshold_with_fix": null,
+   "max_level_tested": 144.0
+  },
+  {
+   "traffic_factor": 2.0,
+   "threshold_without_fix": null,
+   "threshold_with_fix": null,
+   "max_level_tested": 144.0
+  },
+  {
+   "traffic_factor": 3.33,
+   "threshold_without_fix": 21.98153846153844,
+   "threshold_with_fix": null,
+   "max_level_tested": 144.0
+  }
+ ]
+}
