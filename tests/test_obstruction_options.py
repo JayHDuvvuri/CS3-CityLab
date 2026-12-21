@@ -167,3 +167,86 @@ def test_cli_fit_pre(tmp_path, capsys):
     assert main(argv + ["--pre-obstruction", "12,30"], adapter_factory=fake) == 0
     data = json.loads(out.read_text())
     assert data["calibration"]["fitted_pre_obstruction"] == {"off_peak": 12.0, "peak": 30.0}
+
+
+# --- Option D: sensitivity sweep ---
+
+from citylab.sensitivity import (  # noqa: E402
+    DEFAULT_MULTIPLIERS,
+    format_table,
+    obstruction_sensitivity,
+    rows_as_dicts,
+)
+
+# Fixture generating means: peak 30/h, off-peak about 12.3/h.
+REFERENCE = {"peak": 30.0, "off_peak": 12.0}
+
+
+def test_sensitivity_default_multipliers(ds):
+    assert DEFAULT_MULTIPLIERS == (0.5, 1.0, 2.0)
+    rows = obstruction_sensitivity(FakeAdapter(), ds, FIXED_DELAY, REFERENCE)
+    assert [(r.multiplier, r.time_period) for r in rows] == [
+        (m, tp) for m in (0.5, 1.0, 2.0) for tp in ("off_peak", "peak", "all")
+    ]
+    peak = {r.multiplier: r for r in rows if r.time_period == "peak"}
+    assert peak[0.5].pre_obstruction_rate == 15.0
+    assert peak[2.0].pre_obstruction_rate == 60.0
+    assert all(r.pre_obstruction_rate is None for r in rows if r.time_period == "all")
+
+
+def test_sensitivity_prediction_moves_with_assumed_pre_rate(ds):
+    rows = [r for r in obstruction_sensitivity(FakeAdapter(), ds, FIXED_DELAY, REFERENCE) if r.time_period == "all"]
+    by_m = {r.multiplier: r for r in rows}
+    # a higher assumed pre rate means slower simulated pre speeds, so a larger predicted gain
+    assert by_m[0.5].predicted_change_mph < by_m[1.0].predicted_change_mph < by_m[2.0].predicted_change_mph
+    # the observed change does not depend on the assumption
+    assert len({round(r.observed_change_mph, 12) for r in rows}) == 1
+    # the reference closest to the generating rates gives the smallest error
+    assert min(rows, key=lambda r: abs(r.error_mph)).multiplier == 1.0
+
+
+def test_sensitivity_scalar_reference_applies_to_all_periods(ds):
+    rows = obstruction_sensitivity(FakeAdapter(), ds, FIXED_DELAY, 20.0, multipliers=(1.0,))
+    assert {r.pre_obstruction_rate for r in rows if r.time_period != "all"} == {20.0}
+
+
+def test_sensitivity_works_without_pre_inputs(ds_no_pre_inputs):
+    rows = obstruction_sensitivity(FakeAdapter(), ds_no_pre_inputs, FIXED_DELAY, REFERENCE)
+    assert len(rows) == 9
+
+
+def test_sensitivity_recalibrates_other_params(ds):
+    space = {"free_speed_mph": [9.0, 10.0, 11.0], "blockage_delay_s": [40.0]}
+    rows = obstruction_sensitivity(FakeAdapter(), ds, space, REFERENCE, multipliers=(0.5, 2.0))
+    speeds = {r.multiplier: r.params["free_speed_mph"] for r in rows if r.time_period == "all"}
+    # lower assumed obstruction is compensated by a lower free speed, and vice versa
+    assert speeds[0.5] < speeds[2.0]
+
+
+@pytest.mark.parametrize(
+    "reference,multipliers,match",
+    [
+        (0.0, (1.0,), "> 0"),
+        (float("nan"), (1.0,), "> 0"),
+        ({"peak": 30.0}, (1.0,), "off_peak"),
+        (30.0, (), "empty"),
+        (30.0, (-1.0,), ">= 0"),
+    ],
+)
+def test_sensitivity_validation(ds, reference, multipliers, match):
+    with pytest.raises(ValueError, match=match):
+        obstruction_sensitivity(FakeAdapter(), ds, FIXED_DELAY, reference, multipliers)
+
+
+def test_sensitivity_reference_rate_is_required(ds):
+    with pytest.raises(TypeError):
+        obstruction_sensitivity(FakeAdapter(), ds, FIXED_DELAY)  # type: ignore[call-arg]
+
+
+def test_sensitivity_table_output(ds):
+    rows = obstruction_sensitivity(FakeAdapter(), ds, FIXED_DELAY, REFERENCE)
+    table = format_table(rows)
+    assert table.splitlines()[0].split()[:2] == ["mult", "period"]
+    assert len(table.splitlines()) == 1 + len(rows)
+    dicts = rows_as_dicts(rows)
+    assert dicts[0]["multiplier"] == 0.5 and "error_mph" in dicts[0]
