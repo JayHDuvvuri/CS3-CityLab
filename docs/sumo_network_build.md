@@ -102,8 +102,17 @@ and lane 0 on the 13 edges DOT marks as a shared lane. Lane 0 is the curb
 lane: both MTA timepoint stops lie on the right side of travel
 (`check_patched.json`, `stops`).
 
-Assumption: DOT does not define "Shared Lane". It is modeled as bus-only
-because all CityLab periods (weekdays 7 AM to 7 PM) fall inside its hours.
+Assumption: DOT does not define "Shared Lane". Neither the dataset's data
+dictionary (Data_Dictionary_BusLanes_LocalStreets.xlsx, which defines only
+the position types Curbside, Offset, Median, Center Running) nor NYC DOT's
+bus lane pages (checked 2026-12-21) give a definition. NYC's bus lane rules
+let general traffic enter any bus lane to turn right at the next street or
+a curb cut within 200 feet
+(https://www.nyc.gov/html/brt/html/about/bus-lanes.shtml), so a "shared"
+curb lane most likely means one that turning traffic also uses. It is
+modeled as bus-only because all CityLab periods (weekdays 7 AM to 7 PM) fall
+inside its hours; right-turn entry within 200 feet is not modeled on any
+bus lane.
 `--shared-lane-access general` leaves those edges unrestricted instead.
 Right-turning general traffic is therefore not modeled using the curb lane.
 

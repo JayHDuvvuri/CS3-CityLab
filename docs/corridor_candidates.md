@@ -19,32 +19,33 @@ Why:
 
 | field             | value      | status |
 |-------------------|------------|--------|
-| camera_start      | 2025-05-19 | Verified in data (see below). |
-| enforcement_start | 2025-07-18 | Not verified against the press release (page not retrievable). Consistent with a 60-day warning period starting 2025-05-19. |
+| camera_start      | 2025-05-19 | Verified in data (see below). The press release announced 2025-04-28. |
+| enforcement_start | 2025-07-18 | Verified: MTA press release, updated 2025-07-17. |
 
-Sources given for these dates:
+Sources (both read through the Internet Archive on 2026-12-21, since
+mta.info returns 403 to scripted requests):
 
 - https://www.mta.info/press-release/mta-announces-automated-camera-enforcement-expanding-two-manhattan-bus-routes
+  (snapshot 2026-05-18, page updated 2025-03-24): "The 60-day warning period
+  on the M2 and M4 bus routes in Manhattan will begin on April 28."
 - https://www.mta.info/press-release/automated-camera-enforcement-fines-begin-july-18-two-manhattan-bus-routes
+  (snapshot 2026-05-18, page updated 2025-07-17): "Beginning Friday, July 18
+  on the M2 and M4 bus routes in Manhattan, vehicles ... will receive
+  summonses".
 
-Both pages returned HTTP 403 to curl and to a web fetch on 2026-12-21, so
-their text could not be read.
-
-**Discrepancy.** The working brief gave camera_start as 2025-04-28. The data
-does not support that date:
+**Why camera_start is 2025-05-19, not the announced 2025-04-28.** The data
+shows the warning period started three weeks after the announced date:
 
 - ki2b-sg5y (MTA Bus Automated Camera Enforced Routes) lists M2 and M4 with
-  program ACE and implementation_date 2025-05-19. For other routes in the
-  same dataset the implementation date equals the warning start given in
-  the brief (B60/B68/M57: 2025-12-08; Q60: 2026-03-16).
+  program ACE and implementation_date 2025-05-19.
 - kh8p-hcbm (ACE violations) has no M2 or M4 records between 2025-03-31
   and 2025-05-18, then 597 records on 2025-05-19 and over 400 per day
   after. M4's first record is 2025-05-19 00:01.
-- 2025-05-19 plus 60 days is 2025-07-18, the fine start date.
+- 2025-05-19 plus 60 days is 2025-07-18, the confirmed fine date;
+  2025-04-28 plus 60 days would be 2025-06-27.
 
-2025-04-28 may be the publication date of the first press release; that
-is unverified. The repository uses 2025-05-19. The only effect on the
-method is that April 2025 counts as pre-period instead of transition.
+The effect on the method is that April 2025 counts as pre-period instead of
+transition.
 
 M2 also has 431 violation records from 2025-01-06 to 2025-03-31, all with
 exempt, technical-issue, or missing-information statuses and no issued
