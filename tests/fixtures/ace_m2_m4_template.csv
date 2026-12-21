@@ -1,0 +1,2 @@
+corridor_id,corridor_name,route_ids,camera_start,enforcement_start,sumo_config,source
+M2_M4_5AV_MADISON,"5 Av / Madison Av, Manhattan (M2, M4)",M2;M4,2025-04-28,2025-07-18,,"TODO: MTA press release URLs listed in docs/corridor_candidates.md (that file is not on this branch; fill in before use). Dates not yet confirmed by the team."
