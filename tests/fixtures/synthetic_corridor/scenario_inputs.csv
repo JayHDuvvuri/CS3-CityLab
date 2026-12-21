@@ -1,0 +1,13 @@
+corridor_id,month,time_period,input_name,value,source
+SYN-1,2023-01,peak,bus_lane_violations_per_hour,30,SYNTHETIC
+SYN-1,2023-01,off_peak,bus_lane_violations_per_hour,12,SYNTHETIC
+SYN-1,2023-02,peak,bus_lane_violations_per_hour,34,SYNTHETIC
+SYN-1,2023-02,off_peak,bus_lane_violations_per_hour,15,SYNTHETIC
+SYN-1,2023-03,peak,bus_lane_violations_per_hour,26,SYNTHETIC
+SYN-1,2023-03,off_peak,bus_lane_violations_per_hour,10,SYNTHETIC
+SYN-1,2023-07,peak,bus_lane_violations_per_hour,8,SYNTHETIC
+SYN-1,2023-07,off_peak,bus_lane_violations_per_hour,3,SYNTHETIC
+SYN-1,2023-08,peak,bus_lane_violations_per_hour,9,SYNTHETIC
+SYN-1,2023-08,off_peak,bus_lane_violations_per_hour,4,SYNTHETIC
+SYN-1,2023-09,peak,bus_lane_violations_per_hour,7,SYNTHETIC
+SYN-1,2023-09,off_peak,bus_lane_violations_per_hour,3,SYNTHETIC
