@@ -49,9 +49,10 @@ def _in(values: tuple[str, ...]) -> str:
     return ",".join(f"'{v}'" for v in values)
 
 
-def queries(since: str) -> list[dict]:
+def queries(since: str, all_timepoints: bool = False) -> list[dict]:
     routes = _in(ROUTES)
     tps = ",".join(segment_first_timepoints())
+    tp_filter = "" if all_timepoints else f" AND timepoint_stop_id in({tps})"
     return [
         {
             "id": "cudb-vcni",
@@ -64,14 +65,14 @@ def queries(since: str) -> list[dict]:
             "id": "58t6-89vi",
             "name": "segment_speeds_2023_2024",
             "select": SEGMENT_COLUMNS,
-            "where": f"route_id in({routes}) AND timepoint_stop_id in({tps}) AND timestamp >= '{since}'",
+            "where": f"route_id in({routes}){tp_filter} AND timestamp >= '{since}'",
             "order": "timestamp, route_id, hour_of_day, day_of_week, next_timepoint_stop_id",
         },
         {
             "id": "kufs-yh3x",
             "name": "segment_speeds_2025_on",
             "select": SEGMENT_COLUMNS,
-            "where": f"route_id in({routes}) AND timepoint_stop_id in({tps})",
+            "where": f"route_id in({routes}){tp_filter}",
             "order": "timestamp, route_id, hour_of_day, day_of_week, next_timepoint_stop_id",
         },
         {
@@ -213,10 +214,12 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=Path("data/raw"))
     ap.add_argument("--since", default="2024-01-01", help="earliest month/date to fetch (default 2024-01-01)")
+    ap.add_argument("--all-timepoints", action="store_true",
+                    help="fetch segment speeds for every M2/M4 timepoint pair (full routes), not only the configured segments")
     args = ap.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     manifest = {"fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "files": []}
-    for q in queries(args.since):
+    for q in queries(args.since, args.all_timepoints):
         path = args.out / f"{q['name']}_{q['id']}.csv"
         print(f"fetching {q['id']} -> {path}", file=sys.stderr)
         started = datetime.now(timezone.utc)

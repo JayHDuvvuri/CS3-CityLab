@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21 03:50:51.792315 by Eclipse SUMO tlsCoordinator.py v1.29.0
+<configuration>
+    <net-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M2_S_06/corridor.net.xml"/>
+    <output-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M2_S_06/tls_offsets.add.xml"/>
+    <route-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M2_S_06/progression.rou.xml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="42428473" programID="0" offset="143.13"/>
+    <tlLogic id="42429373" programID="0" offset="116.47"/>
+    <tlLogic id="42429657" programID="0" offset="78.89"/>
+    <tlLogic id="42431490" programID="0" offset="100.50"/>
+    <tlLogic id="42434268" programID="0" offset="51.94"/>
+    <tlLogic id="42437881" programID="0" offset="0.00"/>
+    <tlLogic id="42439070" programID="0" offset="123.39"/>
+    <tlLogic id="42439272" programID="0" offset="85.82"/>
+    <tlLogic id="42440710" programID="0" offset="63.49"/>
+    <tlLogic id="42449067" programID="0" offset="131.13"/>
+    <tlLogic id="42449333" programID="0" offset="92.69"/>
+    <tlLogic id="42454378" programID="0" offset="71.89"/>
+    <tlLogic id="GS_42421877" programID="0" offset="145.32"/>
+    <tlLogic id="GS_42427369" programID="0" offset="65.20"/>
+    <tlLogic id="GS_42430857" programID="0" offset="138.45"/>
+    <tlLogic id="GS_42437949" programID="0" offset="152.64"/>
+    <tlLogic id="GS_42443671" programID="0" offset="58.94"/>
+    <tlLogic id="GS_42456303" programID="0" offset="122.20"/>
+</additional>
