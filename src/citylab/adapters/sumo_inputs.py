@@ -6,8 +6,8 @@ real corridor network.
 
 Per run, three files are written:
 
-- ``buses.rou.xml``: the bus vType, bus route, and a bus flow with one stop
-  per bus stop. Dwell time is the stop ``duration``. (Vehicle stops must sit
+- ``buses.rou.xml``: the bus vType, bus route, one bus flow per service
+  (stopping pattern), and optionally a flow of general traffic. Dwell time is the stop ``duration``. (Vehicle stops must sit
   on the vehicle, so dwell lives in the route file, not the additional file.)
 - ``scenario.add.xml``: bus stop definitions and bus-lane obstructions.
   Each obstruction is a short vehicle that departs at a blockage site, stops
@@ -24,10 +24,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Mapping
 
-from citylab.scenario import DWELL_INPUT, HEADWAY_INPUT, OBSTRUCTION_INPUT, Scenario
+from citylab.scenario import BACKGROUND_INPUT, DWELL_INPUT, HEADWAY_INPUT, OBSTRUCTION_INPUT, Scenario
 
 BUS_VTYPE = "bus"
 BLOCKER_VTYPE = "bus_lane_blocker"
+BACKGROUND_VTYPE = "background"
 
 # Fitted parameters the SUMO adapter understands. Anything else is rejected
 # so a typo in a calibration grid cannot be silently ignored.
@@ -35,7 +36,10 @@ PARAM_BLOCKAGE_DURATION = "blockage_duration_s"
 PARAM_DWELL = DWELL_INPUT
 PARAM_BUS_SPEED_FACTOR = "bus_speed_factor"
 PARAM_BUS_SIGMA = "bus_sigma"
-SUPPORTED_PARAMS = frozenset({PARAM_BLOCKAGE_DURATION, PARAM_DWELL, PARAM_BUS_SPEED_FACTOR, PARAM_BUS_SIGMA})
+PARAM_BACKGROUND_SCALE = "background_scale"
+SUPPORTED_PARAMS = frozenset(
+    {PARAM_BLOCKAGE_DURATION, PARAM_DWELL, PARAM_BUS_SPEED_FACTOR, PARAM_BUS_SIGMA, PARAM_BACKGROUND_SCALE}
+)
 
 ROUTES_FILE = "buses.rou.xml"
 ADDITIONAL_FILE = "scenario.add.xml"
@@ -65,10 +69,24 @@ class BusStopSpec:
 
 @dataclass(frozen=True)
 class BlockageSite:
-    """A place in a bus lane where obstructions are placed. ``pos`` is metres from lane start."""
+    """A place in a bus lane where obstructions are placed. ``pos`` is metres from lane start.
+
+    ``weight`` sets the site's share of the corridor obstruction rate
+    (rate x weight / sum of weights). Equal weights split it evenly.
+    """
 
     lane: str
     pos: float
+    weight: float = 1.0
+
+
+@dataclass(frozen=True)
+class BusService:
+    """One stopping pattern. ``share`` is its fraction of all bus trips."""
+
+    id: str
+    stop_ids: tuple[str, ...]
+    share: float
 
 
 @dataclass(frozen=True)
@@ -96,7 +114,16 @@ class SumoCorridorSpec:
     drain_s: float = 0.0
     """Extra simulated time after ``end_s`` with no new departures, so buses
     that depart near the end can finish (unfinished trips are not in tripinfo)."""
+    bus_services: tuple[BusService, ...] = ()
+    """Stopping patterns. Empty means one service stopping at every bus stop."""
+    background_route_edges: tuple[str, ...] = ()
+    """Path for generated general traffic. Empty means ``bus_route_edges``."""
     extra: Mapping[str, object] = field(default_factory=dict)
+
+    def services(self) -> tuple[BusService, ...]:
+        if self.bus_services:
+            return self.bus_services
+        return (BusService("bus", tuple(s.id for s in self.bus_stops), 1.0),)
 
     def __post_init__(self) -> None:
         if not self.bus_route_edges:
@@ -115,6 +142,17 @@ class SumoCorridorSpec:
             split_lane_id(site.lane)
             if site.pos < 0:
                 raise SumoSpecError(f"blockage site on {site.lane!r}: pos must be >= 0")
+            if not site.weight > 0:
+                raise SumoSpecError(f"blockage site on {site.lane!r}: weight must be > 0")
+        stop_ids = {s.id for s in self.bus_stops}
+        if self.bus_services:
+            total = sum(sv.share for sv in self.bus_services)
+            if any(sv.share <= 0 for sv in self.bus_services) or abs(total - 1.0) > 1e-6:
+                raise SumoSpecError(f"bus service shares must be > 0 and sum to 1, got {total}")
+            for sv in self.bus_services:
+                unknown = [i for i in sv.stop_ids if i not in stop_ids]
+                if unknown:
+                    raise SumoSpecError(f"bus service {sv.id!r} uses unknown stops {unknown}")
 
     @classmethod
     def from_json(cls, path: Path | str) -> "SumoCorridorSpec":
@@ -144,6 +182,11 @@ class SumoCorridorSpec:
                 blocker_vclass=raw.get("blocker_vclass", "bus"),
                 blocker_length_m=float(raw.get("blocker_length_m", 6.5)),
                 drain_s=float(raw.get("drain_s", 0.0)),
+                bus_services=tuple(
+                    BusService(sv["id"], tuple(sv["stop_ids"]), float(sv["share"]))
+                    for sv in raw.get("bus_services", [])
+                ),
+                background_route_edges=tuple(raw.get("background_route_edges", [])),
             )
         except (KeyError, TypeError) as exc:
             raise SumoSpecError(f"{path}: invalid SUMO corridor spec: {exc}") from exc
@@ -183,24 +226,41 @@ def write_bus_routes(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping
     headway = float(scenario.inputs.get(HEADWAY_INPUT, spec.bus_headway_s))
     if headway <= 0:
         raise SumoSpecError(f"{HEADWAY_INPUT} must be positive, got {headway}")
-    flow = ET.SubElement(
-        root, "flow", id="bus_flow", type=BUS_VTYPE, route="bus_route",
-        begin=_fmt(spec.begin_s), end=_fmt(spec.end_s), period=_fmt(headway),
-        departLane="best",
-    )
-    for stop in spec.bus_stops:
-        ET.SubElement(flow, "stop", busStop=stop.id, duration=_fmt(dwell))
+    order = {s.id: i for i, s in enumerate(spec.bus_stops)}
+    services = spec.services()
+    for sv in services:
+        # each service runs at its share of the combined frequency
+        flow = ET.SubElement(
+            root, "flow", id="bus_flow" if len(services) == 1 else f"bus_{sv.id}",
+            type=BUS_VTYPE, route="bus_route",
+            begin=_fmt(spec.begin_s), end=_fmt(spec.end_s), period=_fmt(headway / sv.share),
+            departLane="best",
+        )
+        for sid in sorted(sv.stop_ids, key=order.__getitem__):
+            ET.SubElement(flow, "stop", busStop=sid, duration=_fmt(dwell))
+
+    volume = float(scenario.inputs.get(BACKGROUND_INPUT, 0.0)) * float(params.get(PARAM_BACKGROUND_SCALE, 1.0))
+    if volume < 0:
+        raise SumoSpecError(f"background volume must be >= 0, got {volume}")
+    if volume > 0:
+        ET.SubElement(root, "vType", id=BACKGROUND_VTYPE, vClass="passenger")
+        edges = spec.background_route_edges or spec.bus_route_edges
+        ET.SubElement(root, "route", id="background_route", edges=" ".join(edges))
+        ET.SubElement(
+            root, "flow", id="background", type=BACKGROUND_VTYPE, route="background_route",
+            begin=_fmt(spec.begin_s), end=_fmt(spec.end_s), vehsPerHour=_fmt(volume),
+            departLane="best", departSpeed="max",
+        )
     return _write(root, path)
 
 
 def write_additional(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping[str, float], path: Path) -> Path:
     """Bus stops plus obstruction flows.
 
-    The corridor-wide obstruction rate (events/hour) is split evenly across
-    blockage sites. Each site gets a flow with per-second departure
-    probability ``rate_per_site / 3600``, which approximates Poisson arrivals.
-    TODO: weight sites by observed violation locations once camera data
-    with locations is available.
+    The corridor-wide obstruction rate (events/hour) is split across
+    blockage sites in proportion to their weights. Each site gets a flow with
+    per-second departure probability ``rate_per_site / 3600``, which
+    approximates Poisson arrivals.
     """
     root = ET.Element("additional")
     for stop in spec.bus_stops:
@@ -220,14 +280,15 @@ def write_additional(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping
         duration = params[PARAM_BLOCKAGE_DURATION]
         if duration <= 0:
             raise SumoSpecError(f"{PARAM_BLOCKAGE_DURATION} must be positive, got {duration}")
-        prob = rate / len(spec.blockage_sites) / 3600.0
-        if prob > 1:
+        total_w = sum(site.weight for site in spec.blockage_sites)
+        probs = [rate * site.weight / total_w / 3600.0 for site in spec.blockage_sites]
+        if max(probs) > 1:
             raise SumoSpecError(f"obstruction rate {rate}/h is too high for {len(spec.blockage_sites)} site(s)")
         ET.SubElement(
             root, "vType", id=BLOCKER_VTYPE, vClass=spec.blocker_vclass,
             length=_fmt(spec.blocker_length_m),
         )
-        for i, site in enumerate(spec.blockage_sites):
+        for i, (site, prob) in enumerate(zip(spec.blockage_sites, probs)):
             edge, lane_idx = split_lane_id(site.lane)
             front = site.pos + spec.blocker_length_m
             ET.SubElement(root, "route", id=f"blocker_route_{i}", edges=edge)

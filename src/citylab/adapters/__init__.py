@@ -2,6 +2,6 @@
 
 from citylab.adapters.base import SimulatorAdapter, SimulatorError, SimulatorUnavailableError
 from citylab.adapters.sumo import SumoAdapter
-from citylab.adapters.sumo_inputs import SumoCorridorSpec, SumoSpecError
+from citylab.adapters.sumo_inputs import BusService, SumoCorridorSpec, SumoSpecError
 
-__all__ = ["SimulatorAdapter", "SimulatorError", "SimulatorUnavailableError", "SumoAdapter", "SumoCorridorSpec", "SumoSpecError"]
+__all__ = ["SimulatorAdapter", "SimulatorError", "SimulatorUnavailableError", "BusService", "SumoAdapter", "SumoCorridorSpec", "SumoSpecError"]
