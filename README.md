@@ -78,11 +78,11 @@ Runtime: none beyond the Python standard library (Python 3.10+).
 
 Development:
 
-- `pytest` — test runner.
+- `pytest`: test runner.
 
 External (not installed by pip, optional for tests):
 
-- SUMO (Eclipse SUMO) — the first microsimulator backend. Tests do not
+- SUMO (Eclipse SUMO): the first microsimulator backend. Tests do not
   require it; SUMO calls are isolated in the adapter and mocked in tests.
 
 ## Running the ACE rediscovery test
@@ -93,8 +93,15 @@ External (not installed by pip, optional for tests):
     --corridor <corridor_id> \
     --param <name>=<v1>,<v2>,... \
     --param <name>=<v1>,<v2>,... \
+    --pre-obstruction <v1>,<v2>,... \
     --seeds 3
 ```
+
+`--obstruction-option` chooses how the pre-period obstruction input is
+obtained: `fit_pre` (default) fits it from `--pre-obstruction` candidates;
+`observed` reads it from `scenario_inputs.csv`. The sensitivity sweep over
+an assumed pre rate is a library function,
+`citylab.sensitivity.obstruction_sensitivity`, with no CLI flag yet.
 
 Input files are described in [docs/data_schema.md](docs/data_schema.md).
 Results are written to `results/ace_rediscovery_<corridor_id>.json` (or
@@ -109,7 +116,9 @@ backend; until the corridor SUMO model exists it exits with an error.
 2. **Calibrate** (`citylab.calibration.calibrate`): grid search over the
    given parameter candidates. Each combination is simulated for every
    pre-enforcement (month, time period) and scored by RMSE against observed
-   corridor speed. Post-enforcement speeds are not read.
+   corridor speed. Post-enforcement speeds are not read. Under the default
+   `fit_pre` option the pre-period obstruction rate (one per time period)
+   is part of the grid.
 3. **Predict** (`citylab.calibration.predict`): rerun the best parameters
    with post-enforcement scenario inputs.
 4. **Evaluate** (`citylab.evaluation`): per time period and overall,
@@ -126,6 +135,9 @@ Implemented and tested (without SUMO):
 - CSV loader with schema validation.
 - Grid-search calibration, post-period prediction, change comparison,
   JSON results output, and the command-line script.
+- Pre-period obstruction options: `fit_pre` (Option C, default) and
+  `observed`, plus a sensitivity sweep at 0.5x, 1x and 2x of a
+  caller-supplied reference rate (Option D).
 
 Stubbed / TODO:
 
@@ -133,7 +145,11 @@ Stubbed / TODO:
   (dwell as stop durations), and an additional file (bus stops and
   bus-lane obstruction flows) from a JSON corridor spec. The generated
   files have not been run through SUMO yet.
-- No SUMO network exists for any corridor yet.
+- No SUMO network or corridor spec JSON exists for any corridor yet.
+- Camera violation counts are passed to the simulator unscaled as
+  obstruction events per hour. Whether and how to convert them is an open
+  decision (TODO in `citylab/calibration.py`).
+- The sensitivity sweep's reference rate has no agreed source (TODO).
 - Route speeds are combined with an unweighted mean; weighting by trips or
   bus-miles is TODO.
 - Calibration is a plain grid search. A finer search may be needed once
@@ -142,8 +158,8 @@ Stubbed / TODO:
 Data still needed (none is in this repository; see
 [docs/data_schema.md](docs/data_schema.md#data-still-needed-todo)):
 
-- Choice of one ACE corridor, its routes, camera start and enforcement
-  start dates, with a citation.
+- Confirmation of the M2/M4 corridor and its dates, and the citation URLs
+  for `tests/fixtures/ace_m2_m4_template.csv`.
 - Route-level monthly bus speeds before and after enforcement.
 - A bus-lane obstruction measure for both periods, and a documented
   decision on how to represent the pre-camera period, since camera
