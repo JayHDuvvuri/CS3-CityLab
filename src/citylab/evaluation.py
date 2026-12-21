@@ -159,10 +159,12 @@ def run_evaluation(
     space: Mapping[str, Sequence[float]],
     seeds: Sequence[int] = (0,),
     obstruction: ObstructionConfig | None = None,
+    workers: int = 1,
+    progress=None,
 ) -> EvaluationReport:
     obstruction = obstruction or ObstructionConfig()
-    cal = calibrate(adapter, ds, space, seeds, obstruction)
-    predicted = predict(adapter, ds, cal.params, Phase.POST, seeds, obstruction.input_name)
+    cal = calibrate(adapter, ds, space, seeds, obstruction, workers=workers, progress=progress)
+    predicted = predict(adapter, ds, cal.params, Phase.POST, seeds, obstruction.input_name, workers=workers)
     observed_post = ds.corridor_speeds(Phase.POST)
     sources = sorted({ds.corridor.source} | {o.source for o in ds.speeds})
     return EvaluationReport(

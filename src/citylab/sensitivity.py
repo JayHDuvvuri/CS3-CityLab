@@ -66,6 +66,8 @@ def obstruction_sensitivity(
     multipliers: Sequence[float] = DEFAULT_MULTIPLIERS,
     seeds: Sequence[int] = (0,),
     input_name: str = OBSTRUCTION_INPUT,
+    workers: int = 1,
+    progress=None,
 ) -> list[SensitivityRow]:
     """Sweep the pre-period obstruction rate over ``reference_rate * multipliers``.
 
@@ -92,7 +94,7 @@ def obstruction_sensitivity(
             pre_candidates={tp: (rate,) for tp, rate in pre.items()},
             input_name=input_name,
         )
-        report = run_evaluation(adapter, ds, space, seeds, cfg)
+        report = run_evaluation(adapter, ds, space, seeds, cfg, workers=workers, progress=progress)
         cal = report.calibration
         for c in report.comparisons:
             rows.append(
