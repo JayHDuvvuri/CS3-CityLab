@@ -31,3 +31,7 @@ results/*
 # SUMO run artifacts
 *.sumocfg.tmp
 sumo_runs/
+
+# Generated SUMO networks (rebuild with scripts/sumo/build_m2_m4.sh)
+data/sumo/**/*.net.xml
+data/sumo/**/*.netconvert.log
