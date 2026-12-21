@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from statistics import fmean
 from typing import Mapping, Sequence
 
-from citylab.adapters.base import SimulatorAdapter, SimulatorError
+from citylab.adapters.base import SimulatorAdapter, SimulatorError, SimulatorUnavailableError
 from citylab.data.loader import CorridorDataset, Phase
 from citylab.scenario import Scenario
 
@@ -79,8 +79,11 @@ def calibrate(
     """Pick the parameter combination with lowest RMSE on pre-enforcement data.
 
     Only PRE observations are used. Ties go to the first combination in grid
-    order. Combinations for which the simulator fails are skipped and counted.
+    order. Combinations for which the simulator fails are skipped and counted;
+    an unavailable simulator is raised immediately.
     """
+    if not adapter.is_available():
+        raise SimulatorUnavailableError(f"simulator {adapter.name!r} is not available")
     if not space or any(len(v) == 0 for v in space.values()):
         raise ValueError("parameter space must name at least one parameter, each with candidates")
     observed = ds.corridor_speeds(Phase.PRE)
@@ -93,6 +96,8 @@ def calibrate(
         params = dict(zip(names, map(float, combo)))
         try:
             sim = simulate(adapter, scenarios, params, seeds)
+        except SimulatorUnavailableError:
+            raise
         except SimulatorError:
             n_failed += 1
             continue

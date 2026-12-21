@@ -80,3 +80,12 @@ def test_rmse():
     assert rmse({"a": 1.0, "b": 3.0}, {"a": 2.0, "b": 2.0}) == pytest.approx(1.0)
     with pytest.raises(ValueError):
         rmse({"a": 1.0}, {"b": 1.0})
+
+
+def test_unavailable_adapter_raises_immediately(ds):
+    from citylab.adapters.base import SimulatorUnavailableError
+
+    adapter = FakeAdapter(available=False)
+    with pytest.raises(SimulatorUnavailableError):
+        calibrate(adapter, ds, SPACE)
+    assert adapter.calls == []
