@@ -126,6 +126,7 @@ def test_missing_net_file(tmp_path):
         ({"bus_route_edges": ()}, "bus_route_edges"),
         ({"bus_headway_s": 0.0}, "headway"),
         ({"end_s": 0.0}, "end_s"),
+        ({"drain_s": -1.0}, "drain_s"),
     ],
 )
 def test_spec_validation(tmp_path, overrides, match):
@@ -173,3 +174,20 @@ def test_adapter_prepare_inputs_writes_into_run_dir(tmp_path):
     cfg = adapter._prepare_inputs(_scenario(bus_lane_violations_per_hour=5.0), PARAMS, run_dir)
     assert sorted(p.name for p in run_dir.iterdir()) == sorted([CONFIG_FILE, ROUTES_FILE, ADDITIONAL_FILE])
     assert cfg.parent == run_dir
+
+
+def test_drain_extends_simulation_not_flows(tmp_path):
+    run_dir, cfg = _write(tmp_path, _scenario(bus_lane_violations_per_hour=36.0), drain_s=900.0)
+    assert ET.parse(cfg).getroot().find("time/end").get("value") == "4500"
+    assert ET.parse(run_dir / ROUTES_FILE).getroot().find("flow").get("end") == "3600"
+    for f in ET.parse(run_dir / ADDITIONAL_FILE).getroot().findall("flow"):
+        assert f.get("end") == "3600"
+
+
+def test_headway_input_overrides_spec(tmp_path):
+    run_dir, _ = _write(tmp_path, _scenario(bus_headway_s=240.0), {"bus_dwell_s": 20.0})
+    assert ET.parse(run_dir / ROUTES_FILE).getroot().find("flow").get("period") == "240"
+    other = tmp_path / "x"
+    other.mkdir()
+    with pytest.raises(SumoSpecError, match="bus_headway_s"):
+        _write(other, _scenario(bus_headway_s=0.0), {"bus_dwell_s": 20.0})

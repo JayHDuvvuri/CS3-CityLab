@@ -24,7 +24,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Mapping
 
-from citylab.scenario import DWELL_INPUT, OBSTRUCTION_INPUT, Scenario
+from citylab.scenario import DWELL_INPUT, HEADWAY_INPUT, OBSTRUCTION_INPUT, Scenario
 
 BUS_VTYPE = "bus"
 BLOCKER_VTYPE = "bus_lane_blocker"
@@ -93,6 +93,9 @@ class SumoCorridorSpec:
     default_dwell_s: float | None = None
     blocker_vclass: str = "bus"
     blocker_length_m: float = 6.5
+    drain_s: float = 0.0
+    """Extra simulated time after ``end_s`` with no new departures, so buses
+    that depart near the end can finish (unfinished trips are not in tripinfo)."""
     extra: Mapping[str, object] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -102,6 +105,8 @@ class SumoCorridorSpec:
             raise SumoSpecError("bus_headway_s must be positive")
         if self.end_s <= self.begin_s:
             raise SumoSpecError("end_s must be after begin_s")
+        if self.drain_s < 0:
+            raise SumoSpecError("drain_s must be >= 0")
         for stop in self.bus_stops:
             split_lane_id(stop.lane)
             if not 0 <= stop.start_pos < stop.end_pos:
@@ -138,6 +143,7 @@ class SumoCorridorSpec:
                 default_dwell_s=raw.get("default_dwell_s"),
                 blocker_vclass=raw.get("blocker_vclass", "bus"),
                 blocker_length_m=float(raw.get("blocker_length_m", 6.5)),
+                drain_s=float(raw.get("drain_s", 0.0)),
             )
         except (KeyError, TypeError) as exc:
             raise SumoSpecError(f"{path}: invalid SUMO corridor spec: {exc}") from exc
@@ -174,9 +180,12 @@ def write_bus_routes(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping
     if PARAM_BUS_SIGMA in params:
         vtype.set("sigma", _fmt(params[PARAM_BUS_SIGMA]))
     ET.SubElement(root, "route", id="bus_route", edges=" ".join(spec.bus_route_edges))
+    headway = float(scenario.inputs.get(HEADWAY_INPUT, spec.bus_headway_s))
+    if headway <= 0:
+        raise SumoSpecError(f"{HEADWAY_INPUT} must be positive, got {headway}")
     flow = ET.SubElement(
         root, "flow", id="bus_flow", type=BUS_VTYPE, route="bus_route",
-        begin=_fmt(spec.begin_s), end=_fmt(spec.end_s), period=_fmt(spec.bus_headway_s),
+        begin=_fmt(spec.begin_s), end=_fmt(spec.end_s), period=_fmt(headway),
         departLane="best",
     )
     for stop in spec.bus_stops:
@@ -243,7 +252,7 @@ def write_config(spec: SumoCorridorSpec, routes: Path, additional: Path, tripinf
     ET.SubElement(inp, "additional-files", value=str(additional))
     t = ET.SubElement(root, "time")
     ET.SubElement(t, "begin", value=_fmt(spec.begin_s))
-    ET.SubElement(t, "end", value=_fmt(spec.end_s))
+    ET.SubElement(t, "end", value=_fmt(spec.end_s + spec.drain_s))
     out = ET.SubElement(root, "output")
     ET.SubElement(out, "tripinfo-output", value=str(tripinfo))
     return _write(root, path)
