@@ -13,8 +13,9 @@ Stops and services (MTA GTFS):
   end of the corridor, in travel order, projected onto lane 0 (the curb
   lane, see check_network.py). Each stop spans 20 m ending at the projected
   position, clipped to the lane.
-- Services: the distinct stopping patterns on the segment among weekday trips
-  that reach the first stop between 07:00 and 19:00. ``share`` is each
+- Services: the distinct stopping patterns on the segment (each trip's run
+  of consecutive stops on the corridor street between the first and last
+  stop) among weekday trips whose first such stop is between 07:00 and 19:00. ``share`` is each
   pattern's fraction of those trips.
 
 Blockage sites (lane 0), weighted by ACE violations in the given window:
@@ -24,6 +25,19 @@ Blockage sites (lane 0), weighted by ACE violations in the given window:
   by MOBILE BUS LANE and MOBILE DOUBLE PARKED violations located on that
   edge (or the nearest such edge by latitude). Sites with no violations get
   a small floor weight (0.5) so every site can be used.
+
+Blockage durations: the gap between a violation's first and last sighting
+(first_occurrence, last_occurrence) is a lower bound on how long the vehicle
+stood there. The vehicle was also there for some time before the first bus
+and after the second, about one headway in total, so ``--unseen-time-s``
+(default 300 s) is added. The gaps of the same violations used for the
+weights are split into ``--duration-classes`` quantile classes (default 5);
+each class becomes (median gap + unseen time, capped at the simulated time,
+share 1/n).
+
+Cross routes: at every signalized junction on the route, each incoming
+cross-street edge that allows passenger cars is paired with the edge it
+continues straight onto. General cross traffic uses these paths.
 
 Route: the bus-permitted shortest path between the first and last stop edges
 through the corridor edges in check.json. General traffic uses the same path.
@@ -85,12 +99,17 @@ def main(argv=None) -> int:
     ap.add_argument("--first-stop", required=True)
     ap.add_argument("--last-stop", required=True, help="last stop that ends the segment (inclusive)")
     ap.add_argument("--violations", type=Path, required=True)
+    ap.add_argument("--violation-stop-prefix", default="5 AV/")
     ap.add_argument("--violations-from", default="2025-08-01")
     ap.add_argument("--violations-to", default="2026-05-01")
     ap.add_argument("--exclude-status", action="append", default=["TECHNICAL ISSUE/OTHER"])
     ap.add_argument("--headway-s", type=float, default=300.0)
     ap.add_argument("--end-s", type=float, default=3600.0)
     ap.add_argument("--drain-s", type=float, default=1800.0)
+    ap.add_argument("--additional-file", action="append", default=[],
+                    help="extra SUMO additional file to list in the spec (e.g. signal offsets)")
+    ap.add_argument("--duration-classes", type=int, default=5)
+    ap.add_argument("--unseen-time-s", type=float, default=300.0)
     args = ap.parse_args(argv)
 
     net = sumolib.net.readNet(str(args.net))
@@ -105,25 +124,34 @@ def main(argv=None) -> int:
     gstops, trips, seqs = load_gtfs(args.gtfs, set(args.routes.split(",")), args.first_stop)
     last_lat = float(gstops[args.last_stop]["stop_lat"])
     first_lat = float(gstops[args.first_stop]["stop_lat"])
+    southbound = first_lat >= last_lat
+    lo_lat, hi_lat = min(first_lat, last_lat), max(first_lat, last_lat)
+
+    def before_end(lat: float) -> bool:
+        """At or after the first stop and strictly before the last, in travel direction."""
+        return (last_lat < lat <= first_lat + 1e-6) if southbound else (first_lat - 1e-6 <= lat < last_lat)
     patterns: Counter = Counter()
+    prefix = args.violation_stop_prefix
     for tid, seq in seqs.items():
         seq.sort()
-        ids = [s for _, s, _ in seq]
-        if args.first_stop not in ids:
-            continue
-        i0 = ids.index(args.first_stop)
-        hh = int(seq[i0][2].split(":")[0])
-        if not 7 <= hh < 19:
-            continue
-        seg = []
-        for _, sid, _ in seq[i0:]:
-            lat = float(gstops[sid]["stop_lat"])
-            if lat < last_lat - 1e-6 or lat > first_lat + 1e-6:
+        # the trip's run of consecutive stops on the corridor street inside the segment
+        seg, t0 = [], None
+        for _, sid, arr in seq:
+            st = gstops[sid]
+            lat = float(st["stop_lat"])
+            inside = st["stop_name"].upper().startswith(prefix.upper()) and lo_lat - 1e-6 <= lat <= hi_lat + 1e-6
+            if inside:
+                if t0 is None:
+                    t0 = arr
+                seg.append(sid)
+            elif seg:
                 break
-            seg.append(sid)
+        if not seg or not 7 <= int(t0.split(":")[0]) < 19:
+            continue
         patterns[(trips[tid]["route_id"], tuple(seg))] += 1
     n_trips = sum(patterns.values())
-    stop_ids_ordered = sorted({s for (_, seg) in patterns for s in seg}, key=lambda s: -float(gstops[s]["stop_lat"]))
+    stop_ids_ordered = sorted({s for (_, seg) in patterns for s in seg},
+                              key=lambda s: -float(gstops[s]["stop_lat"]) if southbound else float(gstops[s]["stop_lat"]))
 
     stops = []
     for sid in stop_ids_ordered:
@@ -148,6 +176,7 @@ def main(argv=None) -> int:
     off = [i for i in route_ids if i not in corridor_ids]
     if off:
         raise SystemExit(f"bus path leaves the corridor: {off}")
+    # the route may extend past the last stop edge only if it is the same edge
     # stops must be in route order along the path
     pos_in_route = {eid: i for i, eid in enumerate(route_ids)}
     stops.sort(key=lambda s: (pos_in_route[s["edge"]], s["end_pos"]))
@@ -187,15 +216,16 @@ def main(argv=None) -> int:
     lane_sites = [x for x in sites if x["kind"] == "lane"]
     counts: Counter = Counter()
     n_used = Counter()
+    gaps: list[float] = []
     for r in csv.DictReader(args.violations.open(newline="", encoding="utf-8")):
         if r["violation_status"] in args.exclude_status:
             continue
         if not (args.violations_from <= r["first_occurrence"][:10] < args.violations_to):
             continue
-        if not (r["stop_name"] or "").startswith("5 AV/") or not r["bus_stop_latitude"]:
+        if not (r["stop_name"] or "").startswith(args.violation_stop_prefix) or not r["bus_stop_latitude"]:
             continue
         slat = float(r["bus_stop_latitude"])
-        if not (last_lat - 1e-6 < slat <= first_lat + 1e-6):
+        if not before_end(slat):
             continue
         if r["violation_type"] == "MOBILE BUS STOP":
             match = [x for x in stop_sites if x["stop_id"] == r["stop_id"]]
@@ -205,9 +235,40 @@ def main(argv=None) -> int:
             site = min(lane_sites, key=lambda x: abs(x["lat"] - vlat))
         counts[id(site)] += 1
         n_used[r["violation_type"]] += 1
+        if r["last_occurrence"]:
+            from datetime import datetime as _dt
+            gaps.append((_dt.fromisoformat(r["last_occurrence"][:19])
+                         - _dt.fromisoformat(r["first_occurrence"][:19])).total_seconds())
     for x in sites:
         x["violations"] = counts[id(x)]
         x["weight"] = max(float(counts[id(x)]), FLOOR_WEIGHT)
+
+    gaps.sort()
+    cap = args.end_s + args.drain_s
+    n = args.duration_classes
+    classes = []
+    for k in range(n):
+        part = gaps[k * len(gaps) // n:(k + 1) * len(gaps) // n]
+        med = part[len(part) // 2]
+        classes.append({"duration_s": round(min(med + args.unseen_time_s, cap), 1), "share": round(1.0 / n, 6),
+                        "gap_range_s": [part[0], part[-1]], "median_gap_s": med})
+    classes[-1]["share"] = round(1.0 - sum(c["share"] for c in classes[:-1]), 6)
+
+    route_set = set(route_ids)
+    cross_routes = []
+    for e in route:
+        node = e.getToNode()
+        if node.getType() != "traffic_light":
+            continue
+        for inc in node.getIncoming():
+            if inc.getID() in route_set or inc.getFunction() == "internal" or not inc.allows("passenger"):
+                continue
+            for out, conns in inc.getOutgoing().items():
+                if out.getID() in route_set or not out.allows("passenger"):
+                    continue
+                if any(c.getDirection() == "s" for c in conns):
+                    cross_routes.append([inc.getID(), out.getID()])
+                    break
 
     rel = os.path.relpath(args.net.resolve(), args.out.resolve().parent)
     spec = {
@@ -216,6 +277,9 @@ def main(argv=None) -> int:
         "bus_stops": [{k: s[k] for k in ("id", "lane", "start_pos", "end_pos")} for s in stops],
         "bus_services": [{k: s[k] for k in ("id", "stop_ids", "share")} for s in services],
         "blockage_sites": [{"lane": x["lane"], "pos": x["pos"], "weight": x["weight"]} for x in sites],
+        "blockage_durations": [{"duration_s": c["duration_s"], "share": c["share"]} for c in classes],
+        "cross_routes": cross_routes,
+        "additional_files": [os.path.relpath(Path(a).resolve(), args.out.resolve().parent) for a in args.additional_file],
         "bus_headway_s": args.headway_s,
         "begin_s": 0.0,
         "end_s": args.end_s,
@@ -230,6 +294,8 @@ def main(argv=None) -> int:
         "services": [{k: s[k] for k in ("id", "route_id", "trips", "share", "stop_ids")} for s in services],
         "blockage_sites": [{k: x.get(k) for k in ("kind", "stop_id", "edge", "lane", "pos", "violations", "weight")} for x in sites],
         "violations_used": dict(n_used),
+        "blockage_duration_classes": classes,
+        "n_gaps": len(gaps),
         "violation_window": [args.violations_from, args.violations_to],
     }
     info_path = args.out.with_name(args.out.stem + "_info.json")
@@ -239,6 +305,9 @@ def main(argv=None) -> int:
         print(s["id"], s["trips"], s["share"], len(s["stop_ids"]))
     for s in info["stops"]:
         print(s)
+    for c in classes:
+        print("duration class", c)
+    print(f"{len(cross_routes)} cross-street routes")
     print(f"{len(sites)} blockage sites ({len(stop_sites)} stop, {len(lane_sites)} mid-block)")
     return 0
 

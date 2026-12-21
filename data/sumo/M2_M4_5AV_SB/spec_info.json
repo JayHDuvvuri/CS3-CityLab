@@ -1,0 +1,591 @@
+{
+ "route_edges": 33,
+ "route_edge_length_m": 2039.5,
+ "stops": [
+  {
+   "id": "400124",
+   "name": "5 AV/E 72 ST",
+   "edge": "1529544426#0",
+   "start_pos": 35.2,
+   "end_pos": 55.2,
+   "snap_distance_m": 1.2
+  },
+  {
+   "id": "400125",
+   "name": "5 AV/E 69 ST",
+   "edge": "1530567894#0",
+   "start_pos": 11.93,
+   "end_pos": 31.93,
+   "snap_distance_m": 3.7
+  },
+  {
+   "id": "400126",
+   "name": "5 AV/E 66 ST",
+   "edge": "195743342#0",
+   "start_pos": 30.17,
+   "end_pos": 50.17,
+   "snap_distance_m": 4.9
+  },
+  {
+   "id": "400127",
+   "name": "5 AV/E 63 ST",
+   "edge": "1532515756#0",
+   "start_pos": 0.0,
+   "end_pos": 20.0,
+   "snap_distance_m": 1.5
+  },
+  {
+   "id": "400128",
+   "name": "5 AV/E 61 ST",
+   "edge": "1532178066#0",
+   "start_pos": 34.9,
+   "end_pos": 54.9,
+   "snap_distance_m": 1.4
+  },
+  {
+   "id": "400129",
+   "name": "5 AV/E 60 ST",
+   "edge": "1174928402#0",
+   "start_pos": 17.41,
+   "end_pos": 37.41,
+   "snap_distance_m": 6.0
+  },
+  {
+   "id": "400512",
+   "name": "5 AV/W 59 ST",
+   "edge": "962626218#0",
+   "start_pos": 1.75,
+   "end_pos": 21.75,
+   "snap_distance_m": 2.7
+  },
+  {
+   "id": "400316",
+   "name": "5 AV/W 56 ST",
+   "edge": "195743336#3",
+   "start_pos": 0.0,
+   "end_pos": 20.0,
+   "snap_distance_m": 2.4
+  },
+  {
+   "id": "403266",
+   "name": "5 AV/W 55 ST",
+   "edge": "195743336#3",
+   "start_pos": 42.05,
+   "end_pos": 62.05,
+   "snap_distance_m": 2.6
+  },
+  {
+   "id": "400131",
+   "name": "5 AV/W 53 ST",
+   "edge": "458180191#0",
+   "start_pos": 0.0,
+   "end_pos": 20.0,
+   "snap_distance_m": 2.4
+  },
+  {
+   "id": "400514",
+   "name": "5 AV/W 52 ST",
+   "edge": "458180191#0",
+   "start_pos": 37.99,
+   "end_pos": 57.99,
+   "snap_distance_m": 3.1
+  },
+  {
+   "id": "450123",
+   "name": "5 AV/W 50 ST",
+   "edge": "1352944235#0",
+   "start_pos": 39.02,
+   "end_pos": 59.02,
+   "snap_distance_m": 2.2
+  },
+  {
+   "id": "400515",
+   "name": "5 AV/W 49 ST",
+   "edge": "458180190#0",
+   "start_pos": 42.07,
+   "end_pos": 62.07,
+   "snap_distance_m": 2.8
+  },
+  {
+   "id": "400133",
+   "name": "5 AV/W 47 ST",
+   "edge": "511699175#0",
+   "start_pos": 0.0,
+   "end_pos": 20.0,
+   "snap_distance_m": 1.2
+  },
+  {
+   "id": "400516",
+   "name": "5 AV/W 46 ST",
+   "edge": "511699175#0",
+   "start_pos": 43.39,
+   "end_pos": 63.39,
+   "snap_distance_m": 5.1
+  },
+  {
+   "id": "404180",
+   "name": "5 AV/W 45 ST",
+   "edge": "438397345#0",
+   "start_pos": 0.0,
+   "end_pos": 20.0,
+   "snap_distance_m": 1.5
+  },
+  {
+   "id": "405179",
+   "name": "5 AV/W 44 ST",
+   "edge": "438397345#0",
+   "start_pos": 46.52,
+   "end_pos": 66.52,
+   "snap_distance_m": 1.6
+  },
+  {
+   "id": "400135",
+   "name": "5 AV/W 42 ST",
+   "edge": "511699185#0",
+   "start_pos": 0.0,
+   "end_pos": 20.0,
+   "snap_distance_m": 2.4
+  }
+ ],
+ "services": [
+  {
+   "id": "M4_11stops",
+   "route_id": "M4",
+   "trips": 145,
+   "share": 0.525362,
+   "stop_ids": [
+    "400124",
+    "400125",
+    "400126",
+    "400127",
+    "400128",
+    "400512",
+    "403266",
+    "400514",
+    "400515",
+    "400516",
+    "405179"
+   ]
+  },
+  {
+   "id": "M2_6stops",
+   "route_id": "M2",
+   "trips": 119,
+   "share": 0.431159,
+   "stop_ids": [
+    "400124",
+    "400126",
+    "400129",
+    "400316",
+    "450123",
+    "400135"
+   ]
+  },
+  {
+   "id": "M4_4stops",
+   "route_id": "M4",
+   "trips": 10,
+   "share": 0.036232,
+   "stop_ids": [
+    "400124",
+    "400126",
+    "400512",
+    "400515"
+   ]
+  },
+  {
+   "id": "M2_12stops",
+   "route_id": "M2",
+   "trips": 2,
+   "share": 0.007247,
+   "stop_ids": [
+    "400124",
+    "400125",
+    "400126",
+    "400127",
+    "400128",
+    "400129",
+    "400316",
+    "400131",
+    "450123",
+    "400133",
+    "404180",
+    "400135"
+   ]
+  }
+ ],
+ "blockage_sites": [
+  {
+   "kind": "stop",
+   "stop_id": "400124",
+   "edge": null,
+   "lane": "1529544426#0_0",
+   "pos": 27.7,
+   "violations": 2,
+   "weight": 2.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "400125",
+   "edge": null,
+   "lane": "1530567894#0_0",
+   "pos": 4.43,
+   "violations": 25,
+   "weight": 25.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "400126",
+   "edge": null,
+   "lane": "195743342#0_0",
+   "pos": 22.67,
+   "violations": 82,
+   "weight": 82.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "400127",
+   "edge": null,
+   "lane": "1532515755#0_0",
+   "pos": 61.12,
+   "violations": 11,
+   "weight": 11.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "400128",
+   "edge": null,
+   "lane": "1532178066#0_0",
+   "pos": 27.4,
+   "violations": 36,
+   "weight": 36.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "400129",
+   "edge": null,
+   "lane": "1174928402#0_0",
+   "pos": 9.91,
+   "violations": 385,
+   "weight": 385.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "400512",
+   "edge": null,
+   "lane": "198924778#0_0",
+   "pos": 18.0,
+   "violations": 230,
+   "weight": 230.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "400316",
+   "edge": null,
+   "lane": "195743336#0_0",
+   "pos": 61.42,
+   "violations": 321,
+   "weight": 321.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "403266",
+   "edge": null,
+   "lane": "195743336#3_0",
+   "pos": 34.55,
+   "violations": 134,
+   "weight": 134.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "400131",
+   "edge": null,
+   "lane": "458180197#0_0",
+   "pos": 57.52,
+   "violations": 111,
+   "weight": 111.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "400514",
+   "edge": null,
+   "lane": "458180191#0_0",
+   "pos": 30.49,
+   "violations": 145,
+   "weight": 145.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "450123",
+   "edge": null,
+   "lane": "1352944235#0_0",
+   "pos": 31.52,
+   "violations": 714,
+   "weight": 714.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "400515",
+   "edge": null,
+   "lane": "458180190#0_0",
+   "pos": 34.57,
+   "violations": 263,
+   "weight": 263.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "400133",
+   "edge": null,
+   "lane": "384178816#3_0",
+   "pos": 59.94,
+   "violations": 102,
+   "weight": 102.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "400516",
+   "edge": null,
+   "lane": "511699175#0_0",
+   "pos": 35.89,
+   "violations": 121,
+   "weight": 121.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "404180",
+   "edge": null,
+   "lane": "458180183#0_0",
+   "pos": 60.6,
+   "violations": 45,
+   "weight": 45.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "405179",
+   "edge": null,
+   "lane": "438397345#0_0",
+   "pos": 39.02,
+   "violations": 84,
+   "weight": 84.0
+  },
+  {
+   "kind": "stop",
+   "stop_id": "400135",
+   "edge": null,
+   "lane": "511699184#0_0",
+   "pos": 59.33,
+   "violations": 0,
+   "weight": 0.5
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "1530262945#0",
+   "lane": "1530262945#0_0",
+   "pos": 31.52,
+   "violations": 12,
+   "weight": 12.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "195743339#0",
+   "lane": "195743339#0_0",
+   "pos": 30.65,
+   "violations": 7,
+   "weight": 7.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "1530526470#0",
+   "lane": "1530526470#0_0",
+   "pos": 30.87,
+   "violations": 15,
+   "weight": 15.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "195743335#0",
+   "lane": "195743335#0_0",
+   "pos": 30.42,
+   "violations": 3,
+   "weight": 3.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "1533402211#0",
+   "lane": "1533402211#0_0",
+   "pos": 29.58,
+   "violations": 117,
+   "weight": 117.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "1532515755#0",
+   "lane": "1532515755#0_0",
+   "pos": 31.06,
+   "violations": 73,
+   "weight": 73.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "1150705656#0",
+   "lane": "1150705656#0_0",
+   "pos": 27.0,
+   "violations": 67,
+   "weight": 67.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "422298615#0",
+   "lane": "422298615#0_0",
+   "pos": 30.17,
+   "violations": 96,
+   "weight": 96.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "195743336#0",
+   "lane": "195743336#0_0",
+   "pos": 31.21,
+   "violations": 171,
+   "weight": 171.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "988984235#0",
+   "lane": "988984235#0_0",
+   "pos": 26.55,
+   "violations": 12,
+   "weight": 12.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "458180197#0",
+   "lane": "458180197#0_0",
+   "pos": 29.26,
+   "violations": 103,
+   "weight": 103.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "458180191#3",
+   "lane": "458180191#3_0",
+   "pos": 29.49,
+   "violations": 19,
+   "weight": 19.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "384178816#0",
+   "lane": "384178816#0_0",
+   "pos": 29.13,
+   "violations": 7,
+   "weight": 7.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "384178816#3",
+   "lane": "384178816#3_0",
+   "pos": 30.47,
+   "violations": 11,
+   "weight": 11.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "458180183#0",
+   "lane": "458180183#0_0",
+   "pos": 30.8,
+   "violations": 6,
+   "weight": 6.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "464515891#0",
+   "lane": "464515891#0_0",
+   "pos": 29.61,
+   "violations": 87,
+   "weight": 87.0
+  },
+  {
+   "kind": "lane",
+   "stop_id": null,
+   "edge": "511699184#0",
+   "lane": "511699184#0_0",
+   "pos": 30.16,
+   "violations": 62,
+   "weight": 62.0
+  }
+ ],
+ "violations_used": {
+  "MOBILE BUS STOP": 2811,
+  "MOBILE BUS LANE": 839,
+  "MOBILE DOUBLE PARKED": 29
+ },
+ "blockage_duration_classes": [
+  {
+   "duration_s": 503.0,
+   "share": 0.2,
+   "gap_range_s": [
+    150.0,
+    342.0
+   ],
+   "median_gap_s": 203.0
+  },
+  {
+   "duration_s": 743.0,
+   "share": 0.2,
+   "gap_range_s": [
+    343.0,
+    548.0
+   ],
+   "median_gap_s": 443.0
+  },
+  {
+   "duration_s": 1012.0,
+   "share": 0.2,
+   "gap_range_s": [
+    549.0,
+    902.0
+   ],
+   "median_gap_s": 712.0
+  },
+  {
+   "duration_s": 1555.0,
+   "share": 0.2,
+   "gap_range_s": [
+    902.0,
+    1988.0
+   ],
+   "median_gap_s": 1255.0
+  },
+  {
+   "duration_s": 4806.0,
+   "share": 0.2,
+   "gap_range_s": [
+    1990.0,
+    86320.0
+   ],
+   "median_gap_s": 4506.0
+  }
+ ],
+ "n_gaps": 3679,
+ "violation_window": [
+  "2025-08-01",
+  "2026-05-01"
+ ]
+}
