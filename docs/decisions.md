@@ -6,14 +6,16 @@ what changing it would affect. All of them stay configurable.
 
 ## 1. Corridor and dates
 
-- **Decision:** M2 and M4, southbound 5 Av test segment from E 72 St to
-  W 41/42 St. camera_start 2025-05-19, enforcement_start 2025-07-18.
+- **Decision:** M2 and M4. camera_start 2025-05-19, enforcement_start
+  2025-07-18. Segments: southbound 5 Av (E 72 St to W 41/42 St) and
+  northbound Madison Av (E 28/32 St to E 57/58 St) at full detail, plus the
+  full routes as one model per route and timepoint pair (section 10).
 - **Why:** long pre period with no cameras on the corridor, about 16 months
-  of post data, both routes share the segment. 2025-05-19 is the date in
-  data.ny.gov ki2b-sg5y and the first day of M2/M4 violation records;
-  2025-04-28 (from the original brief) is not supported by the data. The
-  fine date matches a 60-day warning period. See
-  [corridor_candidates.md](corridor_candidates.md).
+  of post data, both routes share the midtown segments. The fine date is
+  confirmed by the MTA press release (read through the Internet Archive).
+  The warning period was announced for 2025-04-28, but the enforced-routes
+  dataset (ki2b-sg5y) and the violation records show it began 2025-05-19,
+  exactly 60 days before fines. See [corridor_candidates.md](corridor_candidates.md).
 - **Changing it:** with camera_start 2025-04-28, April 2025 would become a
   transition month and the pre window would lose it (8 months instead of 9).
 
@@ -63,7 +65,8 @@ what changing it would affect. All of them stay configurable.
 ## 5. Reference rate for the sweep
 
 - **Decision:** the warning-period violation rate (2025-05-19 to
-  2025-07-17), per period, from `data/ace_m2_m4/warning_period_rates.csv`.
+  2025-07-17), per period and segment, from
+  `data/ace_m2_m4/warning_period_rates_<corridor>.csv`.
   Labeled provisional in the output.
 - **Why:** it is the earliest camera measurement and is counted the same way
   as the post-period input. It likely understates pre-camera obstruction
@@ -72,28 +75,106 @@ what changing it would affect. All of them stay configurable.
 
 ## 6. Model additions found necessary in the end-to-end check
 
-- **General traffic:** a flow on southbound 5 Av at the NYC DOT counted
-  volume per period (7ym2-wayt, 61 St and 52 St, 2017) times a fitted
-  `background_scale`. Without it, buses pass blockers at no cost.
-- **Stops:** all 18 M2/M4 stops on the segment from MTA GTFS (feed
-  2026-10-12 to 2027-01-02), with four stopping patterns weighted by
-  weekday 7:00 to 19:00 trips. Assumes the stop pattern is the same
-  throughout 2024 to 2026.
+- **General traffic:** a flow along the modeled avenue at the NYC DOT
+  counted volume per period times a fitted `background_scale`. Without it,
+  buses pass blockers at no cost. Counts: 5 Av southbound at 61 St and
+  52 St (2017) and 35 St (2021, the newest 5 Av count in 7ym2-wayt). No
+  Madison count exists in the segment since 2017, so Madison uses the same
+  counts as a proxy, with its own fitted scale.
+- **Cross-street traffic:** through traffic on every cross street at a
+  signalized junction, at the W 53 St count (2020, the newest cross-street
+  count next to the segments), scaled by the same `background_scale`.
+- **Stops:** all M2/M4 stops on the segment from MTA GTFS (feed 2026-10-12
+  to 2027-01-02), with each stopping pattern weighted by its weekday 7:00 to
+  19:00 trips. Assumes the stop patterns held throughout 2024 to 2026.
 - **Blockage locations:** weighted by post-period violation locations:
   bus-stop violations just upstream of each stop, bus-lane and
   double-parked violations mid-block.
 - **Per-period dwell:** `bus_dwell_s@peak` and `bus_dwell_s@off_peak`, since
-  observed off-peak speed is lower than peak and one dwell value cannot
+  observed off-peak speed differs from peak and one dwell value cannot
   represent both.
 
 ## 7. Network modeling
 
-- NYC DOT "Shared Lane" (72 St to 61 St) modeled as bus-only during the
-  simulated hours. OSM lane counts kept; netconvert default signal timings.
-- Teleporting is left at the SUMO default (300 s); runs at high background
-  volume show a few teleports, which are reported.
+- NYC DOT "Shared Lane" modeled as bus-only during the simulated hours.
+  NYC DOT does not define the type (data dictionary and bus lane pages
+  checked); NYC rules let traffic enter any bus lane to turn right within
+  200 feet, which is not modeled. Lane widths ("Double") are honored.
+- OSM lane counts kept.
+- **Signals:** a 90 s cycle (typical for Manhattan avenues) with offsets
+  coordinated for the bus direction by SUMO's tlsCoordinator. NYC DOT does
+  not publish signal timings; this is an assumption, not data.
+- Each segment network is rebuilt from netconvert plain files with its
+  bus-lane patch, so lane-to-lane connections respect bus-only lanes, and
+  every route edge pair is checked for bus and car connections.
+- Teleporting is left at the SUMO default (300 s).
 
-## 8. Calibration grid
+## 8. Seasonal input (dwell index)
 
-See [results_ace_m2_m4.md](results_ace_m2_m4.md) for the grid, runtime, and
-any changes.
+- **Decision:** a `dwell_index` input per month and period: M2+M4 weekday
+  boardings (data.ny.gov kv7t-n8in and gxb3-akrn) per segment bus trip,
+  relative to the window mean for that period. Dwell = fitted dwell x index.
+- **Why:** ridership is an observed, month-varying quantity with a direct
+  physical effect on bus speed (boarding time). It ranges about 0.85 to
+  1.16. It does not explain the December slowdown (December's index is
+  below 1), which is likely traffic and pedestrians; that remains outside
+  the model.
+- **Changing it:** removing it (index 1) returns to the earlier,
+  month-invariant dwell.
+
+## 9. Blockage duration (rate versus duration)
+
+- **Decision:** blockage duration is no longer fitted. It is taken from the
+  ACE records: the gap between a violation's first and second sighting is a
+  lower bound on how long the vehicle stood there; 300 s is added for the
+  unseen time before the first and after the second bus (about one
+  headway). The post-period gaps on each segment are split into five
+  quantile classes; each blocker draws its duration from them.
+- **Why:** with duration fitted, speed data could not separate the
+  obstruction rate from the blockage duration (the near_best warning in
+  the first run). Using observed durations removes that degree of freedom.
+- **Values (5 Av):** 503, 743, 1012, 1555, 4806 s (median gaps 203, 443,
+  712, 1255, 4506 s). The longest class is capped at the 5400 s simulated
+  time on Madison.
+- **Changing it:** `--unseen-time-s` and `--duration-classes` in
+  `scripts/sumo/build_corridor_spec.py`.
+
+## 10. Full routes
+
+- **Decision:** one model per route, direction, and MTA timepoint pair, 30
+  candidate segments (pairs with at least 7 of 9 pre and 7 of 9 post
+  months). 28 are built; 2 terminal segments are excluded because the GTFS
+  path is 1.57 and 1.92 times the MTA road distance (terminal loops that
+  changed during the window).
+- Path: the GTFS shape, snapped every 100 m to direction-consistent bus
+  edges and joined by bus shortest paths. Bus lanes: NYC DOT ycrg-ses3 for
+  Manhattan, matched by geometry and DOT travel direction.
+- Traffic: the 5 Av counts are used as a proxy on every full-route
+  segment, because most of these streets have no usable recent count.
+  `background_scale` is fitted per segment.
+- Each route is modeled alone per segment (no M2/M4 bus interaction on
+  shared segments).
+- Calibration is lighter than for the midtown segments (one seed, coarser
+  grid, no Option D sweep) to keep compute to about 2.5 hours.
+
+## 11. Calibration grids
+
+- Midtown segments: dwell per period 50 to 110 s in 10 s steps,
+  `background_scale` 0.3, 0.6, 0.9, pre-period obstruction 0, 0.5, 1, 2, 4,
+  8 per hour, 2 seeds. The low edges were extended below the first run's
+  fitted boundary values (0.5).
+- Full routes: dwell per period 10, 30, 60, 90, 120 s, `background_scale`
+  0.1, 0.3, 0.6, pre-period obstruction 0, 1, 2, 4 per hour, 1 seed.
+
+## 12. Stress test (next milestone)
+
+- **Reliability criterion:** reliability breaks when mean bus speed falls
+  more than 10%, or the 90th percentile of bus travel time per mile rises
+  more than 20%, relative to the no-change baseline at the same traffic
+  level. Both limits are configurable.
+- **Loading vehicle dwell:** 600 s per arrival at a proposed site, an
+  assumption (the observed ACE blockage gaps have a median of about 700 s).
+- **Seeds:** 12 per level, pooled; the standard error of mean speed is
+  reported because long ACE blockages make single runs noisy.
+- **Example proposal:** hypothetical, labeled as such in the proposal file
+  and results; it is not a real NYC DOT or MTA proposal.

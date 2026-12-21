@@ -48,41 +48,67 @@ If the predicted change is close to the measured change, that is evidence the
 modeling chain can reproduce a known real-world effect before it is used on
 proposals whose outcome is unknown.
 
-### M2/M4 run
+### M2/M4 runs
 
-The rediscovery test has been run on M2/M4 (southbound 5 Av, 72 St to
-41/42 St). Results: [docs/results_ace_m2_m4.md](docs/results_ace_m2_m4.md).
+The rediscovery test has been run on M2/M4:
+
+- **Midtown segments** at full detail: southbound 5 Av (E 72 St to W 41/42 St)
+  and northbound Madison Av (E 28/32 St to E 57/58 St), with the Option D
+  sensitivity sweep. Results: [docs/results_ace_m2_m4.md](docs/results_ace_m2_m4.md).
+- **Full routes**: 28 timepoint-pair segments covering most of both routes
+  in Manhattan, aggregated to route level. Results:
+  [docs/results_full_routes.md](docs/results_full_routes.md).
+
 Every modeling and data decision: [docs/decisions.md](docs/decisions.md).
-To reproduce:
+
+## Second milestone: stress-testing a proposed curb change
+
+`citylab.stress` and `scripts/stress_test.py` take a calibrated corridor and
+a proposed curb or loading change, sweep how heavily the change is used at
+several traffic levels, find the level at which bus reliability breaks
+(configurable criterion), explain the causal chain from simulator
+diagnostics without a language model, and rerun with a candidate fix.
+Example (hypothetical proposal): [docs/results_stress_test.md](docs/results_stress_test.md).
+
+## Reproducing
 
 ```
-.venv/bin/pip install eclipse-sumo
-.venv/bin/python scripts/fetch_ace_data.py
-.venv/bin/python scripts/build_ace_dataset.py
-scripts/sumo/build_m2_m4.sh
-.venv/bin/python scripts/run_ace_rediscovery.py --data-dir data/ace_m2_m4 \
-  --corridor M2_M4_5AV_MADISON \
-  --param "bus_dwell_s@peak=50,60,70,80,90,100" --param "bus_dwell_s@off_peak=50,60,70,80,90,100" \
-  --param "blockage_duration_s=300,600" --param "background_scale=0.5,0.85" \
-  --obstruction-option fit_pre --pre-obstruction 0.5,1,2,4,8,16 --seeds 3 --workers 10 \
-  --sweep-reference-file data/ace_m2_m4/warning_period_rates.csv \
-  --sweep-reference-label "warning-period violation rate (provisional choice)"
+.venv/bin/pip install -e '.[dev]' eclipse-sumo
+
+# data (raw downloads go to data/raw/, gitignored)
+.venv/bin/python scripts/fetch_ace_data.py --all-timepoints
+.venv/bin/python scripts/build_ace_dataset.py            # data/ace_m2_m4/
+
+# midtown networks and runs
+.venv/bin/python scripts/sumo/build_segments.py         # data/sumo/<corridor_id>/
+scripts/run_m2_m4_segments.sh M2_M4_5AV_SB M2_M4_MADISON_NB
+
+# full routes
+.venv/bin/python scripts/full_routes/build_full_routes.py segments
+.venv/bin/python scripts/full_routes/build_full_routes.py network
+.venv/bin/python scripts/full_routes/build_full_routes.py data
+scripts/run_full_routes.sh
+.venv/bin/python scripts/full_routes/aggregate_full_routes.py
+
+# stress test (example proposal)
+.venv/bin/python scripts/stress_test.py config/proposals/m2_m4_5av_sb_loading_zone_example.json
 ```
 
-## Status
-
-See the "Status" section at the end of this file for what is implemented,
-what is stubbed, and what data is still needed.
+Compute: about 30 minutes per midtown segment and about 5 minutes per
+full-route segment with 10 parallel workers on an 11-core laptop.
 
 ## Layout
 
 ```
-src/citylab/        Python package
+src/citylab/        Python package (adapters, data, calibration, evaluation, sensitivity, stress)
 tests/              pytest suite
-tests/fixtures/     small synthetic test inputs (not real data)
-docs/               schema and design notes
-scripts/            command-line entry points
-results/            evaluation output (not committed)
+tests/fixtures/     synthetic test inputs and the M2/M4 corridor template
+config/             segment definitions and stress-test proposals
+data/ace_m2_m4*/    aggregated M2/M4 data (real data, sources in each row)
+data/sumo/          corridor specs, bus-lane patches, network checks (networks are rebuilt, not committed)
+docs/               decisions, data sources, schema, network build, results
+scripts/            fetch, build, run, aggregate, stress test
+results/            run outputs
 ```
 
 ## Development
@@ -114,79 +140,53 @@ Optional development tool (not a runtime dependency):
 
 ```
 .venv/bin/python scripts/run_ace_rediscovery.py \
-    --data-dir path/to/corridor_data \
-    --corridor <corridor_id> \
-    --param <name>=<v1>,<v2>,... \
-    --param <name>=<v1>,<v2>,... \
-    --pre-obstruction <v1>,<v2>,... \
-    --seeds 3
+    --data-dir data/ace_m2_m4 --corridor M2_M4_5AV_SB \
+    --param "bus_dwell_s@peak=50,60,70" --param "background_scale=0.3,0.6" \
+    --obstruction-option fit_pre --pre-obstruction 0,1,2,4 --seeds 2 --workers 10 \
+    --sweep-reference-file data/ace_m2_m4/warning_period_rates_M2_M4_5AV_SB.csv \
+    --sweep-reference-label "warning-period rate (provisional)"
 ```
 
 `--obstruction-option` chooses how the pre-period obstruction input is
-obtained: `fit_pre` (default) fits it from `--pre-obstruction` candidates;
-`observed` reads it from `scenario_inputs.csv`. The sensitivity sweep over
-an assumed pre rate is a library function,
-`citylab.sensitivity.obstruction_sensitivity`, with no CLI flag yet.
-
-Input files are described in [docs/data_schema.md](docs/data_schema.md).
-Results are written to `results/ace_rediscovery_<corridor_id>.json` (or
-`--out`) and a summary table is printed. The script needs a working SUMO
-backend; until the corridor SUMO model exists it exits with an error.
+obtained: `fit_pre` (default, Option C) fits it from `--pre-obstruction`
+candidates; `observed` reads it from `scenario_inputs.csv`.
+`--sweep-reference-file` adds the Option D sweep. `name@period` parameters
+apply to one time period only. Input files: [docs/data_schema.md](docs/data_schema.md).
 
 ### How the test works
 
-1. **Load** (`citylab.data`): read the corridor, route-level bus speeds,
-   and per-month scenario inputs. Months are classified as pre, transition
-   (camera warning period), or post relative to the corridor's dates.
-2. **Calibrate** (`citylab.calibration.calibrate`): grid search over the
-   given parameter candidates. Each combination is simulated for every
-   pre-enforcement (month, time period) and scored by RMSE against observed
-   corridor speed. Post-enforcement speeds are not read. Under the default
-   `fit_pre` option the pre-period obstruction rate (one per time period)
-   is part of the grid.
+1. **Load** (`citylab.data`): corridor, route-level speeds, and per-month
+   scenario inputs. Months are classified as pre, transition (camera
+   warning period), or post.
+2. **Calibrate** (`citylab.calibration.calibrate`): grid search; each
+   combination is simulated for every pre-enforcement (month, time period)
+   and scored by RMSE against observed speed. Post-enforcement speeds are
+   not read. Repeated runs are cached and runs can be parallel.
 3. **Predict** (`citylab.calibration.predict`): rerun the best parameters
-   with post-enforcement scenario inputs.
-4. **Evaluate** (`citylab.evaluation`): per time period and overall,
-   compare `predicted post - simulated pre` with `observed post - observed
-   pre`, in mph and percent, and report the error.
+   with post-enforcement inputs (camera-measured obstruction, headway,
+   ridership, traffic).
+4. **Evaluate** (`citylab.evaluation`): compare `predicted post - simulated
+   pre` with `observed post - observed pre`, per period and overall.
 
 ## Status
 
-Implemented and tested (without SUMO):
+Implemented and tested:
 
-- `SimulatorAdapter` interface and contract tests.
-- `SumoAdapter`: SUMO input generation, command construction, subprocess
-  invocation, and tripinfo parsing (distance-weighted bus speed).
-- CSV loader with schema validation.
-- Grid-search calibration, post-period prediction, change comparison,
-  JSON results output, and the command-line script.
-- Pre-period obstruction options: `fit_pre` (Option C, default) and
-  `observed`, plus a sensitivity sweep at 0.5x, 1x and 2x of a
-  caller-supplied reference rate (Option D).
+- Simulator adapter interface; SUMO adapter with input generation (bus
+  services, weighted obstruction sites with observed duration classes,
+  general and cross-street traffic, coordinated signals, proposed curb
+  changes), tripinfo parsing with per-trip results, and optional
+  diagnostics. Unit tests run without SUMO; integration tests run SUMO when
+  installed.
+- Loader with schema validation and bus-hour weighting; calibration with
+  per-period parameters, caching, and parallel runs; evaluation; Option C
+  and Option D; CLI.
+- M2/M4 data pipeline from data.ny.gov, NYC Open Data, MTA GTFS, and OSM;
+  network build with documented NYC DOT bus-lane patches.
+- Stress testing of proposed curb changes.
 
-Stubbed / TODO:
-
-- `SumoAdapter._prepare_inputs` writes a `.sumocfg`, a bus route file
-  (dwell as stop durations), and an additional file (bus stops and
-  bus-lane obstruction flows) from a JSON corridor spec. The generated
-  files have not been run through SUMO yet.
-- Camera violation counts are passed to the simulator unscaled as
-  obstruction events per hour. Whether and how to convert them is an open
-  decision (TODO in `citylab/calibration.py`).
-- The sensitivity sweep's reference rate has no agreed source (TODO).
-- Calibration is a plain grid search. A finer search may be needed once
-  real simulator runs and their cost are known.
-
-Data still needed (none is in this repository; see
-[docs/data_schema.md](docs/data_schema.md#data-still-needed-todo)):
-
-- Confirmation of the M2/M4 corridor and its dates, and the citation URLs
-  for `tests/fixtures/ace_m2_m4_template.csv`.
-- Route-level monthly bus speeds before and after enforcement.
-- A bus-lane obstruction measure for both periods, and a documented
-  decision on how to represent the pre-camera period, since camera
-  violation records only begin when cameras do.
-
-The only data in the repository is a synthetic fixture in
-`tests/fixtures/synthetic_corridor/`, generated from a test-only toy
-formula. It is not a real corridor and its results mean nothing about ACE.
+Known limitations are listed in each results document and in
+[docs/decisions.md](docs/decisions.md). The most important: traffic counts
+are old or proxied, signal timings are assumed, the pre-camera obstruction
+rate is not observed, and seasonal effects other than ridership are not
+modeled.
