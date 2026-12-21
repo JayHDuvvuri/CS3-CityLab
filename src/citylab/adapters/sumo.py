@@ -158,6 +158,9 @@ class SumoAdapter(SimulatorAdapter):
         """Adapter for the same corridor with a proposed curb change's sites added.
 
         ``change.sites`` are (lane id, position, weight) in this network.
+        Obstruction and loading vehicles become explicit departures from
+        separate random streams (``explicit_events``), so for a given seed
+        every use level sees the same obstruction events.
         """
         from dataclasses import replace
 
@@ -166,7 +169,8 @@ class SumoAdapter(SimulatorAdapter):
         if self.spec is None:
             raise SimulatorUnavailableError("no SUMO corridor spec configured")
         sites = tuple(BlockageSite(s.location, s.pos, s.weight) for s in change.sites)
-        return SumoAdapter(spec=replace(self.spec, loading_sites=sites), sumo_binary=self.sumo_binary,
+        # common random numbers: obstruction events must not move when the loading rate changes
+        return SumoAdapter(spec=replace(self.spec, loading_sites=sites, explicit_events=True), sumo_binary=self.sumo_binary,
                            bus_vtypes=self.bus_vtypes, work_dir=self.work_dir, timeout_s=self.timeout_s,
                            diagnostics=self.diagnostics, keep_run_dirs=self.keep_run_dirs)
 
