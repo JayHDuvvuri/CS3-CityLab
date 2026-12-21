@@ -84,3 +84,71 @@ External (not installed by pip, optional for tests):
 
 - SUMO (Eclipse SUMO) — the first microsimulator backend. Tests do not
   require it; SUMO calls are isolated in the adapter and mocked in tests.
+
+## Running the ACE rediscovery test
+
+```
+.venv/bin/python scripts/run_ace_rediscovery.py \
+    --data-dir path/to/corridor_data \
+    --corridor <corridor_id> \
+    --param <name>=<v1>,<v2>,... \
+    --param <name>=<v1>,<v2>,... \
+    --seeds 3
+```
+
+Input files are described in [docs/data_schema.md](docs/data_schema.md).
+Results are written to `results/ace_rediscovery_<corridor_id>.json` (or
+`--out`) and a summary table is printed. The script needs a working SUMO
+backend; until the corridor SUMO model exists it exits with an error.
+
+### How the test works
+
+1. **Load** (`citylab.data`): read the corridor, route-level bus speeds,
+   and per-month scenario inputs. Months are classified as pre, transition
+   (camera warning period), or post relative to the corridor's dates.
+2. **Calibrate** (`citylab.calibration.calibrate`): grid search over the
+   given parameter candidates. Each combination is simulated for every
+   pre-enforcement (month, time period) and scored by RMSE against observed
+   corridor speed. Post-enforcement speeds are not read.
+3. **Predict** (`citylab.calibration.predict`): rerun the best parameters
+   with post-enforcement scenario inputs.
+4. **Evaluate** (`citylab.evaluation`): per time period and overall,
+   compare `predicted post - simulated pre` with `observed post - observed
+   pre`, in mph and percent, and report the error.
+
+## Status
+
+Implemented and tested (without SUMO):
+
+- `SimulatorAdapter` interface and contract tests.
+- `SumoAdapter`: command construction, subprocess invocation, and
+  tripinfo parsing (distance-weighted bus speed).
+- CSV loader with schema validation.
+- Grid-search calibration, post-period prediction, change comparison,
+  JSON results output, and the command-line script.
+
+Stubbed / TODO:
+
+- `SumoAdapter._prepare_inputs` raises `NotImplementedError`. It needs to
+  map scenario inputs (e.g. bus-lane violation rate) and fitted parameters
+  (e.g. blockage duration, driver parameters, dwell time) onto SUMO objects
+  for a specific corridor network.
+- No SUMO network exists for any corridor yet.
+- Route speeds are combined with an unweighted mean; weighting by trips or
+  bus-miles is TODO.
+- Calibration is a plain grid search. A finer search may be needed once
+  real simulator runs and their cost are known.
+
+Data still needed (none is in this repository; see
+[docs/data_schema.md](docs/data_schema.md#data-still-needed-todo)):
+
+- Choice of one ACE corridor, its routes, camera start and enforcement
+  start dates, with a citation.
+- Route-level monthly bus speeds before and after enforcement.
+- A bus-lane obstruction measure for both periods, and a documented
+  decision on how to represent the pre-camera period, since camera
+  violation records only begin when cameras do.
+
+The only data in the repository is a synthetic fixture in
+`tests/fixtures/synthetic_corridor/`, generated from a test-only toy
+formula. It is not a real corridor and its results mean nothing about ACE.
