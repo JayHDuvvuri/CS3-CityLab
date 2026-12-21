@@ -134,3 +134,57 @@ fit on 637 nodes that keep their OSM ids: RMS error 0.10 m, max 0.71 m.
 
 **Not modeled:** general traffic (no background demand), intermediate
 stops, real signal timings, right turns across the bus lane, pedestrians.
+
+## End-to-end SUMO check (M2/M4 test segment)
+
+Run on 2026-12-21 with SUMO 1.29.0 (eclipse-sumo pip package) through
+`SumoAdapter` and `data/sumo/m2_m4/spec.json`. Scenario: headway 280 s,
+dwell 20 s per stop, blockage duration 300 s, seed 1.
+
+**Runs and tripinfo.** SUMO runs in 0.3 to 0.5 s wall time per scenario.
+13 buses complete (3600 s / 280 s), and `parse_tripinfo` reads them:
+32,099.6 m in 6,444 s, 11.14 mph. Blocker vehicles are excluded from bus
+speed by vType.
+
+**Obstruction vehicles are inserted and stand in the curb lane.** At
+3 per hour, 3 blockers ran; at 60 per hour, 56; at 300 per hour, 317. In
+FCD output (60 per hour) each blocker stays at one position in lane 0 for
+its whole stop (301 one-second steps, speed 0).
+
+**They do not slow the buses.**
+
+| obstruction rate | bus speed | mean bus timeLoss |
+|------------------|-----------|-------------------|
+| 0 per hour       | 11.143 mph | 273.4 s |
+| 60 per hour      | 11.138 mph | 273.1 s |
+| 300 per hour     | 11.133 mph | 273.5 s |
+
+In the FCD output buses drive past stopped blockers in lane 1 at about
+11 m/s (142 bus-steps beside a stopped blocker at 60 per hour). Over the
+run, buses spent 3,710 steps in lane 0, 1,636 in lane 1, and 1,095 in lane
+2, so mid-block they are often not in the curb lane at all.
+
+**Why.** The network has no general traffic, so the lanes next to the bus
+lane are empty and going around a blocker costs nothing. There are also no
+intermediate stops pulling buses back to the curb. Disabling the buses'
+speed-gain lane changes (diagnostic only, not kept) did not change the
+result: 11.139, 11.141, 11.148 mph at 0, 3, and 60 per hour. A diagnostic
+network that banned buses from lanes 1 and up could not route (no lane-0
+connection at the 5-to-3 lane drop between `195743336#6` and
+`988984235#0`), so it was not pursued.
+
+**The generated obstruction files block as designed** when buses cannot
+avoid the lane. `tests/test_sumo_integration.py` runs SUMO on a synthetic
+1 km road: with one lane, 30 blockages per hour of 120 s cut bus speed from
+21.55 to 11.96 mph; with two lanes and no other traffic, only to 21.35 mph.
+
+**Consequence for the rediscovery test.** On this network the simulated
+bus speed does not respond to the obstruction input, and free-running
+speed (11.1 mph) is far above the observed 4 to 5 mph. Calibration could
+only reach observed speeds through dwell or speed factor, and the
+predicted pre-to-post change from obstruction would be close to zero by
+construction. Changing the generated files would not fix this: the missing
+pieces are general traffic demand on 5 Av and the cross streets, and
+probably the intermediate M2/M4 stops. Both are additions to the method and
+need data (for example NYC DOT traffic counts and MTA stop locations), so
+the run (Phase 5) was not started.
