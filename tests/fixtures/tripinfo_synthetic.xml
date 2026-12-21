@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC TEST FIXTURE. Not output from a real SUMO run of any corridor. -->
+<tripinfos>
+    <tripinfo id="bus_0" vType="bus" routeLength="1609.344" duration="360.00"/>
+    <tripinfo id="bus_1" vType="bus" routeLength="3218.688" duration="1080.00"/>
+    <tripinfo id="car_0" vType="passenger" routeLength="1609.344" duration="120.00"/>
+    <tripinfo id="bus_2" vType="bus" routeLength="0" duration="0"/>
+</tripinfos>
