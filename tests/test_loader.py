@@ -111,3 +111,35 @@ def test_no_post_observations(data_dir):
     path.write_text("\n".join(lines) + "\n")
     with pytest.raises(DataValidationError, match="no post-enforcement"):
         load_corridor_dataset(data_dir, "SYN-1")
+
+
+def test_bus_hours_weighting(data_dir):
+    path = data_dir / "bus_speeds.csv"
+    lines = path.read_text().splitlines()
+    out = [lines[0] + ",bus_hours"]
+    for l in lines[1:]:
+        # SYN1 (speed +0.2) gets 3x the hours of SYN2 (speed -0.2)
+        out.append(l + (",3" if ",SYN1," in l else ",1"))
+    path.write_text("\n".join(out) + "\n")
+    ds = load_corridor_dataset(data_dir, "SYN-1")
+    # (7.7*3 + 7.3*1) / 4 = 7.6
+    assert ds.corridor_speeds(Phase.PRE)[("2023-01", "peak")] == pytest.approx(7.6)
+
+
+def test_bus_hours_all_or_none(data_dir):
+    path = data_dir / "bus_speeds.csv"
+    lines = path.read_text().splitlines()
+    lines[0] += ",bus_hours"
+    lines[1] += ",2"
+    path.write_text("\n".join(lines) + "\n")
+    with pytest.raises(DataValidationError, match="every row"):
+        load_corridor_dataset(data_dir, "SYN-1")
+
+
+def test_bus_hours_must_be_positive(data_dir):
+    path = data_dir / "bus_speeds.csv"
+    lines = path.read_text().splitlines()
+    out = [lines[0] + ",bus_hours"] + [l + ",0" for l in lines[1:]]
+    path.write_text("\n".join(out) + "\n")
+    with pytest.raises(DataValidationError, match="bus_hours must be > 0"):
+        load_corridor_dataset(data_dir, "SYN-1")

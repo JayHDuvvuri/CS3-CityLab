@@ -1,0 +1,631 @@
+{
+ "net": "data/sumo/m2_m4/m2_m4_base.net.xml",
+ "edge_count": 1149,
+ "traffic_light_count": 373,
+ "coordinate_fit": {
+  "nodes": 637,
+  "rms_m": 0.1,
+  "max_m": 0.71
+ },
+ "corridor_edges": [
+  {
+   "edge": "587061856#18",
+   "from_lat": 40.77314,
+   "to_lat": 40.77246,
+   "length_m": 73.5,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Shared Lane (7AM-7PM, Mon - Fri)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "1529544426#0",
+   "from_lat": 40.77246,
+   "to_lat": 40.77178,
+   "length_m": 71.8,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Shared Lane (7AM-7PM, Mon - Fri)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "1530262945#0",
+   "from_lat": 40.77178,
+   "to_lat": 40.77115,
+   "length_m": 69.5,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Shared Lane (7AM-7PM, Mon - Fri)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "195743339#0",
+   "from_lat": 40.77115,
+   "to_lat": 40.77052,
+   "length_m": 67.8,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Shared Lane (7AM-7PM, Mon - Fri)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "1530567894#0",
+   "from_lat": 40.77052,
+   "to_lat": 40.7699,
+   "length_m": 68.0,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Shared Lane (7AM-7PM, Mon - Fri)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "1530526470#0",
+   "from_lat": 40.7699,
+   "to_lat": 40.76928,
+   "length_m": 68.2,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Shared Lane (7AM-7PM, Mon - Fri)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "195743335#0",
+   "from_lat": 40.76928,
+   "to_lat": 40.76865,
+   "length_m": 67.4,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Shared Lane (7AM-7PM, Mon - Fri)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "195743342#0",
+   "from_lat": 40.76865,
+   "to_lat": 40.76803,
+   "length_m": 63.2,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Shared Lane (7AM-7PM, Mon - Fri)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "1533402211#0",
+   "from_lat": 40.76803,
+   "to_lat": 40.76739,
+   "length_m": 65.7,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Shared Lane (7AM-7PM, Mon - Fri)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "1532515755#0",
+   "from_lat": 40.76739,
+   "to_lat": 40.76677,
+   "length_m": 68.6,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Shared Lane (7AM-7PM, Mon - Fri)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "1532515756#0",
+   "from_lat": 40.76677,
+   "to_lat": 40.76614,
+   "length_m": 68.2,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Shared Lane (7AM-7PM, Mon - Fri)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "1532178066#0",
+   "from_lat": 40.76614,
+   "to_lat": 40.76553,
+   "length_m": 68.0,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Shared Lane (7AM-7PM, Mon - Fri)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "1174928402#0",
+   "from_lat": 40.76553,
+   "to_lat": 40.76492,
+   "length_m": 62.7,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Shared Lane (7AM-7PM, Mon - Fri)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "198924778#0",
+   "from_lat": 40.76492,
+   "to_lat": 40.76461,
+   "length_m": 25.5,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 0.93,
+    "Shared Lane (7AM-7PM, Mon - Fri)": 0.07
+   },
+   "to_node_type": "priority",
+   "to_node_tls": false
+  },
+  {
+   "edge": "962626218#0",
+   "from_lat": 40.76461,
+   "to_lat": 40.76428,
+   "length_m": 29.3,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "1150705656#0",
+   "from_lat": 40.76428,
+   "to_lat": 40.76365,
+   "length_m": 60.5,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "422298615#0",
+   "from_lat": 40.76365,
+   "to_lat": 40.76297,
+   "length_m": 66.8,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "195743336#0",
+   "from_lat": 40.76297,
+   "to_lat": 40.76229,
+   "length_m": 68.9,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "195743336#3",
+   "from_lat": 40.76229,
+   "to_lat": 40.76168,
+   "length_m": 62.1,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "195743336#6",
+   "from_lat": 40.76168,
+   "to_lat": 40.76162,
+   "length_m": 0.2,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "priority",
+   "to_node_tls": false
+  },
+  {
+   "edge": "988984235#0",
+   "from_lat": 40.76162,
+   "to_lat": 40.76105,
+   "length_m": 59.6,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "458180197#0",
+   "from_lat": 40.76105,
+   "to_lat": 40.76041,
+   "length_m": 65.0,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "458180191#0",
+   "from_lat": 40.76041,
+   "to_lat": 40.7598,
+   "length_m": 62.5,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "458180191#3",
+   "from_lat": 40.7598,
+   "to_lat": 40.75918,
+   "length_m": 65.5,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "1352944235#0",
+   "from_lat": 40.75918,
+   "to_lat": 40.75854,
+   "length_m": 65.4,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "458180190#0",
+   "from_lat": 40.75854,
+   "to_lat": 40.75791,
+   "length_m": 64.4,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "384178816#0",
+   "from_lat": 40.75791,
+   "to_lat": 40.75728,
+   "length_m": 64.8,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "384178816#3",
+   "from_lat": 40.75728,
+   "to_lat": 40.75666,
+   "length_m": 67.4,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "511699175#0",
+   "from_lat": 40.75666,
+   "to_lat": 40.75604,
+   "length_m": 68.2,
+   "lanes": [
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "458180183#0",
+   "from_lat": 40.75604,
+   "to_lat": 40.75541,
+   "length_m": 68.1,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "438397345#0",
+   "from_lat": 40.75541,
+   "to_lat": 40.75478,
+   "length_m": 66.8,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "464515891#0",
+   "from_lat": 40.75478,
+   "to_lat": 40.75417,
+   "length_m": 65.7,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "511699184#0",
+   "from_lat": 40.75417,
+   "to_lat": 40.75348,
+   "length_m": 66.8,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  },
+  {
+   "edge": "511699185#0",
+   "from_lat": 40.75348,
+   "to_lat": 40.75282,
+   "length_m": 66.8,
+   "lanes": [
+    "general",
+    "general",
+    "general",
+    "general",
+    "general"
+   ],
+   "dot_cover": {
+    "Bus Lane (24 Hours, 7 Days/Week)": 1.0
+   },
+   "to_node_type": "traffic_light",
+   "to_node_tls": true
+  }
+ ],
+ "corridor_length_m": 2112.9,
+ "corridor_signals": [
+  "587061856#18",
+  "1529544426#0",
+  "1530262945#0",
+  "195743339#0",
+  "1530567894#0",
+  "1530526470#0",
+  "195743335#0",
+  "195743342#0",
+  "1533402211#0",
+  "1532515755#0",
+  "1532515756#0",
+  "1532178066#0",
+  "1174928402#0",
+  "962626218#0",
+  "1150705656#0",
+  "422298615#0",
+  "195743336#0",
+  "195743336#3",
+  "988984235#0",
+  "458180197#0",
+  "458180191#0",
+  "458180191#3",
+  "1352944235#0",
+  "458180190#0",
+  "384178816#0",
+  "384178816#3",
+  "511699175#0",
+  "458180183#0",
+  "438397345#0",
+  "464515891#0",
+  "511699184#0",
+  "511699185#0"
+ ],
+ "stops": [
+  {
+   "stop": "40.772446,-73.967247",
+   "edge": "1529544426#0",
+   "side": "right",
+   "distance_m": 15.5
+  },
+  {
+   "stop": "40.753191,-73.981154",
+   "edge": "511699185#0",
+   "side": "right",
+   "distance_m": 4.1
+  }
+ ]
+}
