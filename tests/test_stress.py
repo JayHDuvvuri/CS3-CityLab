@@ -97,3 +97,10 @@ def test_adapter_without_support_raises():
 
     with pytest.raises(NotImplementedError):
         Plain().apply_curb_change(CHANGE)
+
+
+def test_speed_standard_error_across_seeds():
+    rows = stress_sweep(FakeAdapter(), SCENARIO, PARAMS, CHANGE, levels=(10,), seeds=(0, 1, 2))
+    assert rows[0].speed_se_mph == pytest.approx(0.0)  # the fake is deterministic
+    single = stress_sweep(FakeAdapter(), SCENARIO, PARAMS, CHANGE, levels=(10,), seeds=(0,))
+    assert single[0].speed_se_mph is None

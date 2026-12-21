@@ -83,6 +83,8 @@ class StressRow:
     buffer_index: float
     """(95th percentile - mean) / mean of bus travel time per mile."""
     bus_lane_changes_per_trip: float | None = None
+    speed_se_mph: float | None = None
+    """Standard error of mean bus speed across seeds (None with one seed)."""
     diagnostics: Mapping = field(default_factory=dict, repr=False)
 
 
@@ -174,8 +176,11 @@ def stress_sweep(
         m = reliability_metrics(res)
         diag = _merge_diagnostics(res)
         lc = diag["bus_lane_changes"] * len(res) / m["n_trips"] if diag else None
+        per_seed = [r.mean_bus_speed_mph for r in res]
+        se = (math.sqrt(sum((x - fmean(per_seed)) ** 2 for x in per_seed) / (len(per_seed) - 1) / len(per_seed))
+              if len(per_seed) > 1 else None)
         rows.append(StressRow(tf, float(lv), m["n_trips"], m["mean_speed_mph"], m["p90_time_per_mile_s"],
-                              m["buffer_index"], lc, diag))
+                              m["buffer_index"], lc, se, diag))
     return rows
 
 
