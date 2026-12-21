@@ -1,0 +1,90 @@
+{
+ "note": "HYPOTHETICAL example to exercise the stress test. It is not a real NYC DOT or MTA proposal.",
+ "corridor_id": "M2_M4_5AV_SB",
+ "data_dir": "data/ace_m2_m4",
+ "calibration_results": "results/ace_rediscovery_M2_M4_5AV_SB.json",
+ "base": {
+  "month": "2025-10",
+  "period": "peak"
+ },
+ "change": {
+  "name": "Curb bus lane between E 72 and E 61 St converted to loading, 7 AM to 7 PM (hypothetical)",
+  "description": "Loading allowed in the curb lane mid-block on every block without a bus stop from edge 1530262945#0 to 1174928402#0 (6 blocks; skipped ['1530567894#0', '195743342#0', '1532515756#0', '1532178066#0', '1174928402#0']).",
+  "sites": [
+   {
+    "location": "1530262945#0_0",
+    "pos": 31.52
+   },
+   {
+    "location": "195743339#0_0",
+    "pos": 30.65
+   },
+   {
+    "location": "1530526470#0_0",
+    "pos": 30.87
+   },
+   {
+    "location": "195743335#0_0",
+    "pos": 30.42
+   },
+   {
+    "location": "1533402211#0_0",
+    "pos": 29.58
+   },
+   {
+    "location": "1532515755#0_0",
+    "pos": 31.06
+   }
+  ],
+  "duration_s": 600
+ },
+ "fix": {
+  "name": "The same loading moved to the adjoining cross streets (2 sites) (hypothetical)",
+  "description": "Each block's loading moved onto the first cross street leaving the corridor at the block's downstream end, 20 m from the avenue: East 64th Street, East 70th Street",
+  "sites": [
+   {
+    "location": "1498953220#0_0",
+    "pos": 20.0
+   },
+   {
+    "location": "5670029#0_0",
+    "pos": 20.0
+   }
+  ],
+  "duration_s": 600
+ },
+ "levels": [
+  6,
+  12,
+  24,
+  36,
+  48,
+  72,
+  96,
+  144
+ ],
+ "traffic_factors": [
+  1.0,
+  2.0,
+  3.33
+ ],
+ "traffic_note": "Traffic factors multiply the calibrated background_scale. 3.33 is about the NYC DOT counted volume for the 5 Av SB calibration (background_scale 0.3).",
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "criterion": {
+  "max_mean_speed_drop_pct": 10.0,
+  "max_p90_time_increase_pct": 20.0
+ }
+}
