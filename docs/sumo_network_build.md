@@ -179,12 +179,9 @@ avoid the lane. `tests/test_sumo_integration.py` runs SUMO on a synthetic
 21.55 to 11.96 mph; with two lanes and no other traffic, only to 21.35 mph.
 
 **Consequence for the rediscovery test.** On this network the simulated
-bus speed does not respond to the obstruction input, and free-running
-speed (11.1 mph) is far above the observed 4 to 5 mph. Calibration could
-only reach observed speeds through dwell or speed factor, and the
-predicted pre-to-post change from obstruction would be close to zero by
-construction. Changing the generated files would not fix this: the missing
-pieces are general traffic demand on 5 Av and the cross streets, and
-probably the intermediate M2/M4 stops. Both are additions to the method and
-need data (for example NYC DOT traffic counts and MTA stop locations), so
-the run (Phase 5) was not started.
+bus speed did not respond to the obstruction input. General traffic on
+5 Av (NYC DOT counts), all GTFS stops with their stopping patterns, and
+blockage sites weighted by violation location were then added (see
+docs/decisions.md, section 6). With them, bus speed responds to obstruction
+(pilot at 25 s dwell: 6.45 mph with none, 6.27 at 1.5/h, 6.10 at 6/h).
+Run results: docs/results_ace_m2_m4.md.
