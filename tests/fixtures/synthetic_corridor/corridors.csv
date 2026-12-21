@@ -1,0 +1,2 @@
+corridor_id,corridor_name,route_ids,camera_start,enforcement_start,sumo_config,source
+SYN-1,Synthetic test corridor (not a real place),SYN1;SYN2,2023-04-15,2023-06-15,,SYNTHETIC

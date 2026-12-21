@@ -1,0 +1,92 @@
+# Data schema
+
+CityLab reads one directory holding three CSV files. Each file has a header
+row and UTF-8 text. Extra columns are allowed and ignored. Blank lines are
+skipped. Every row has a `source` column recording where the value came from.
+
+The loader is `citylab.data.load_corridor_dataset(data_dir, corridor_id)`.
+Validation errors report `file:line`.
+
+No real data is committed to this repository. The only data present is a
+synthetic test fixture in `tests/fixtures/synthetic_corridor/`, which is
+labeled as such.
+
+## corridors.csv
+
+One row per corridor.
+
+| column              | type                  | required | notes |
+|---------------------|-----------------------|----------|-------|
+| `corridor_id`       | string                | yes      | Unique key. |
+| `corridor_name`     | string                | yes      | Human-readable name. |
+| `route_ids`         | `;`-separated strings | yes      | Bus routes whose speeds describe this corridor. |
+| `camera_start`      | date `YYYY-MM-DD`     | no       | Date cameras began operating (warning period start). Defaults to `enforcement_start`. |
+| `enforcement_start` | date `YYYY-MM-DD`     | yes      | Date fines began. Must be on or after `camera_start`. |
+| `sumo_config`       | path                  | no       | `.sumocfg` for this corridor's SUMO model. |
+| `source`            | string                | yes      | Citation for the dates and route list. |
+
+### Pre / post classification
+
+Each observation month is classified relative to the corridor dates:
+
+- **pre**: the whole month is before `camera_start`.
+- **post**: the whole month is on or after `enforcement_start`.
+- **transition**: everything else, including the warning period. Transition
+  months are loaded but not used for calibration or evaluation.
+
+## bus_speeds.csv
+
+Observed average bus speed. One row per route, month, and time period.
+
+| column          | type            | required | notes |
+|-----------------|-----------------|----------|-------|
+| `corridor_id`   | string          | yes      | Must match `corridors.csv`. Rows for other corridors are ignored. |
+| `route_id`      | string          | yes      | Must be listed in the corridor's `route_ids`. |
+| `month`         | `YYYY-MM`       | yes      | |
+| `time_period`   | string          | yes      | Free label, e.g. `peak`, `off_peak`. Must match `scenario_inputs.csv`. |
+| `avg_speed_mph` | float           | yes      | In (0, 60]. |
+| `source`        | string          | yes      | |
+
+`(route_id, month, time_period)` must be unique. Route-level speeds are
+combined into a corridor-level speed per `(month, time_period)` with an
+unweighted mean. TODO: weight by bus trips or bus-miles if that data is
+obtained.
+
+## scenario_inputs.csv
+
+Observed conditions passed to the simulator for a given month and time
+period. These are measured inputs, not fitted parameters. Long format: one
+row per input value.
+
+| column          | type      | required | notes |
+|-----------------|-----------|----------|-------|
+| `corridor_id`   | string    | yes      | |
+| `month`         | `YYYY-MM` | yes      | |
+| `time_period`   | string    | yes      | |
+| `input_name`    | string    | yes      | e.g. `bus_lane_violations_per_hour`. Names must be understood by the adapter in use. |
+| `value`         | float     | yes      | |
+| `source`        | string    | yes      | |
+
+Every pre and post `(month, time_period)` that has speed observations must
+have scenario inputs.
+
+## Data still needed (TODO)
+
+Nothing below has been collected. Candidate sources should be checked
+before use; none of them have been downloaded or verified in this
+repository.
+
+- **Corridor choice and dates.** One ACE corridor with its route list,
+  camera start date, and enforcement start date, with a citation.
+  Candidate: MTA announcements of ACE route expansions.
+- **Route-level bus speeds** for months before and after enforcement.
+  Candidate: MTA bus speed datasets published on data.ny.gov (route-level,
+  monthly, by peak/off-peak).
+- **Bus-lane obstruction inputs** for both periods. Candidate: the MTA ACE
+  violations dataset on data.ny.gov. Known gap: camera-recorded violations
+  only exist once cameras are running, so a true pre-camera obstruction
+  rate is not observable from ACE data alone. Options include using the
+  warning-period rate as the pre value, or an independent field count.
+  This choice affects the test and must be documented when made.
+- **SUMO network** for the corridor (geometry, signals, stops, bus
+  schedules, background demand). Not started.
