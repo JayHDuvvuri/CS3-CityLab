@@ -149,7 +149,9 @@ Stubbed / TODO:
   (dwell as stop durations), and an additional file (bus stops and
   bus-lane obstruction flows) from a JSON corridor spec. The generated
   files have not been run through SUMO yet.
-- No SUMO network or corridor spec JSON exists for any corridor yet.
+- An M2/M4 test-segment network and spec exist (docs/sumo_network_build.md),
+  but the network has no general traffic. On it, bus speed does not respond
+  to the obstruction input, so the M2/M4 rediscovery run has not been done.
 - Camera violation counts are passed to the simulator unscaled as
   obstruction events per hour. Whether and how to convert them is an open
   decision (TODO in `citylab/calibration.py`).
