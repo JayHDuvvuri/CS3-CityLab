@@ -25,8 +25,9 @@ and rows were fetched through the SODA API with server-side filters by
 
 ### 58t6-89vi: MTA Bus Route Segment Speeds: 2023 - 2024
 
-- Filter: `route_id in('M2','M4') AND timepoint_stop_id in(400124) AND
-  timestamp >= '2024-01-01'`. 4,074 rows, 2024-01 to 2024-12.
+- Filter: `route_id in('M2','M4') AND timestamp >= '2024-01-01'` (all
+  timepoint pairs, `--all-timepoints`; re-fetched 2026-12-21 08:22 UTC).
+  62,265 rows, 2024-01 to 2024-12.
 - Columns used: `year`, `month`, `day_of_week`, `hour_of_day`, `route_id`,
   `timepoint_stop_id`, `next_timepoint_stop_id`, `road_distance` (miles),
   `average_travel_time` (minutes), `bus_trip_count`. Stop names and
@@ -35,8 +36,8 @@ and rows were fetched through the SODA API with server-side filters by
 
 ### kufs-yh3x: MTA Bus Route Segment Speeds: Beginning 2025
 
-- Filter: `route_id in('M2','M4') AND timepoint_stop_id in(400124)`.
-  7,546 rows, 2025-01 to 2026-11.
+- Filter: `route_id in('M2','M4')` (all timepoint pairs). 114,101 rows,
+  2025-01 to 2026-11.
 - Same columns as 58t6-89vi.
 - Use: pre (2025-01 to 2025-04), transition, and post observed speeds.
 
@@ -71,12 +72,56 @@ and rows were fetched through the SODA API with server-side filters by
   and 11 M34+ records.
 - Use: camera start date.
 
+### kv7t-n8in and gxb3-akrn: MTA Bus Hourly Ridership (2020-2024; Beginning 2025)
+
+- Query: weekday (date_extract_dow 1 to 5) M2 and M4 boardings summed by
+  route and hour, one SODA query per month from 2024-01 (aggregating the
+  whole table in one query timed out). 1,680 rows, 2024-01 to 2026-11.
+  Downloaded 2026-12-21 08:14 UTC.
+- Use: `dwell_index` input (boardings per segment trip relative to the
+  window mean). These are whole-route boardings in both directions.
+
+### MTA GTFS, Manhattan bus (static)
+
+- http://web.mta.info/developers/data/nyct/bus/google_transit_manhattan.zip,
+  feed_version 20261009, valid 2026-10-12 to 2027-01-02. Downloaded
+  2026-12-21 06:58 UTC.
+- Use: stops, stopping patterns and their weekday 7:00 to 19:00 trip
+  shares, and shapes for the full-route paths. The feed is from late 2026;
+  the stop patterns are assumed for the whole 2024 to 2026 window.
+
+### NYC Open Data 7ym2-wayt: Automated Traffic Volume Counts
+
+- Rows: southbound 5 Av at E 61 St (2017-11-27 to 12-01) and E 52 St
+  (2017-12-11 to 12-15), southbound 5 Av at E 35 St (2021-07), and W 53 St
+  westbound at 5 Av (2020-12-07 to 12-11). 2,852 rows (15-minute volumes).
+- Checked: no 5 Av count after 2021 and no Madison Av count inside the
+  segment after 2017 exists in the dataset; the newest Madison count
+  (E 96 St, 2025) is far outside the segment.
+- Use: background traffic (mean of the three 5 Av locations) and
+  cross-street traffic (W 53 St), both scaled by a fitted
+  `background_scale`. Used as a proxy on Madison and on the full routes.
+
+### NYC Open Data ycrg-ses3: Bus Lanes - Local Streets
+
+- 5 Av and Madison Av rows for the midtown segments; all Manhattan rows
+  (boro `MAN`) for the full routes. Data dictionary
+  Data_Dictionary_BusLanes_LocalStreets.xlsx (attached to the dataset)
+  defines Curbside, Offset, Median, Center Running, but not "Shared Lane".
+
+### OpenStreetMap (Overpass API)
+
+- Vehicular highway classes for 40.7400,-73.9900 to 40.7760,-73.9620
+  (midtown segments, downloaded 2026-12-21 08:18 UTC) and for the
+  full-route bounding box (downloaded 08:27 UTC). Queries in
+  `data/raw/osm/*.overpassql`. ODbL.
+
 ## Checked and not used
 
 - **6ksi-7cxr** (given as "MTA Bus Speeds, Beginning 2020"): HTTP 404 on
   2026-12-21. The ID does not exist.
-- **MTA press releases** (camera and fine dates): HTTP 403 to curl and to a
-  web fetch. Not read. See docs/corridor_candidates.md.
+- **MTA press releases** (camera and fine dates): HTTP 403 from mta.info;
+  read through the Internet Archive instead. See docs/corridor_candidates.md.
 
 ## Aggregation (scripts/build_ace_dataset.py)
 

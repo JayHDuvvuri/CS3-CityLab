@@ -44,7 +44,13 @@ resolved against the JSON file's directory.
 | `net_file`               | path              | yes      | SUMO `.net.xml` for the corridor. |
 | `bus_route_edges`        | list of edge ids  | yes      | Bus path in travel order. |
 | `bus_stops`              | list of objects   | no       | `{id, lane, start_pos, end_pos}`; lane ids are `<edge>_<index>`. |
-| `blockage_sites`         | list of objects   | no       | `{lane, pos}`; where bus-lane obstructions are placed. Required if any obstruction rate is above 0. |
+| `blockage_sites`         | list of objects   | no       | `{lane, pos, weight}`; where obstructions are placed; the rate is split by weight (default 1). Required if any obstruction rate is above 0. |
+| `blockage_durations`     | list of objects   | no       | `{duration_s, share}` classes; used when `blockage_duration_s` is not a parameter. |
+| `bus_services`           | list of objects   | no       | `{id, stop_ids, share}` stopping patterns; each runs at `headway / share`. Default: one service using every stop. |
+| `background_route_edges` | list of edge ids  | no       | Path of general traffic; default `bus_route_edges`. |
+| `cross_routes`           | list of edge lists| no       | Cross-street through paths; each gets the cross-street volume. |
+| `additional_files`       | list of paths     | no       | Extra SUMO additional files (e.g. coordinated signal offsets). |
+| `loading_sites`          | list of objects   | no       | `{lane, pos, weight}` sites of a proposed curb change (stress tests). |
 | `bus_headway_s`          | float             | yes      | Seconds between bus departures. |
 | `begin_s`, `end_s`       | float             | no       | Departure window for buses and obstructions, default 0 to 3600. |
 | `drain_s`                | float             | no       | Extra simulated seconds after `end_s` with no new departures, so late buses finish. Default 0. |
@@ -53,11 +59,22 @@ resolved against the JSON file's directory.
 | `blocker_vclass`         | string            | no       | vClass of obstruction vehicles, default `bus` (permitted on bus lanes). |
 | `blocker_length_m`       | float             | no       | Obstruction vehicle length, default 6.5. |
 
-Scenario inputs read by the SUMO adapter: `bus_lane_violations_per_hour`
-(obstruction events per hour, split evenly across blockage sites),
-`bus_dwell_s`, and `bus_headway_s` (overrides the spec's `bus_headway_s`). Fitted parameters it accepts: `blockage_duration_s`,
-`bus_dwell_s`, `bus_speed_factor`, `bus_sigma`. Other parameter names are
-rejected.
+Scenario inputs read by the SUMO adapter:
+
+| input | meaning |
+|-------|---------|
+| `bus_lane_violations_per_hour` | obstruction events per hour, split across blockage sites by weight |
+| `bus_dwell_s` | dwell per stop (overrides the fitted parameter) |
+| `dwell_index` | multiplier on dwell for the month and period (default 1) |
+| `bus_headway_s` | combined headway of the modeled routes (overrides the spec value) |
+| `background_veh_per_hour` | general traffic along the avenue, times `background_scale` |
+| `cross_street_veh_per_hour` | general traffic on each cross route, times `background_scale` |
+| `loading_events_per_hour`, `loading_duration_s` | use of a proposed curb change (stress tests) |
+
+Fitted parameters it accepts: `blockage_duration_s`, `bus_dwell_s`,
+`bus_speed_factor`, `bus_sigma`, `background_scale`. Other parameter names
+are rejected. Calibration also accepts `name@period` for a parameter that
+applies to one time period only.
 
 ## bus_speeds.csv
 
@@ -100,28 +117,22 @@ default `fit_pre` option the pre-period obstruction rate is fitted, and any
 pre-period `bus_lane_violations_per_hour` value is ignored. See the module
 docstring of `citylab/calibration.py`.
 
-## Data still needed (TODO)
+## Data status
 
-Nothing below has been collected. Candidate sources should be checked
-before use; none of them have been downloaded or verified in this
-repository.
+Real data is in the repository for M2/M4, aggregated (raw downloads stay in
+`data/raw/`, gitignored). Sources and download dates:
+[data_sources.md](data_sources.md).
 
-- **M2/M4 template.** `tests/fixtures/ace_m2_m4_template.csv` holds the
-  corridors.csv row for 5 Av / Madison Av (M2, M4): camera_start
-  2025-05-19 (verified in data.ny.gov data), enforcement_start 2025-07-18
-  (press release, not retrievable). See docs/corridor_candidates.md for
-  the date discrepancy. The corridor is a working choice, not confirmed.
-- **Corridor choice and dates.** One ACE corridor with its route list,
-  camera start date, and enforcement start date, with a citation.
-  Candidate: MTA announcements of ACE route expansions.
-- **Route-level bus speeds** for months before and after enforcement.
-  Candidate: MTA bus speed datasets published on data.ny.gov (route-level,
-  monthly, by peak/off-peak).
-- **Bus-lane obstruction inputs** for both periods. Candidate: the MTA ACE
-  violations dataset on data.ny.gov. Known gap: camera-recorded violations
-  only exist once cameras are running, so a true pre-camera obstruction
-  rate is not observable from ACE data alone. Options include using the
-  warning-period rate as the pre value, or an independent field count.
-  This choice affects the test and must be documented when made.
-- **SUMO network** for the corridor (geometry, signals, stops, bus
-  schedules, background demand). Not started.
+- `data/ace_m2_m4/`: the two midtown segments (`M2_M4_5AV_SB`,
+  `M2_M4_MADISON_NB`), built by `scripts/build_ace_dataset.py` from
+  `config/segments_m2_m4.json`, with `warning_period_rates_<corridor>.csv`
+  for the Option D reference.
+- `data/ace_m2_m4_full/`: 28 full-route segments, built by
+  `scripts/full_routes/build_full_routes.py data`.
+- `tests/fixtures/ace_m2_m4_template.csv`: the corridor dates and sources
+  used for every M2/M4 corridor row.
+
+Still not available: a pre-camera obstruction measure (no camera records
+exist before 2025-05-19; handled by obstruction options C and D), recent
+traffic counts on most streets (proxies documented in docs/decisions.md),
+and NYC DOT signal timings.
