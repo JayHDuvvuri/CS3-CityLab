@@ -131,77 +131,77 @@
   {
    "lane": "734561425#2_0",
    "pos": 20.06,
-   "weight": 394.0
+   "weight": 337.0
   },
   {
    "lane": "734561425#5_0",
    "pos": 58.17,
-   "weight": 168.0
+   "weight": 144.0
   },
   {
    "lane": "734561425#10_0",
    "pos": 0.39,
-   "weight": 139.0
+   "weight": 111.0
   },
   {
    "lane": "195743145#0_0",
    "pos": 29.28,
-   "weight": 41.0
+   "weight": 28.0
   },
   {
    "lane": "1003912526#0_0",
    "pos": 16.32,
-   "weight": 61.0
+   "weight": 49.0
   },
   {
    "lane": "1051525736_0",
    "pos": 10.89,
-   "weight": 58.0
+   "weight": 44.0
   },
   {
    "lane": "1051525737#2_0",
    "pos": 0.92,
-   "weight": 65.0
+   "weight": 50.0
   },
   {
    "lane": "1051525739#0_0",
    "pos": 18.12,
-   "weight": 523.0
+   "weight": 443.0
   },
   {
    "lane": "1051525742#0_0",
    "pos": 27.7,
-   "weight": 224.0
+   "weight": 197.0
   },
   {
    "lane": "734561425#5_0",
    "pos": 29.59,
-   "weight": 161.0
+   "weight": 135.0
   },
   {
    "lane": "734561425#8_0",
    "pos": 30.79,
-   "weight": 83.0
+   "weight": 56.0
   },
   {
    "lane": "440122883#0_0",
    "pos": 29.58,
-   "weight": 62.0
+   "weight": 39.0
   },
   {
    "lane": "223503125#0_0",
    "pos": 31.53,
-   "weight": 71.0
+   "weight": 48.0
   },
   {
    "lane": "1385809308#0_0",
    "pos": 31.03,
-   "weight": 911.0
+   "weight": 658.0
   },
   {
    "lane": "1051525737#1_0",
    "pos": 30.23,
-   "weight": 60.0
+   "weight": 33.0
   },
   {
    "lane": "1051525737#3_0",
@@ -211,24 +211,24 @@
   {
    "lane": "1051525737#5_0",
    "pos": 30.68,
-   "weight": 79.0
+   "weight": 35.0
   }
  ],
  "blockage_durations": [
   {
-   "duration_s": 549.0,
+   "duration_s": 550.0,
    "share": 0.2
   },
   {
-   "duration_s": 832.0,
+   "duration_s": 819.0,
    "share": 0.2
   },
   {
-   "duration_s": 1278.0,
+   "duration_s": 1216.0,
    "share": 0.2
   },
   {
-   "duration_s": 2198.0,
+   "duration_s": 2185.0,
    "share": 0.2
   },
   {

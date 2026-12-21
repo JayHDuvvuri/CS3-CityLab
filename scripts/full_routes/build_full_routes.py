@@ -57,8 +57,12 @@ RAW = ROOT / "data/raw"
 CONFIG = ROOT / "config/full_routes_m2_m4.json"
 SUMO_FULL = ROOT / "data/sumo/full"
 DATA_OUT = ROOT / "data/ace_m2_m4_full"
-PRE = ["2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04"]
-POST = ["2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04"]
+# Analysis windows (docs/decisions.md section 2): five matched months each.
+# Segment selection (derive_segments) still uses the 9-month availability rule.
+PRE = ["2024-08", "2024-09", "2024-10", "2024-11", "2024-12"]
+SELECT_PRE = PRE + ["2025-01", "2025-02", "2025-03", "2025-04"]
+POST = ["2025-08", "2025-09", "2025-10", "2025-11", "2025-12"]
+SELECT_POST = POST + ["2026-01", "2026-02", "2026-03", "2026-04"]
 MIN_MONTHS = 7
 BUFFER_DEG = 0.004  # about 400 m
 HIGHWAYS = "^(motorway|trunk|primary|secondary|tertiary|unclassified|residential)(_link)?$"
@@ -111,7 +115,7 @@ def derive_segments() -> dict:
                              "to": (float(r["next_timepoint_stop_latitude"]), float(r["next_timepoint_stop_longitude"]))}
     segs, excluded = [], []
     for g in sorted(groups, key=lambda g: (g["route"], g["direction"], g["order"])):
-        npre, npost = len(g["months"] & set(PRE)), len(g["months"] & set(POST))
+        npre, npost = len(g["months"] & set(SELECT_PRE)), len(g["months"] & set(SELECT_POST))
         entry = {"route": g["route"], "direction": g["direction"], "from_name": g["last"]["names"][0],
                  "to_name": g["last"]["names"][1], "pre_months": npre, "post_months": npost}
         if npre < MIN_MONTHS or npost < MIN_MONTHS:
@@ -124,7 +128,7 @@ def derive_segments() -> dict:
                      "from_latlon": g["last"]["from"], "to_latlon": g["last"]["to"],
                      "road_distance_mi": round(sum(g["dist"]) / len(g["dist"]), 3)})
     return {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "pre_months": PRE, "post_months": POST, "min_months": MIN_MONTHS,
+            "pre_months": SELECT_PRE, "post_months": SELECT_POST, "min_months": MIN_MONTHS,
             "segments": segs, "excluded": excluded}
 
 
@@ -597,7 +601,7 @@ def specs_and_data(cfg):
         # violations: this route, previous stop in the segment, technical issues excluded
         vs = [r for r in viol if r["bus_route_id"] == seg["route"] and r["stop_id"] in stop_ids
               and r["violation_status"] != "TECHNICAL ISSUE/OTHER"]
-        post_v = [r for r in vs if "2025-08-01" <= r["first_occurrence"][:10] < "2026-05-01"]
+        post_v = [r for r in vs if r["first_occurrence"][:7] in POST]
         # sites
         pos_in_route = {e: i for i, e in enumerate(route)}
         stop_edges = {s["edge"] for s in stops}

@@ -230,8 +230,8 @@
    "edge": null,
    "lane": "1530567894#0_0",
    "pos": 4.43,
-   "violations": 25,
-   "weight": 25.0
+   "violations": 21,
+   "weight": 21.0
   },
   {
    "kind": "stop",
@@ -239,8 +239,8 @@
    "edge": null,
    "lane": "195743342#0_0",
    "pos": 22.67,
-   "violations": 82,
-   "weight": 82.0
+   "violations": 70,
+   "weight": 70.0
   },
   {
    "kind": "stop",
@@ -248,8 +248,8 @@
    "edge": null,
    "lane": "1532515755#0_0",
    "pos": 61.12,
-   "violations": 11,
-   "weight": 11.0
+   "violations": 8,
+   "weight": 8.0
   },
   {
    "kind": "stop",
@@ -257,8 +257,8 @@
    "edge": null,
    "lane": "1532178066#0_0",
    "pos": 27.4,
-   "violations": 36,
-   "weight": 36.0
+   "violations": 32,
+   "weight": 32.0
   },
   {
    "kind": "stop",
@@ -266,8 +266,8 @@
    "edge": null,
    "lane": "1174928402#0_0",
    "pos": 9.91,
-   "violations": 385,
-   "weight": 385.0
+   "violations": 327,
+   "weight": 327.0
   },
   {
    "kind": "stop",
@@ -275,8 +275,8 @@
    "edge": null,
    "lane": "198924778#0_0",
    "pos": 18.0,
-   "violations": 230,
-   "weight": 230.0
+   "violations": 199,
+   "weight": 199.0
   },
   {
    "kind": "stop",
@@ -284,8 +284,8 @@
    "edge": null,
    "lane": "195743336#0_0",
    "pos": 61.42,
-   "violations": 321,
-   "weight": 321.0
+   "violations": 251,
+   "weight": 251.0
   },
   {
    "kind": "stop",
@@ -293,8 +293,8 @@
    "edge": null,
    "lane": "195743336#3_0",
    "pos": 34.55,
-   "violations": 134,
-   "weight": 134.0
+   "violations": 115,
+   "weight": 115.0
   },
   {
    "kind": "stop",
@@ -302,8 +302,8 @@
    "edge": null,
    "lane": "458180197#0_0",
    "pos": 57.52,
-   "violations": 111,
-   "weight": 111.0
+   "violations": 85,
+   "weight": 85.0
   },
   {
    "kind": "stop",
@@ -311,8 +311,8 @@
    "edge": null,
    "lane": "458180191#0_0",
    "pos": 30.49,
-   "violations": 145,
-   "weight": 145.0
+   "violations": 108,
+   "weight": 108.0
   },
   {
    "kind": "stop",
@@ -320,8 +320,8 @@
    "edge": null,
    "lane": "1352944235#0_0",
    "pos": 31.52,
-   "violations": 714,
-   "weight": 714.0
+   "violations": 529,
+   "weight": 529.0
   },
   {
    "kind": "stop",
@@ -329,8 +329,8 @@
    "edge": null,
    "lane": "458180190#0_0",
    "pos": 34.57,
-   "violations": 263,
-   "weight": 263.0
+   "violations": 199,
+   "weight": 199.0
   },
   {
    "kind": "stop",
@@ -338,8 +338,8 @@
    "edge": null,
    "lane": "384178816#3_0",
    "pos": 59.94,
-   "violations": 102,
-   "weight": 102.0
+   "violations": 77,
+   "weight": 77.0
   },
   {
    "kind": "stop",
@@ -347,8 +347,8 @@
    "edge": null,
    "lane": "511699175#0_0",
    "pos": 35.89,
-   "violations": 121,
-   "weight": 121.0
+   "violations": 88,
+   "weight": 88.0
   },
   {
    "kind": "stop",
@@ -356,8 +356,8 @@
    "edge": null,
    "lane": "458180183#0_0",
    "pos": 60.6,
-   "violations": 45,
-   "weight": 45.0
+   "violations": 42,
+   "weight": 42.0
   },
   {
    "kind": "stop",
@@ -365,8 +365,8 @@
    "edge": null,
    "lane": "438397345#0_0",
    "pos": 39.02,
-   "violations": 84,
-   "weight": 84.0
+   "violations": 59,
+   "weight": 59.0
   },
   {
    "kind": "stop",
@@ -383,8 +383,8 @@
    "edge": "1530262945#0",
    "lane": "1530262945#0_0",
    "pos": 31.52,
-   "violations": 12,
-   "weight": 12.0
+   "violations": 7,
+   "weight": 7.0
   },
   {
    "kind": "lane",
@@ -401,8 +401,8 @@
    "edge": "1530526470#0",
    "lane": "1530526470#0_0",
    "pos": 30.87,
-   "violations": 15,
-   "weight": 15.0
+   "violations": 14,
+   "weight": 14.0
   },
   {
    "kind": "lane",
@@ -419,8 +419,8 @@
    "edge": "1533402211#0",
    "lane": "1533402211#0_0",
    "pos": 29.58,
-   "violations": 117,
-   "weight": 117.0
+   "violations": 34,
+   "weight": 34.0
   },
   {
    "kind": "lane",
@@ -428,8 +428,8 @@
    "edge": "1532515755#0",
    "lane": "1532515755#0_0",
    "pos": 31.06,
-   "violations": 73,
-   "weight": 73.0
+   "violations": 54,
+   "weight": 54.0
   },
   {
    "kind": "lane",
@@ -437,8 +437,8 @@
    "edge": "1150705656#0",
    "lane": "1150705656#0_0",
    "pos": 27.0,
-   "violations": 67,
-   "weight": 67.0
+   "violations": 50,
+   "weight": 50.0
   },
   {
    "kind": "lane",
@@ -446,8 +446,8 @@
    "edge": "422298615#0",
    "lane": "422298615#0_0",
    "pos": 30.17,
-   "violations": 96,
-   "weight": 96.0
+   "violations": 78,
+   "weight": 78.0
   },
   {
    "kind": "lane",
@@ -455,8 +455,8 @@
    "edge": "195743336#0",
    "lane": "195743336#0_0",
    "pos": 31.21,
-   "violations": 171,
-   "weight": 171.0
+   "violations": 145,
+   "weight": 145.0
   },
   {
    "kind": "lane",
@@ -473,8 +473,8 @@
    "edge": "458180197#0",
    "lane": "458180197#0_0",
    "pos": 29.26,
-   "violations": 103,
-   "weight": 103.0
+   "violations": 77,
+   "weight": 77.0
   },
   {
    "kind": "lane",
@@ -482,8 +482,8 @@
    "edge": "458180191#3",
    "lane": "458180191#3_0",
    "pos": 29.49,
-   "violations": 19,
-   "weight": 19.0
+   "violations": 15,
+   "weight": 15.0
   },
   {
    "kind": "lane",
@@ -491,8 +491,8 @@
    "edge": "384178816#0",
    "lane": "384178816#0_0",
    "pos": 29.13,
-   "violations": 7,
-   "weight": 7.0
+   "violations": 5,
+   "weight": 5.0
   },
   {
    "kind": "lane",
@@ -500,8 +500,8 @@
    "edge": "384178816#3",
    "lane": "384178816#3_0",
    "pos": 30.47,
-   "violations": 11,
-   "weight": 11.0
+   "violations": 10,
+   "weight": 10.0
   },
   {
    "kind": "lane",
@@ -509,8 +509,8 @@
    "edge": "458180183#0",
    "lane": "458180183#0_0",
    "pos": 30.8,
-   "violations": 6,
-   "weight": 6.0
+   "violations": 4,
+   "weight": 4.0
   },
   {
    "kind": "lane",
@@ -518,8 +518,8 @@
    "edge": "464515891#0",
    "lane": "464515891#0_0",
    "pos": 29.61,
-   "violations": 87,
-   "weight": 87.0
+   "violations": 72,
+   "weight": 72.0
   },
   {
    "kind": "lane",
@@ -527,65 +527,65 @@
    "edge": "511699184#0",
    "lane": "511699184#0_0",
    "pos": 30.16,
-   "violations": 62,
-   "weight": 62.0
+   "violations": 41,
+   "weight": 41.0
   }
  ],
  "violations_used": {
-  "MOBILE BUS STOP": 2811,
-  "MOBILE BUS LANE": 839,
-  "MOBILE DOUBLE PARKED": 29
+  "MOBILE BUS STOP": 2212,
+  "MOBILE BUS LANE": 610,
+  "MOBILE DOUBLE PARKED": 18
  },
  "blockage_duration_classes": [
   {
-   "duration_s": 503.0,
+   "duration_s": 505.0,
    "share": 0.2,
    "gap_range_s": [
     150.0,
-    342.0
+    336.0
    ],
-   "median_gap_s": 203.0
+   "median_gap_s": 205.0
   },
   {
-   "duration_s": 743.0,
+   "duration_s": 740.0,
    "share": 0.2,
    "gap_range_s": [
-    343.0,
-    548.0
+    336.0,
+    545.0
    ],
-   "median_gap_s": 443.0
+   "median_gap_s": 440.0
   },
   {
-   "duration_s": 1012.0,
+   "duration_s": 995.0,
    "share": 0.2,
    "gap_range_s": [
-    549.0,
-    902.0
+    546.0,
+    899.0
    ],
-   "median_gap_s": 712.0
+   "median_gap_s": 695.0
   },
   {
-   "duration_s": 1555.0,
+   "duration_s": 1562.0,
    "share": 0.2,
    "gap_range_s": [
-    902.0,
-    1988.0
+    899.0,
+    2037.0
    ],
-   "median_gap_s": 1255.0
+   "median_gap_s": 1262.0
   },
   {
-   "duration_s": 4806.0,
+   "duration_s": 5103.0,
    "share": 0.2,
    "gap_range_s": [
-    1990.0,
+    2039.0,
     86320.0
    ],
-   "median_gap_s": 4506.0
+   "median_gap_s": 4803.0
   }
  ],
- "n_gaps": 3679,
+ "n_gaps": 2840,
  "violation_window": [
   "2025-08-01",
-  "2026-05-01"
+  "2026-01-01"
  ]
 }

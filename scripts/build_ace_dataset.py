@@ -122,7 +122,10 @@ def main(argv: list[str] | None = None) -> int:
                     help="comma list of violation_status values to drop (default: TECHNICAL ISSUE/OTHER)")
     ap.add_argument("--sumo-dir", default="data/sumo", help="corridor specs are <sumo-dir>/<corridor_id>/spec.json")
     ap.add_argument("--first-month", default="2024-08", help="first month of speeds kept (default 2024-08)")
-    ap.add_argument("--last-month", default="2026-04", help="last month of speeds kept (default 2026-04)")
+    ap.add_argument("--last-month", default="2025-12", help="last month of speeds kept (default 2025-12)")
+    ap.add_argument("--exclude-months", default="2025-01,2025-02,2025-03,2025-04",
+                    help="months dropped inside the range (default 2025-01..2025-04, so pre = 2024-08..2024-12 "
+                         "matches post = 2025-08..2025-12; see docs/decisions.md section 2)")
     args = ap.parse_args(argv)
 
     config = json.loads(args.config.read_text())
@@ -160,8 +163,9 @@ def main(argv: list[str] | None = None) -> int:
         corridor_rows.append(list(row.values()))
         header = list(row)
 
+        excluded = {m.strip() for m in args.exclude_months.split(",") if m.strip()}
         agg = {k: v for k, v in aggregate_segment_speeds(seg_rows, seg).items()
-               if args.first_month <= k[1] <= args.last_month}
+               if args.first_month <= k[1] <= args.last_month and k[1] not in excluded}
         months = sorted({m for _, m, _ in agg})
         for (route, month, period), (miles, hours) in sorted(agg.items(), key=lambda kv: (kv[0][1], kv[0][2], kv[0][0])):
             speed_rows.append([cid, route, month, period, f"{miles / hours:.4f}", seg_src[month[:4]], f"{hours:.3f}"])
@@ -238,7 +242,7 @@ def main(argv: list[str] | None = None) -> int:
     (args.out / "build_info.json").write_text(json.dumps({
         "built_from_manifest_fetched_at": manifest["fetched_at"],
         "config": str(args.config),
-        "window": [args.first_month, args.last_month],
+        "window": [args.first_month, args.last_month], "excluded_months": args.exclude_months,
         "violation_filter": filt,
         "segments": info,
     }, indent=2) + "\n")

@@ -37,30 +37,30 @@
   {
    "lane": "196116983#8_0",
    "pos": 48.61,
-   "weight": 290.0
+   "weight": 241.0
   },
   {
    "lane": "195743149#2_0",
    "pos": 25.37,
-   "weight": 33.0
+   "weight": 27.0
   },
   {
    "lane": "195743149#0_0",
    "pos": 29.66,
-   "weight": 295.0
+   "weight": 209.0
   }
  ],
  "blockage_durations": [
   {
-   "duration_s": 551.0,
+   "duration_s": 554.0,
    "share": 0.2
   },
   {
-   "duration_s": 930.0,
+   "duration_s": 940.0,
    "share": 0.2
   },
   {
-   "duration_s": 1561.0,
+   "duration_s": 1564.0,
    "share": 0.2
   },
   {

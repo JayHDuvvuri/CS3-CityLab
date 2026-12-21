@@ -44,17 +44,17 @@
   {
    "lane": "195743149#2_0",
    "pos": 25.37,
-   "weight": 33.0
+   "weight": 27.0
   },
   {
    "lane": "944999162#3_0",
    "pos": 18.47,
-   "weight": 142.0
+   "weight": 118.0
   },
   {
    "lane": "525667719#0_0",
    "pos": 12.76,
-   "weight": 236.0
+   "weight": 208.0
   },
   {
    "lane": "195743149#0_0",
@@ -64,34 +64,34 @@
   {
    "lane": "944999162#0_0",
    "pos": 29.95,
-   "weight": 26.0
+   "weight": 16.0
   },
   {
    "lane": "1363282649#0_0",
    "pos": 29.99,
-   "weight": 141.0
+   "weight": 104.0
   },
   {
    "lane": "828308000_0",
    "pos": 31.84,
-   "weight": 127.0
+   "weight": 85.0
   }
  ],
  "blockage_durations": [
   {
-   "duration_s": 480.0,
+   "duration_s": 481.0,
    "share": 0.2
   },
   {
-   "duration_s": 653.0,
+   "duration_s": 652.0,
    "share": 0.2
   },
   {
-   "duration_s": 1008.0,
+   "duration_s": 1025.0,
    "share": 0.2
   },
   {
-   "duration_s": 1757.0,
+   "duration_s": 1991.0,
    "share": 0.2
   },
   {

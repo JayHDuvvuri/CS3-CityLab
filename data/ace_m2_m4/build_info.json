@@ -3,8 +3,9 @@
   "config": "config/segments_m2_m4.json",
   "window": [
     "2024-08",
-    "2026-04"
+    "2025-12"
   ],
+  "excluded_months": "2025-01,2025-02,2025-03,2025-04",
   "violation_filter": {
     "violation_types": "all",
     "exclude_statuses": [
@@ -35,9 +36,9 @@
       },
       "months": [
         "2024-08",
-        "2026-04"
+        "2025-12"
       ],
-      "speed_rows": 84
+      "speed_rows": 52
     },
     "M2_M4_MADISON_NB": {
       "first_stop_lat": 40.744189,
@@ -62,9 +63,9 @@
       },
       "months": [
         "2024-08",
-        "2026-04"
+        "2025-12"
       ],
-      "speed_rows": 84
+      "speed_rows": 52
     }
   }
 }

@@ -145,7 +145,7 @@ def main(argv=None) -> int:
              "--gtfs", RAW / "gtfs/manhattan", "--routes", "M2,M4", "--first-stop", seg["gtfs_first_stop"],
              "--last-stop", seg["gtfs_last_stop"], "--violations", RAW / "violations_kh8p-hcbm.csv",
              "--violation-stop-prefix", seg["violation_stop_prefix"],
-             "--violations-from", "2025-08-01", "--violations-to", "2026-05-01",
+             "--violations-from", "2025-08-01", "--violations-to", "2026-01-01",
              "--additional-file", out / "tls_offsets.add.xml"])
         spec = json.loads((out / "spec.json").read_text())
         check_connectivity(net, spec["bus_route_edges"])
