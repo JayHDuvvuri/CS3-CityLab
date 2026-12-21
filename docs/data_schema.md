@@ -91,8 +91,12 @@ row per input value.
 | `value`         | float     | yes      | |
 | `source`        | string    | yes      | |
 
-Every pre and post `(month, time_period)` that has speed observations must
-have scenario inputs.
+Every post `(month, time_period)` that has speed observations must have
+scenario inputs, including `bus_lane_violations_per_hour`. Pre-period
+inputs are required only by the `observed` obstruction option. Under the
+default `fit_pre` option the pre-period obstruction rate is fitted, and any
+pre-period `bus_lane_violations_per_hour` value is ignored. See the module
+docstring of `citylab/calibration.py`.
 
 ## Data still needed (TODO)
 

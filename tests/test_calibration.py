@@ -5,13 +5,14 @@ from pathlib import Path
 import pytest
 
 from citylab.adapters.base import SimulatorError
-from citylab.calibration import calibrate, predict, rmse
+from citylab.calibration import ObstructionConfig, ObstructionOption, calibrate, predict, rmse
 from citylab.data import Phase, load_corridor_dataset
 
 from fakes import FakeAdapter
 
 FIXTURE = Path(__file__).parent / "fixtures" / "synthetic_corridor"
 SPACE = {"free_speed_mph": [8.0, 9.0, 10.0, 11.0], "blockage_delay_s": [20.0, 30.0, 40.0, 50.0]}
+OBSERVED = ObstructionConfig(option=ObstructionOption.OBSERVED)
 
 
 @pytest.fixture
@@ -21,7 +22,7 @@ def ds():
 
 def test_recovers_generating_parameters(ds):
     # fixture was generated with free_speed=10, delay=40
-    result = calibrate(FakeAdapter(), ds, SPACE)
+    result = calibrate(FakeAdapter(), ds, SPACE, obstruction=OBSERVED)
     assert result.params == {"free_speed_mph": 10.0, "blockage_delay_s": 40.0}
     assert result.rmse_mph < 1e-3
     assert result.n_targets == 6
@@ -31,7 +32,7 @@ def test_recovers_generating_parameters(ds):
 
 def test_calibration_uses_only_pre_inputs(ds):
     adapter = FakeAdapter()
-    calibrate(adapter, ds, SPACE)
+    calibrate(adapter, ds, SPACE, obstruction=OBSERVED)
     assert adapter.calls
     assert all(sc.label.startswith("pre:") for sc, _ in adapter.calls)
 
@@ -56,7 +57,7 @@ def test_failed_candidates_are_skipped(ds):
                 raise SimulatorError("boom")
             return super().run(scenario, params)
 
-    result = calibrate(Flaky(), ds, SPACE)
+    result = calibrate(Flaky(), ds, SPACE, obstruction=OBSERVED)
     assert result.n_failed_candidates == 4
     assert result.params["free_speed_mph"] == 10.0
 
@@ -67,7 +68,7 @@ def test_all_failed_raises(ds):
             raise SimulatorError("boom")
 
     with pytest.raises(SimulatorError, match="all 16"):
-        calibrate(Broken(), ds, SPACE)
+        calibrate(Broken(), ds, SPACE, obstruction=OBSERVED)
 
 
 @pytest.mark.parametrize("space", [{}, {"free_speed_mph": []}])
@@ -87,5 +88,5 @@ def test_unavailable_adapter_raises_immediately(ds):
 
     adapter = FakeAdapter(available=False)
     with pytest.raises(SimulatorUnavailableError):
-        calibrate(adapter, ds, SPACE)
+        calibrate(adapter, ds, SPACE, obstruction=OBSERVED)
     assert adapter.calls == []
