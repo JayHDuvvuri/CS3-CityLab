@@ -37,3 +37,5 @@ data/sumo/**/*.net.xml
 data/sumo/**/*.netconvert.log
 data/sumo/base/
 data/sumo/**/progression.rou.xml
+data/sumo/**/plain.*
+data/sumo/full/base/

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21 03:51:19.477031 by Eclipse SUMO tlsCoordinator.py v1.29.0
+<configuration>
+    <net-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_S_05/corridor.net.xml"/>
+    <output-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_S_05/tls_offsets.add.xml"/>
+    <route-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_S_05/progression.rou.xml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="42435359" programID="0" offset="137.61"/>
+    <tlLogic id="42442569" programID="0" offset="65.53"/>
+    <tlLogic id="cluster_12534082093_12534082095_5838916777" programID="0" offset="150.23"/>
+    <tlLogic id="cluster_1504153604_1506591536" programID="0" offset="33.17"/>
+    <tlLogic id="cluster_1506445762_470209120" programID="0" offset="66.82"/>
+    <tlLogic id="cluster_1506445808_42428790" programID="0" offset="81.92"/>
+    <tlLogic id="cluster_1506591534_1506599378" programID="0" offset="27.08"/>
+    <tlLogic id="cluster_2541754747_42428873" programID="0" offset="0.00"/>
+    <tlLogic id="cluster_2541754794_561035344_7732654931" programID="0" offset="5.82"/>
+    <tlLogic id="cluster_42421857_561035342" programID="0" offset="16.64"/>
+    <tlLogic id="cluster_42428799_561035333" programID="0" offset="78.87"/>
+    <tlLogic id="cluster_42428807_561035334" programID="0" offset="75.81"/>
+    <tlLogic id="cluster_42428814_561035335" programID="0" offset="72.72"/>
+    <tlLogic id="cluster_42428833_627905367" programID="0" offset="69.62"/>
+    <tlLogic id="cluster_42428844_561035338" programID="0" offset="30.07"/>
+    <tlLogic id="cluster_42428858_5763775589" programID="0" offset="10.15"/>
+    <tlLogic id="cluster_42428876_561035346" programID="0" offset="-2.99"/>
+    <tlLogic id="cluster_6198320765_7732654932" programID="0" offset="2.85"/>
+    <tlLogic id="cluster_6223571521_6223571522" programID="0" offset="40.07"/>
+    <tlLogic id="cluster_6223571523_6223571524" programID="0" offset="49.18"/>
+    <tlLogic id="joinedS_42428863_561035343" programID="0" offset="7.53"/>
+</additional>
