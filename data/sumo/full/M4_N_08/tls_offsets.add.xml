@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-21 03:51:07.841933 by Eclipse SUMO tlsCoordinator.py v1.29.0
+<!-- generated on 2026-12-21 05:37:52.461228 by Eclipse SUMO tlsCoordinator.py v1.29.0
 <configuration>
     <net-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_N_08/corridor.net.xml"/>
     <output-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_N_08/tls_offsets.add.xml"/>

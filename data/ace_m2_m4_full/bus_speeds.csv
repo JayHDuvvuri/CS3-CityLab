@@ -19,8 +19,8 @@ M2_N_01,M2,2025-11,off_peak,5.1073,data.ny.gov kufs-yh3x downloaded 2026-12-21,1
 M2_N_01,M2,2025-11,peak,5.8358,data.ny.gov kufs-yh3x downloaded 2026-12-21,112.781
 M2_N_01,M2,2025-12,off_peak,5.0869,data.ny.gov kufs-yh3x downloaded 2026-12-21,121.286
 M2_N_01,M2,2025-12,peak,5.7828,data.ny.gov kufs-yh3x downloaded 2026-12-21,121.652
-M2_N_02,M2,2024-08,off_peak,5.5316,data.ny.gov 58t6-89vi downloaded 2026-12-21,13.461
-M2_N_02,M2,2024-08,peak,5.8461,data.ny.gov 58t6-89vi downloaded 2026-12-21,15.234
+M2_N_02,M2,2024-08,off_peak,5.4074,data.ny.gov 58t6-89vi downloaded 2026-12-21,144.707
+M2_N_02,M2,2024-08,peak,5.3975,data.ny.gov 58t6-89vi downloaded 2026-12-21,172.767
 M2_N_02,M2,2024-09,off_peak,4.4779,data.ny.gov 58t6-89vi downloaded 2026-12-21,177.370
 M2_N_02,M2,2024-09,peak,4.3859,data.ny.gov 58t6-89vi downloaded 2026-12-21,208.721
 M2_N_02,M2,2024-10,off_peak,4.9527,data.ny.gov 58t6-89vi downloaded 2026-12-21,182.179
@@ -39,8 +39,8 @@ M2_N_02,M2,2025-11,off_peak,4.9162,data.ny.gov kufs-yh3x downloaded 2026-12-21,1
 M2_N_02,M2,2025-11,peak,5.2816,data.ny.gov kufs-yh3x downloaded 2026-12-21,174.981
 M2_N_02,M2,2025-12,off_peak,4.7999,data.ny.gov kufs-yh3x downloaded 2026-12-21,183.114
 M2_N_02,M2,2025-12,peak,5.0330,data.ny.gov kufs-yh3x downloaded 2026-12-21,199.871
-M2_N_03,M2,2024-08,off_peak,6.5004,data.ny.gov 58t6-89vi downloaded 2026-12-21,14.993
-M2_N_03,M2,2024-08,peak,7.1011,data.ny.gov 58t6-89vi downloaded 2026-12-21,15.878
+M2_N_03,M2,2024-08,off_peak,6.0840,data.ny.gov 58t6-89vi downloaded 2026-12-21,168.123
+M2_N_03,M2,2024-08,peak,7.3536,data.ny.gov 58t6-89vi downloaded 2026-12-21,159.897
 M2_N_03,M2,2024-09,off_peak,5.6213,data.ny.gov 58t6-89vi downloaded 2026-12-21,186.976
 M2_N_03,M2,2024-09,peak,6.5147,data.ny.gov 58t6-89vi downloaded 2026-12-21,181.869
 M2_N_03,M2,2024-10,off_peak,5.3640,data.ny.gov 58t6-89vi downloaded 2026-12-21,219.103
@@ -159,8 +159,8 @@ M2_S_03,M2,2025-11,off_peak,4.9006,data.ny.gov kufs-yh3x downloaded 2026-12-21,2
 M2_S_03,M2,2025-11,peak,7.1105,data.ny.gov kufs-yh3x downloaded 2026-12-21,184.153
 M2_S_03,M2,2025-12,off_peak,5.1235,data.ny.gov kufs-yh3x downloaded 2026-12-21,239.313
 M2_S_03,M2,2025-12,peak,7.0550,data.ny.gov kufs-yh3x downloaded 2026-12-21,200.976
-M2_S_04,M2,2024-08,off_peak,4.1994,data.ny.gov 58t6-89vi downloaded 2026-12-21,17.705
-M2_S_04,M2,2024-08,peak,5.0639,data.ny.gov 58t6-89vi downloaded 2026-12-21,19.674
+M2_S_04,M2,2024-08,off_peak,4.3381,data.ny.gov 58t6-89vi downloaded 2026-12-21,177.431
+M2_S_04,M2,2024-08,peak,4.8713,data.ny.gov 58t6-89vi downloaded 2026-12-21,205.058
 M2_S_04,M2,2024-09,off_peak,4.2400,data.ny.gov 58t6-89vi downloaded 2026-12-21,194.291
 M2_S_04,M2,2024-09,peak,4.6548,data.ny.gov 58t6-89vi downloaded 2026-12-21,222.980
 M2_S_04,M2,2024-10,off_peak,4.3159,data.ny.gov 58t6-89vi downloaded 2026-12-21,205.347
@@ -179,8 +179,8 @@ M2_S_04,M2,2025-11,off_peak,4.3621,data.ny.gov kufs-yh3x downloaded 2026-12-21,1
 M2_S_04,M2,2025-11,peak,4.6206,data.ny.gov kufs-yh3x downloaded 2026-12-21,220.449
 M2_S_04,M2,2025-12,off_peak,3.8215,data.ny.gov kufs-yh3x downloaded 2026-12-21,236.193
 M2_S_04,M2,2025-12,peak,3.9512,data.ny.gov kufs-yh3x downloaded 2026-12-21,278.494
-M2_S_05,M2,2024-08,off_peak,6.7157,data.ny.gov 58t6-89vi downloaded 2026-12-21,7.021
-M2_S_05,M2,2024-08,peak,7.5104,data.ny.gov 58t6-89vi downloaded 2026-12-21,8.413
+M2_S_05,M2,2024-08,off_peak,6.5981,data.ny.gov 58t6-89vi downloaded 2026-12-21,75.393
+M2_S_05,M2,2024-08,peak,7.0687,data.ny.gov 58t6-89vi downloaded 2026-12-21,90.076
 M2_S_05,M2,2024-09,off_peak,6.9003,data.ny.gov 58t6-89vi downloaded 2026-12-21,74.617
 M2_S_05,M2,2024-09,peak,7.4770,data.ny.gov 58t6-89vi downloaded 2026-12-21,85.762
 M2_S_05,M2,2024-10,off_peak,6.8943,data.ny.gov 58t6-89vi downloaded 2026-12-21,83.162
