@@ -10,7 +10,12 @@ from typing import Callable, Sequence
 from citylab.adapters import SimulatorAdapter, SimulatorError, SumoAdapter, SumoCorridorSpec, SumoSpecError
 from citylab.calibration import ObstructionConfig, ObstructionOption
 from citylab.data import Corridor, DataValidationError, load_corridor_dataset
+import csv
+import json
+import time
+
 from citylab.evaluation import format_summary, run_evaluation, write_report
+from citylab.sensitivity import DEFAULT_MULTIPLIERS, format_table, obstruction_sensitivity, rows_as_dicts
 
 AdapterFactory = Callable[[Corridor, argparse.Namespace], SimulatorAdapter]
 
@@ -60,7 +65,40 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--seeds", type=int, default=1, help="simulation replications per scenario (default 1)")
     p.add_argument("--out", type=Path, default=None, help="results JSON path (default results/ace_rediscovery_<corridor>.json)")
     p.add_argument("--sumo-binary", default="sumo")
+    p.add_argument("--workers", type=int, default=1, help="parallel simulations (default 1)")
+    p.add_argument(
+        "--sweep-reference-file", type=Path, default=None,
+        help="run the Option D sensitivity sweep; CSV with time_period and violations_per_hour columns "
+        "giving the reference pre-period obstruction rate",
+    )
+    p.add_argument(
+        "--sweep-reference-label", default="",
+        help="description of the reference rate, written to the output (e.g. 'warning-period rate, provisional')",
+    )
+    p.add_argument(
+        "--sweep-multipliers", type=parse_floats, default=list(DEFAULT_MULTIPLIERS), metavar="M1,M2,...",
+        help="multiples of the reference rate (default 0.5,1,2)",
+    )
     return p
+
+
+def read_reference(path: Path) -> dict[str, float]:
+    with path.open(newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    try:
+        return {r["time_period"]: float(r["violations_per_hour"]) for r in rows}
+    except (KeyError, ValueError) as exc:
+        raise DataValidationError(f"{path}: need time_period and violations_per_hour columns ({exc})") from None
+
+
+def _progress(label: str):
+    start = time.monotonic()
+
+    def cb(i: int, n: int, runs: int) -> None:
+        if i == n or i % max(1, n // 20) == 0:
+            print(f"  [{label}] candidate {i}/{n}, {runs} unique runs, {time.monotonic() - start:.0f} s",
+                  file=sys.stderr, flush=True)
+    return cb
 
 
 def main(argv: Sequence[str] | None = None, adapter_factory: AdapterFactory = _sumo_factory) -> int:
@@ -75,15 +113,46 @@ def main(argv: Sequence[str] | None = None, adapter_factory: AdapterFactory = _s
     obstruction = ObstructionConfig(option=option, pre_candidates=tuple(args.pre_obstruction or ()))
     space = dict(args.param)
     out = args.out or Path("results") / f"ace_rediscovery_{args.corridor}.json"
+    if args.workers < 1:
+        print("error: --workers must be >= 1", file=sys.stderr)
+        return 2
+    seeds = range(args.seeds)
     try:
         ds = load_corridor_dataset(args.data_dir, args.corridor)
         adapter = adapter_factory(ds.corridor, args)
-        report = run_evaluation(adapter, ds, space, seeds=range(args.seeds), obstruction=obstruction)
+        t0 = time.monotonic()
+        report = run_evaluation(adapter, ds, space, seeds=seeds, obstruction=obstruction,
+                                workers=args.workers, progress=_progress("calibration"))
+        main_s = time.monotonic() - t0
+        sweep = None
+        if args.sweep_reference_file:
+            reference = read_reference(args.sweep_reference_file)
+            t1 = time.monotonic()
+            rows = obstruction_sensitivity(adapter, ds, space, reference, args.sweep_multipliers, seeds,
+                                           workers=args.workers, progress=_progress("sweep"))
+            sweep = {
+                "reference_rate": reference,
+                "reference_label": args.sweep_reference_label or "unlabeled",
+                "reference_file": str(args.sweep_reference_file),
+                "multipliers": list(args.sweep_multipliers),
+                "wall_time_s": round(time.monotonic() - t1, 1),
+                "rows": rows_as_dicts(rows),
+            }
     except (DataValidationError, SimulatorError, SumoSpecError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     write_report(report, out)
+    extra = {"wall_time_s": round(main_s, 1), "seeds": args.seeds, "workers": args.workers,
+             "param_grid": {k: list(v) for k, v in space.items()}}
+    if sweep is not None:
+        extra["sensitivity_sweep"] = sweep
+    data = json.loads(out.read_text())
+    data.update(extra)
+    out.write_text(json.dumps(data, indent=2) + "\n")
     print(format_summary(report))
+    if sweep is not None:
+        print(f"\nOption D sensitivity sweep; reference: {sweep['reference_label']} {sweep['reference_rate']}")
+        print(format_table(rows))
     print(f"\nWrote {out}")
     return 0
 
