@@ -28,8 +28,12 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-PRE = ["2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04"]
-POST = ["2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04"]
+# Analysis windows (docs/decisions.md section 2): five matched months each.
+# Segment selection (derive_segments) still uses the 9-month availability rule.
+PRE = ["2024-08", "2024-09", "2024-10", "2024-11", "2024-12"]
+SELECT_PRE = PRE + ["2025-01", "2025-02", "2025-03", "2025-04"]
+POST = ["2025-08", "2025-09", "2025-10", "2025-11", "2025-12"]
+SELECT_POST = POST + ["2026-01", "2026-02", "2026-03", "2026-04"]
 
 
 def main(argv=None) -> int:

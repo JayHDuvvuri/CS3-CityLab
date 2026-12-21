@@ -185,8 +185,8 @@
    "edge": null,
    "lane": "420499932#0_0",
    "pos": 1.9,
-   "violations": 153,
-   "weight": 153.0
+   "violations": 123,
+   "weight": 123.0
   },
   {
    "kind": "stop",
@@ -194,8 +194,8 @@
    "edge": null,
    "lane": "542096279#0_0",
    "pos": 35.43,
-   "violations": 278,
-   "weight": 278.0
+   "violations": 189,
+   "weight": 189.0
   },
   {
    "kind": "stop",
@@ -212,8 +212,8 @@
    "edge": null,
    "lane": "458166894#0_0",
    "pos": 55.62,
-   "violations": 182,
-   "weight": 182.0
+   "violations": 132,
+   "weight": 132.0
   },
   {
    "kind": "stop",
@@ -221,8 +221,8 @@
    "edge": null,
    "lane": "195743182#0_0",
    "pos": 57.81,
-   "violations": 38,
-   "weight": 38.0
+   "violations": 30,
+   "weight": 30.0
   },
   {
    "kind": "stop",
@@ -230,8 +230,8 @@
    "edge": null,
    "lane": "511699181#0_0",
    "pos": 33.61,
-   "violations": 54,
-   "weight": 54.0
+   "violations": 45,
+   "weight": 45.0
   },
   {
    "kind": "stop",
@@ -239,8 +239,8 @@
    "edge": null,
    "lane": "511699181#0_0",
    "pos": 33.61,
-   "violations": 275,
-   "weight": 275.0
+   "violations": 221,
+   "weight": 221.0
   },
   {
    "kind": "stop",
@@ -248,8 +248,8 @@
    "edge": null,
    "lane": "420906755#0_0",
    "pos": 32.78,
-   "violations": 129,
-   "weight": 129.0
+   "violations": 104,
+   "weight": 104.0
   },
   {
    "kind": "stop",
@@ -266,8 +266,8 @@
    "edge": null,
    "lane": "496993762#0_0",
    "pos": 59.97,
-   "violations": 135,
-   "weight": 135.0
+   "violations": 115,
+   "weight": 115.0
   },
   {
    "kind": "stop",
@@ -275,8 +275,8 @@
    "edge": null,
    "lane": "458180185#0_0",
    "pos": 34.21,
-   "violations": 424,
-   "weight": 424.0
+   "violations": 352,
+   "weight": 352.0
   },
   {
    "kind": "stop",
@@ -284,8 +284,8 @@
    "edge": null,
    "lane": "1023236297#0_0",
    "pos": 3.26,
-   "violations": 183,
-   "weight": 183.0
+   "violations": 156,
+   "weight": 156.0
   },
   {
    "kind": "stop",
@@ -293,8 +293,8 @@
    "edge": null,
    "lane": "420906752#0_0",
    "pos": 16.03,
-   "violations": 56,
-   "weight": 56.0
+   "violations": 44,
+   "weight": 44.0
   },
   {
    "kind": "stop",
@@ -302,8 +302,8 @@
    "edge": null,
    "lane": "388696207#0_0",
    "pos": 16.78,
-   "violations": 104,
-   "weight": 104.0
+   "violations": 72,
+   "weight": 72.0
   },
   {
    "kind": "stop",
@@ -320,8 +320,8 @@
    "edge": "447001272#0",
    "lane": "447001272#0_0",
    "pos": 30.31,
-   "violations": 6,
-   "weight": 6.0
+   "violations": 2,
+   "weight": 2.0
   },
   {
    "kind": "lane",
@@ -338,8 +338,8 @@
    "edge": "447001272#6",
    "lane": "447001272#6_0",
    "pos": 29.08,
-   "violations": 2,
-   "weight": 2.0
+   "violations": 1,
+   "weight": 1.0
   },
   {
    "kind": "lane",
@@ -356,8 +356,8 @@
    "edge": "1201643837#0",
    "lane": "1201643837#0_0",
    "pos": 28.33,
-   "violations": 3,
-   "weight": 3.0
+   "violations": 2,
+   "weight": 2.0
   },
   {
    "kind": "lane",
@@ -374,8 +374,8 @@
    "edge": "1530333337#0",
    "lane": "1530333337#0_0",
    "pos": 29.05,
-   "violations": 13,
-   "weight": 13.0
+   "violations": 8,
+   "weight": 8.0
   },
   {
    "kind": "lane",
@@ -383,8 +383,8 @@
    "edge": "195743182#0",
    "lane": "195743182#0_0",
    "pos": 29.41,
-   "violations": 2,
-   "weight": 2.0
+   "violations": 1,
+   "weight": 1.0
   },
   {
    "kind": "lane",
@@ -401,8 +401,8 @@
    "edge": "511699181#0",
    "lane": "511699181#0_0",
    "pos": 17.3,
-   "violations": 1,
-   "weight": 1.0
+   "violations": 0,
+   "weight": 0.5
   },
   {
    "kind": "lane",
@@ -410,8 +410,8 @@
    "edge": "438384693#0",
    "lane": "438384693#0_0",
    "pos": 29.19,
-   "violations": 166,
-   "weight": 166.0
+   "violations": 55,
+   "weight": 55.0
   },
   {
    "kind": "lane",
@@ -419,8 +419,8 @@
    "edge": "496993762#0",
    "lane": "496993762#0_0",
    "pos": 30.48,
-   "violations": 152,
-   "weight": 152.0
+   "violations": 100,
+   "weight": 100.0
   },
   {
    "kind": "lane",
@@ -428,8 +428,8 @@
    "edge": "441405435#0",
    "lane": "441405435#0_0",
    "pos": 20.05,
-   "violations": 18,
-   "weight": 18.0
+   "violations": 11,
+   "weight": 11.0
   },
   {
    "kind": "lane",
@@ -437,8 +437,8 @@
    "edge": "496992868#0",
    "lane": "496992868#0_0",
    "pos": 19.74,
-   "violations": 4,
-   "weight": 4.0
+   "violations": 2,
+   "weight": 2.0
   },
   {
    "kind": "lane",
@@ -455,8 +455,8 @@
    "edge": "458180196#0",
    "lane": "458180196#0_0",
    "pos": 27.71,
-   "violations": 45,
-   "weight": 45.0
+   "violations": 35,
+   "weight": 35.0
   },
   {
    "kind": "lane",
@@ -464,65 +464,65 @@
    "edge": "421850829#0",
    "lane": "421850829#0_0",
    "pos": 31.02,
-   "violations": 363,
-   "weight": 363.0
+   "violations": 181,
+   "weight": 181.0
   }
  ],
  "violations_used": {
-  "MOBILE BUS LANE": 724,
-  "MOBILE BUS STOP": 2016,
-  "MOBILE DOUBLE PARKED": 60
+  "MOBILE BUS LANE": 374,
+  "MOBILE BUS STOP": 1588,
+  "MOBILE DOUBLE PARKED": 33
  },
  "blockage_duration_classes": [
   {
-   "duration_s": 592.0,
+   "duration_s": 572.0,
    "share": 0.2,
    "gap_range_s": [
     150.0,
-    406.0
+    396.0
    ],
-   "median_gap_s": 292.0
+   "median_gap_s": 272.0
   },
   {
-   "duration_s": 827.0,
+   "duration_s": 823.0,
    "share": 0.2,
    "gap_range_s": [
-    406.0,
-    654.0
+    396.0,
+    656.0
    ],
-   "median_gap_s": 527.0
+   "median_gap_s": 523.0
   },
   {
    "duration_s": 1145.0,
    "share": 0.2,
    "gap_range_s": [
-    654.0,
-    1067.0
+    656.0,
+    1073.0
    ],
    "median_gap_s": 845.0
   },
   {
-   "duration_s": 1764.0,
+   "duration_s": 1798.0,
    "share": 0.2,
    "gap_range_s": [
-    1067.0,
-    2240.0
+    1074.0,
+    2398.0
    ],
-   "median_gap_s": 1464.0
+   "median_gap_s": 1498.0
   },
   {
    "duration_s": 5400.0,
    "share": 0.2,
    "gap_range_s": [
-    2242.0,
+    2402.0,
     86298.0
    ],
-   "median_gap_s": 5476.0
+   "median_gap_s": 5946.0
   }
  ],
- "n_gaps": 2800,
+ "n_gaps": 1995,
  "violation_window": [
   "2025-08-01",
-  "2026-05-01"
+  "2026-01-01"
  ]
 }

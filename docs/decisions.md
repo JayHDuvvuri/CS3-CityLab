@@ -19,18 +19,31 @@ what changing it would affect. All of them stay configurable.
 - **Changing it:** with camera_start 2025-04-28, April 2025 would become a
   transition month and the pre window would lose it (8 months instead of 9).
 
-## 2. Observation windows (seasonality)
+## 2. Observation windows (seasonality and camera coverage)
 
-- **Decision:** pre = 2024-08 to 2025-04, post = 2025-08 to 2026-04. Nine
+- **Decision:** pre = 2024-08 to 2024-12, post = 2025-08 to 2025-12. Five
   months each, the same calendar months.
-- **Why:** segment speeds are strongly seasonal (fast January to April, slow
-  December). The original 16-month windows contained January to April twice
-  before and once after, which biases the comparison. Matching calendar
-  months removes that imbalance without changing the evaluation method.
-- **Changing it:** the full windows give a larger observed drop (peak
-  -0.22 mph instead of -0.19). Congestion pricing (from January 2025) still
-  covers 4 of 9 pre months and all post months; this is a known limitation.
-- Config: `scripts/build_ace_dataset.py --first-month --last-month`.
+- **Why, seasonality:** segment speeds are strongly seasonal (fast January
+  to April, slow December). Windows must cover the same calendar months.
+- **Why, camera coverage:** an earlier choice used nine months each
+  (2024-08 to 2025-04 and 2025-08 to 2026-04). In January and February 2026,
+  M2 and M4 camera records fell 65 to 80% (M2: 8,461 in 2025-08, 1,881 in
+  2026-02; M4: 3,928 and 696) and only partly recovered in March and April,
+  while system-wide ACE records stayed between about 215,000 and 280,000 a
+  month and other routes (M15+, M101, B44+, M14+, BX12+) show no such drop
+  (checked on data.ny.gov kh8p-hcbm, 2026-12-21). Observed M2/M4 speeds did
+  not change in those months. The drop therefore reflects fewer camera
+  passes on M2/M4, not less obstruction, and the post-period obstruction
+  input (camera counts, decision 3) is not valid for those months. The
+  window ends in 2025-12, and the pre window is matched to it.
+- **Changing it:** the nine-month result for 5 Av is kept in
+  `results/window_9m/` and reported in docs/results_ace_m2_m4.md as a
+  sensitivity case. The observed change itself depends on the window
+  (5 Av peak: -0.19 mph over nine months, +0.02 mph over five).
+- Congestion pricing (from January 2025) is outside the pre window and
+  inside the post window; this is a known limitation.
+- Config: `scripts/build_ace_dataset.py --first-month --last-month
+  --exclude-months`; `PRE`/`POST` in the full-route scripts.
 
 ## 3. Camera-count conversion
 
