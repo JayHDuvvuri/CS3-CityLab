@@ -99,3 +99,13 @@ def test_obstruction_has_little_effect_when_buses_can_pass_in_empty_lane(tmp_pat
     free = _run(spec, 0.0, tmp_path, "free")
     blocked = _run(spec, 30.0, tmp_path, "blocked")
     assert blocked.mean_bus_speed_mph == pytest.approx(free.mean_bus_speed_mph, rel=0.05)
+
+
+def test_obstruction_slows_buses_when_passing_lane_has_traffic(tmp_path):
+    """With general traffic in lane 1, passing a blocker costs time."""
+    spec = _spec(tmp_path, 2)
+    adapter = SumoAdapter(spec=spec, work_dir=tmp_path)
+    inputs = {"background_veh_per_hour": 900.0}
+    free = adapter.run(Scenario("SYN", "f", {**inputs, "bus_lane_violations_per_hour": 0.0}, seed=1), PARAMS)
+    blocked = adapter.run(Scenario("SYN", "b", {**inputs, "bus_lane_violations_per_hour": 30.0}, seed=1), PARAMS)
+    assert blocked.mean_bus_speed_mph < free.mean_bus_speed_mph

@@ -12,6 +12,9 @@ OBSTRUCTION_INPUT = "bus_lane_violations_per_hour"
 DWELL_INPUT = "bus_dwell_s"
 """Mean bus dwell time per stop, in seconds."""
 
+BACKGROUND_INPUT = "background_veh_per_hour"
+"""General traffic volume on the modeled street, vehicles per hour."""
+
 HEADWAY_INPUT = "bus_headway_s"
 """Observed mean headway of the modeled bus routes combined, in seconds."""
 

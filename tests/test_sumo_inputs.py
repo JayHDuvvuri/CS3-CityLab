@@ -191,3 +191,56 @@ def test_headway_input_overrides_spec(tmp_path):
     other.mkdir()
     with pytest.raises(SumoSpecError, match="bus_headway_s"):
         _write(other, _scenario(bus_headway_s=0.0), {"bus_dwell_s": 20.0})
+
+
+def test_services_get_own_flows_and_stops(tmp_path):
+    from citylab.adapters.sumo_inputs import BusService
+
+    services = (BusService("ltd", ("stop_b",), 0.25), BusService("lcl", ("stop_b", "stop_a"), 0.75))
+    run_dir, _ = _write(tmp_path, _scenario(bus_headway_s=200.0), {"bus_dwell_s": 20.0}, bus_services=services)
+    flows = {f.get("id"): f for f in ET.parse(run_dir / ROUTES_FILE).getroot().findall("flow")}
+    assert set(flows) == {"bus_ltd", "bus_lcl"}
+    assert flows["bus_ltd"].get("period") == "800"  # 200 / 0.25
+    assert flows["bus_lcl"].get("period") == "266.667"
+    # stops follow corridor order, not the order given
+    assert [s.get("busStop") for s in flows["bus_lcl"].findall("stop")] == ["stop_a", "stop_b"]
+
+
+@pytest.mark.parametrize(
+    "services,match",
+    [
+        ((("a", ("stop_a",), 0.5),), "sum to 1"),
+        ((("a", ("nope",), 1.0),), "unknown stops"),
+    ],
+)
+def test_service_validation(tmp_path, services, match):
+    from citylab.adapters.sumo_inputs import BusService
+
+    with pytest.raises(SumoSpecError, match=match):
+        synthetic_sumo_spec(tmp_path, bus_services=tuple(BusService(*s) for s in services))
+
+
+def test_weighted_blockage_sites(tmp_path):
+    from citylab.adapters.sumo_inputs import BlockageSite
+
+    sites = (BlockageSite("e1_0", 120.0, 3.0), BlockageSite("e2_0", 90.0, 1.0))
+    run_dir, _ = _write(tmp_path, _scenario(bus_lane_violations_per_hour=36.0), blockage_sites=sites)
+    probs = [f.get("probability") for f in ET.parse(run_dir / ADDITIONAL_FILE).getroot().findall("flow")]
+    assert probs == ["0.0075", "0.0025"]  # 27/h and 9/h
+    with pytest.raises(SumoSpecError, match="weight"):
+        synthetic_sumo_spec(tmp_path, blockage_sites=(BlockageSite("e1_0", 1.0, 0.0),))
+
+
+def test_background_traffic_flow(tmp_path):
+    run_dir, _ = _write(
+        tmp_path, _scenario(background_veh_per_hour=1000.0), {"bus_dwell_s": 20.0, "background_scale": 0.5}
+    )
+    root = ET.parse(run_dir / ROUTES_FILE).getroot()
+    bg = [f for f in root.findall("flow") if f.get("id") == "background"]
+    assert len(bg) == 1 and bg[0].get("vehsPerHour") == "500"
+    assert root.find("route[@id='background_route']").get("edges") == "e1 e2"
+
+
+def test_no_background_without_input(tmp_path):
+    run_dir, _ = _write(tmp_path, _scenario(), {"bus_dwell_s": 20.0, "background_scale": 2.0})
+    assert [f.get("id") for f in ET.parse(run_dir / ROUTES_FILE).getroot().findall("flow")] == ["bus_flow"]
