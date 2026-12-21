@@ -126,7 +126,7 @@ def _merge_diagnostics(results: Sequence[SimulationResult]) -> dict:
             acc = edges.setdefault(eid, {})
             for k, v in vals.items():
                 acc[k] = acc.get(k, 0.0) + v / len(diags)
-    return {"edges": edges, "bus_lane_changes": fmean(d["bus_lane_changes"] for d in diags),
+    return {"edges": edges, "n_runs": len(diags), "bus_lane_changes": fmean(d["bus_lane_changes"] for d in diags),
             "route_edges": diags[0]["route_edges"], "loading_edges": diags[0]["loading_edges"]}
 
 
@@ -251,26 +251,30 @@ def explain(rows: Sequence[StressRow], threshold: Threshold, change: CurbChange)
     site_idx = sorted(idx[e] for e in load_edges if e in idx)
 
     def where(eid: str) -> str:
-        if eid in load_edges:
-            return "the block with the proposed site"
         if eid not in idx:
-            return "a cross street"
+            return f"cross street edge {eid}"
+        k = idx[eid]
+        label = f"route block {k + 1} of {len(route)}"
+        if eid in load_edges:
+            return f"{label} (a site block)"
+        before = [i for i in site_idx if i < k]
+        if before:
+            return f"{label} ({k - max(before)} block(s) after a site block)"
         if site_idx:
-            d = idx[eid] - site_idx[0]
-            if d < 0:
-                return f"{-d} block(s) upstream of the site"
-            return f"{d} block(s) downstream of the site"
-        return f"route block {idx[eid] + 1}"
+            return f"{label} ({min(site_idx) - k} block(s) before the first site block)"
+        return label
 
     def per_trip(row, key, eid):
         v = row.diagnostics["edges"].get(eid, {}).get(key, 0.0)
         return v / max(1, row.n_trips) * (len(rs) and 1)
 
     deltas = []
+    # edge values are per-run totals averaged over runs; divide by trips per run
+    n_b = max(1.0, base.n_trips / base.diagnostics.get("n_runs", 1))
+    n_f = max(1.0, bad.n_trips / bad.diagnostics.get("n_runs", 1))
     for eid in route:
         b = base.diagnostics["edges"].get(eid, {})
         f = bad.diagnostics["edges"].get(eid, {})
-        n_b, n_f = max(1, base.n_trips), max(1, bad.n_trips)
         deltas.append({
             "edge": eid, "where": where(eid),
             "bus_time_loss_per_trip_s": (f.get("bus_timeLoss", 0) / n_f - b.get("bus_timeLoss", 0) / n_b),
@@ -281,8 +285,8 @@ def explain(rows: Sequence[StressRow], threshold: Threshold, change: CurbChange)
     top = [d for d in deltas[:3] if d["bus_time_loss_per_trip_s"] > 0]
     total_loss = sum(max(0.0, d["bus_time_loss_per_trip_s"]) for d in deltas)
     lc_b, lc_f = base.bus_lane_changes_per_trip or 0.0, bad.bus_lane_changes_per_trip or 0.0
-    site_occ = [d for d in deltas if d["where"] == "the block with the proposed site"]
-    upstream = [d for d in deltas if "upstream" in d["where"]]
+    site_occ = [d for d in deltas if "(a site block)" in d["where"]]
+    upstream = [d for d in deltas if "before the first site" in d["where"]]
     occupied = min(1.0, at_level * change.duration_s / 3600.0 / max(1, len(change.sites)))
     chain = [
         f"At {at_level:g} arrivals/hour, vehicles at '{change.name}' stand in the curb lane for "
@@ -290,17 +294,24 @@ def explain(rows: Sequence[StressRow], threshold: Threshold, change: CurbChange)
         f"Buses change lanes {lc_f:.1f} times per trip, against {lc_b:.1f} without the change.",
     ]
     if site_occ:
-        chain.append(f"General-traffic occupancy on the site block changes by "
-                     f"{fmean(d['general_occupancy_pct_change'] for d in site_occ):+.1f} percentage points.")
+        chain.append(f"General-traffic occupancy on the site block(s) changes by "
+                     f"{fmean(d['general_occupancy_pct_change'] for d in site_occ):+.1f} percentage points on average, "
+                     f"and general-traffic speed there by "
+                     f"{fmean(d['general_speed_change_mps'] for d in site_occ) * 2.23694:+.1f} mph.")
     if upstream:
         worst_up = max(upstream, key=lambda d: d["general_occupancy_pct_change"])
-        chain.append(f"The largest occupancy rise upstream is {worst_up['general_occupancy_pct_change']:+.1f} points "
-                     f"({worst_up['where']}), which indicates whether the queue spills back.")
+        chain.append(f"Upstream of the first site, the largest general-traffic occupancy rise is "
+                     f"{worst_up['general_occupancy_pct_change']:+.1f} points ({worst_up['where']}); a large rise "
+                     f"there would mean the queue spills back past the sites.")
     if top:
         share = sum(d["bus_time_loss_per_trip_s"] for d in top) / total_loss * 100 if total_loss else 0
-        chain.append("Added bus delay concentrates on " + "; ".join(
-            f"{d['where']} ({d['bus_time_loss_per_trip_s']:+.0f} s per trip)" for d in top)
-            + f", {share:.0f}% of the added delay.")
+        on_sites = sum(d["bus_time_loss_per_trip_s"] for d in deltas if "(a site block)" in d["where"]
+                       and d["bus_time_loss_per_trip_s"] > 0)
+        chain.append(f"Buses lose {total_loss:.0f} s more per trip in total; "
+                     f"{on_sites / total_loss * 100 if total_loss else 0:.0f}% of it on the site blocks. "
+                     "The largest increases: " + "; ".join(
+                         f"{d['where']} ({d['bus_time_loss_per_trip_s']:+.0f} s per trip)" for d in top)
+                     + f" ({share:.0f}% of the added delay).")
     speed_pct = 100.0 * (bad.mean_speed_mph - base.mean_speed_mph) / base.mean_speed_mph
     p90_pct = 100.0 * (bad.p90_time_per_mile_s - base.p90_time_per_mile_s) / base.p90_time_per_mile_s
     chain.append(f"Mean bus speed changes {speed_pct:+.1f}% and 90th percentile travel time per mile "
