@@ -45,6 +45,7 @@ log="$out_dir/$corridor_id.netconvert.log"
     --tls.join \
     --no-turnarounds true \
     --no-warnings \
+    --output.street-names true \
     "$@" \
     >"$log" 2>&1 || { echo "error: netconvert failed, see $log" >&2; tail -20 "$log" >&2; exit 1; }
 

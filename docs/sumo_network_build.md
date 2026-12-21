@@ -37,6 +37,7 @@ when they are not set, so the adapter and tests work without the exports.
    | `--tls.join` | join signals at clustered junctions |
    | `--no-turnarounds true` | no U-turns |
    | `--no-warnings` | quieter log |
+   | `--output.street-names true` | keep OSM street names on edges, needed for the network checks |
 
    `--remove-edges.isolated` is not used. In an earlier test it deleted
    every edge of a small linear network. It should only be added after
@@ -57,3 +58,79 @@ when they are not set, so the adapter and tests work without the exports.
 ## Corridor network checks
 
 Results are added here per corridor as they are run.
+
+### M2/M4 test segment (southbound 5 Av, E 72 St to W 41 St)
+
+Rebuild everything with `scripts/sumo/build_m2_m4.sh`. Generated
+`.net.xml` files are not committed; the patch, check reports, and spec are.
+
+**Segment and why.** Southbound 5 Av from the MTA timepoint at E 72 St
+(stop 400124) to the timepoint at W 41 St (400518). M2 and M4 both run it
+for the whole study window, the segment speed datasets report it as a
+single timepoint pair for both routes (M2 ends at W 42 St, 400135, from
+2024-08), and NYC DOT records a curbside bus or shared lane on all of it.
+It is about 1.47 to 1.49 miles (MTA road distance). The full routes are not
+modeled.
+
+**OSM extract.** Overpass query (vehicular highway classes only) for the
+bounding box 40.7480,-73.9880 to 40.7760,-73.9620, which adds a few blocks
+of buffer on each side. Downloaded 2026-12-21T06:48Z. Saved to
+`data/raw/osm/m2_m4_5av.osm` (2.1 MB, not committed).
+
+**Base network** (`m2_m4_base.net.xml`): 1149 edges, 373 traffic light
+junctions in the extract. The corridor between 72 St and 41 St is 34 edges,
+2113 m of edge length (intersections add the remainder of the MTA
+distance). Lane counts on corridor edges come from OSM `lanes` and vary:
+15 edges with 3 lanes, 13 with 4, 6 with 5.
+
+**Bus lanes.** The base network has no bus-only lanes on the corridor.
+OSM tags bus lanes on only a few ways (about 57 to 59 St and 41 to 43 St),
+and netconvert does not import them without `--osm.lane-access`. NYC DOT's
+"Bus Lanes - Local Streets" dataset (data.cityofnewyork.us `ycrg-ses3`,
+downloaded 2026-12-21T06:48Z) records on southbound 5 Av:
+
+| extent (approx.) | DOT lane type | width | hours |
+|------------------|---------------|-------|-------|
+| 61 St to 34 St   | Curbside Bus Lane, red | Double | 24 hours, 7 days |
+| 82 St to 61 St   | Curbside Shared Lane   | Single | 7 AM to 7 PM, Mon to Fri |
+
+The patch (`scripts/sumo/patch_bus_lanes.py`, output
+`data/sumo/m2_m4/bus_lanes.edg.xml`) is applied with
+`netconvert --sumo-net-file base --edge-files patch`. It sets lanes 0 and 1
+to `allow="bus"` on the 21 corridor edges DOT marks as a double bus lane,
+and lane 0 on the 13 edges DOT marks as a shared lane. Lane 0 is the curb
+lane: both MTA timepoint stops lie on the right side of travel
+(`check_patched.json`, `stops`).
+
+Assumption: DOT does not define "Shared Lane". It is modeled as bus-only
+because all CityLab periods (weekdays 7 AM to 7 PM) fall inside its hours.
+`--shared-lane-access general` leaves those edges unrestricted instead.
+Right-turning general traffic is therefore not modeled using the curb lane.
+
+**Signals.** netconvert guessed signals at the downstream end of 32 of the
+34 corridor edges, one at every cross street. The two exceptions are short
+edges inside a joined junction (`198924778#0` at about 61 St and
+`195743336#6`, 0.2 m, at about 58 St). The list is in
+`data/sumo/m2_m4/check_patched.json` (`corridor_signals`). Signal timings
+are netconvert defaults, not NYC DOT timings.
+
+**Coordinate check.** Network x/y is converted to lat/lon with an affine
+fit on 637 nodes that keep their OSM ids: RMS error 0.10 m, max 0.71 m.
+
+**Corridor spec** (`data/sumo/m2_m4/spec.json`, from
+`scripts/sumo/build_corridor_spec.py`):
+
+- route: 33 edges from the 72 St stop edge to the 41 St stop edge,
+  2040 m of edge length;
+- stops: the two timepoints only (400124 snapped 12.3 m to lane 0 of
+  `1529544426#0`, 400518 snapped 2.3 m to `511699185#0`), 20 m each.
+  Intermediate M2/M4 stops are not modeled; dwell at the two stops is a
+  lumped calibration parameter;
+- blockage sites: 28, one mid-block in lane 0 of every route edge at least
+  40 m long that has no stop;
+- headway: fallback 300 s; the observed `bus_headway_s` input per month and
+  period overrides it;
+- window: departures 0 to 3600 s, then 1800 s drain.
+
+**Not modeled:** general traffic (no background demand), intermediate
+stops, real signal timings, right turns across the bus lane, pedestrians.
