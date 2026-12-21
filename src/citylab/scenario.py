@@ -15,6 +15,13 @@ DWELL_INPUT = "bus_dwell_s"
 BACKGROUND_INPUT = "background_veh_per_hour"
 """General traffic volume on the modeled street, vehicles per hour."""
 
+CROSS_STREET_INPUT = "cross_street_veh_per_hour"
+"""General traffic volume on each modeled cross street, vehicles per hour."""
+
+DWELL_INDEX_INPUT = "dwell_index"
+"""Multiplier on dwell time for the month and period (e.g. boardings per trip
+relative to the window mean). Default 1."""
+
 HEADWAY_INPUT = "bus_headway_s"
 """Observed mean headway of the modeled bus routes combined, in seconds."""
 
