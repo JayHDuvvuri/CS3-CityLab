@@ -112,8 +112,10 @@ class SumoAdapter(SimulatorAdapter):
         work_dir: Path | None = None,
         timeout_s: float = 3600.0,
         diagnostics: bool = False,
+        keep_run_dirs: bool = False,
     ) -> None:
         self.diagnostics = diagnostics
+        self.keep_run_dirs = keep_run_dirs
         self.spec = spec
         self.sumo_binary = sumo_binary
         self.bus_vtypes = tuple(bus_vtypes)
@@ -134,18 +136,23 @@ class SumoAdapter(SimulatorAdapter):
                 f"SUMO not available (binary={self.sumo_binary!r}, spec={'set' if self.spec else 'missing'})"
             )
         run_dir = Path(tempfile.mkdtemp(prefix="citylab_sumo_", dir=self.work_dir))
-        config = self._prepare_inputs(scenario, params, run_dir)
-        tripinfo = run_dir / TRIPINFO_FILE
-        cmd = self.build_command(config, tripinfo, scenario.seed)
-        if self.diagnostics:
-            cmd += self._diagnostic_options(run_dir)
-        self._invoke(cmd)
-        result = self.check_result(parse_tripinfo(tripinfo, self.bus_vtypes))
-        if self.diagnostics:
-            meta = dict(result.metadata)
-            meta["diagnostics"] = parse_diagnostics(run_dir, self.bus_vtypes, self.spec)
-            result = SimulationResult(result.mean_bus_speed_mph, result.n_bus_trips, meta)
-        return result
+        try:
+            config = self._prepare_inputs(scenario, params, run_dir)
+            tripinfo = run_dir / TRIPINFO_FILE
+            cmd = self.build_command(config, tripinfo, scenario.seed)
+            if self.diagnostics:
+                cmd += self._diagnostic_options(run_dir)
+            self._invoke(cmd)
+            result = self.check_result(parse_tripinfo(tripinfo, self.bus_vtypes))
+            if self.diagnostics:
+                meta = dict(result.metadata)
+                meta["diagnostics"] = parse_diagnostics(run_dir, self.bus_vtypes, self.spec)
+                result = SimulationResult(result.mean_bus_speed_mph, result.n_bus_trips, meta)
+            return result
+        finally:
+            # each run writes about 1 MB; a calibration makes thousands of runs
+            if not self.keep_run_dirs:
+                shutil.rmtree(run_dir, ignore_errors=True)
 
     def apply_curb_change(self, change) -> "SumoAdapter":
         """Adapter for the same corridor with a proposed curb change's sites added.
@@ -161,7 +168,7 @@ class SumoAdapter(SimulatorAdapter):
         sites = tuple(BlockageSite(s.location, s.pos, s.weight) for s in change.sites)
         return SumoAdapter(spec=replace(self.spec, loading_sites=sites), sumo_binary=self.sumo_binary,
                            bus_vtypes=self.bus_vtypes, work_dir=self.work_dir, timeout_s=self.timeout_s,
-                           diagnostics=self.diagnostics)
+                           diagnostics=self.diagnostics, keep_run_dirs=self.keep_run_dirs)
 
     def _diagnostic_options(self, run_dir: Path) -> list[str]:
         add = run_dir / "diagnostics.add.xml"
