@@ -239,11 +239,10 @@ def explain(rows: Sequence[StressRow], threshold: Threshold, change: CurbChange)
     Returns structured deltas and template sentences. Needs rows produced by
     an adapter with diagnostics enabled.
     """
-    if threshold.first_failing_level is None:
-        return {"summary": f"Bus reliability did not break for '{change.name}' within the swept levels "
-                           f"at traffic factor {threshold.traffic_factor:g}.", "chain": [], "deltas": {}}
     rs = {r.level: r for r in rows if r.traffic_factor == threshold.traffic_factor}
-    base, bad = rs[0.0], rs[threshold.first_failing_level]
+    broke = threshold.first_failing_level is not None
+    at_level = threshold.first_failing_level if broke else max(rs)
+    base, bad = rs[0.0], rs[at_level]
     if not base.diagnostics or not bad.diagnostics:
         return {"summary": "Diagnostics were not collected; rerun with diagnostics enabled.", "chain": [], "deltas": {}}
     route = bad.diagnostics["route_edges"]
@@ -284,9 +283,10 @@ def explain(rows: Sequence[StressRow], threshold: Threshold, change: CurbChange)
     lc_b, lc_f = base.bus_lane_changes_per_trip or 0.0, bad.bus_lane_changes_per_trip or 0.0
     site_occ = [d for d in deltas if d["where"] == "the block with the proposed site"]
     upstream = [d for d in deltas if "upstream" in d["where"]]
+    occupied = min(1.0, at_level * change.duration_s / 3600.0 / max(1, len(change.sites)))
     chain = [
-        f"At {threshold.first_failing_level:g} arrivals/hour, vehicles at '{change.name}' stand in the curb lane "
-        f"for {change.duration_s:g} s each.",
+        f"At {at_level:g} arrivals/hour, vehicles at '{change.name}' stand in the curb lane for "
+        f"{change.duration_s:g} s each, so each site is occupied about {occupied:.0%} of the time.",
         f"Buses change lanes {lc_f:.1f} times per trip, against {lc_b:.1f} without the change.",
     ]
     if site_occ:
@@ -301,11 +301,20 @@ def explain(rows: Sequence[StressRow], threshold: Threshold, change: CurbChange)
         chain.append("Added bus delay concentrates on " + "; ".join(
             f"{d['where']} ({d['bus_time_loss_per_trip_s']:+.0f} s per trip)" for d in top)
             + f", {share:.0f}% of the added delay.")
-    chain.append(f"Result: {'; '.join(threshold.reasons)}.")
-    summary = (f"Bus reliability breaks at about {threshold.level:.1f} arrivals/hour at '{change.name}' "
-               f"(traffic factor {threshold.traffic_factor:g}).")
-    return {"summary": summary, "chain": chain, "deltas": deltas[:10],
-            "bus_lane_changes_per_trip": {"baseline": lc_b, "at_break": lc_f}}
+    speed_pct = 100.0 * (bad.mean_speed_mph - base.mean_speed_mph) / base.mean_speed_mph
+    p90_pct = 100.0 * (bad.p90_time_per_mile_s - base.p90_time_per_mile_s) / base.p90_time_per_mile_s
+    chain.append(f"Mean bus speed changes {speed_pct:+.1f}% and 90th percentile travel time per mile "
+                 f"{p90_pct:+.1f}% against the baseline.")
+    if broke:
+        chain.append(f"Result: {'; '.join(threshold.reasons)}.")
+        summary = (f"Bus reliability breaks at about {threshold.level:.1f} arrivals/hour at '{change.name}' "
+                   f"(traffic factor {threshold.traffic_factor:g}).")
+    else:
+        summary = (f"Bus reliability did not break for '{change.name}' up to {at_level:g} arrivals/hour at "
+                   f"traffic factor {threshold.traffic_factor:g}; the chain below is for that highest level.")
+    return {"summary": summary, "broke": broke, "level": at_level, "chain": chain, "deltas": deltas[:10],
+            "speed_change_pct": speed_pct, "p90_change_pct": p90_pct,
+            "bus_lane_changes_per_trip": {"baseline": lc_b, "at_level": lc_f}}
 
 
 @dataclass(frozen=True)
