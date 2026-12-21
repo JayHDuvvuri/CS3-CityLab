@@ -38,6 +38,8 @@ def parse_tripinfo(path: Path, bus_vtypes: Iterable[str]) -> SimulationResult:
     total_m = 0.0
     total_s = 0.0
     n = 0
+    durations: list[float] = []
+    lengths: list[float] = []
     try:
         root = ET.parse(path).getroot()
     except (ET.ParseError, OSError) as exc:
@@ -52,13 +54,43 @@ def parse_tripinfo(path: Path, bus_vtypes: Iterable[str]) -> SimulationResult:
         total_m += length
         total_s += duration
         n += 1
+        durations.append(duration)
+        lengths.append(length)
     if n == 0:
         raise SimulatorError(f"no completed bus trips (vType in {sorted(vtypes)}) in {path}")
     return SimulationResult(
         mean_bus_speed_mph=(total_m / total_s) * MPS_TO_MPH,
         n_bus_trips=n,
-        metadata={"total_distance_m": total_m, "total_time_s": total_s},
+        metadata={"total_distance_m": total_m, "total_time_s": total_s,
+                  "trip_durations_s": tuple(durations), "trip_lengths_m": tuple(lengths)},
     )
+
+
+def parse_diagnostics(run_dir: Path, bus_vtypes: Iterable[str], spec) -> dict:
+    """Per-edge bus and all-traffic measures, and bus lane changes, from one run.
+
+    Edge measures are SUMO edgeData totals for the run (one interval):
+    bus timeLoss and waitingTime are summed over buses; occupancy (%) and
+    speed (m/s) are for all vehicles.
+    """
+    vt = set(bus_vtypes)
+    edges: dict[str, dict] = {}
+    for fname, prefix in (("edges_bus.xml", "bus_"), ("edges_all.xml", "all_")):
+        path = run_dir / fname
+        if not path.exists():
+            continue
+        for e in ET.parse(path).getroot().iter("edge"):
+            d = edges.setdefault(e.get("id"), {})
+            for k in ("timeLoss", "waitingTime", "traveltime", "occupancy", "speed", "entered", "sampledSeconds"):
+                if e.get(k) is not None:
+                    d[prefix + k] = float(e.get(k))
+    lc = run_dir / "lanechanges.xml"
+    n_lc = 0
+    if lc.exists():
+        n_lc = sum(1 for c in ET.parse(lc).getroot().iter("change") if c.get("type") in vt)
+    loading_edges = sorted({s.lane.rsplit("_", 1)[0] for s in getattr(spec, "loading_sites", ())})
+    return {"edges": edges, "bus_lane_changes": n_lc, "route_edges": list(spec.bus_route_edges),
+            "loading_edges": loading_edges}
 
 
 class SumoAdapter(SimulatorAdapter):
@@ -79,7 +111,9 @@ class SumoAdapter(SimulatorAdapter):
         bus_vtypes: Sequence[str] = (BUS_VTYPE,),
         work_dir: Path | None = None,
         timeout_s: float = 3600.0,
+        diagnostics: bool = False,
     ) -> None:
+        self.diagnostics = diagnostics
         self.spec = spec
         self.sumo_binary = sumo_binary
         self.bus_vtypes = tuple(bus_vtypes)
@@ -102,8 +136,42 @@ class SumoAdapter(SimulatorAdapter):
         run_dir = Path(tempfile.mkdtemp(prefix="citylab_sumo_", dir=self.work_dir))
         config = self._prepare_inputs(scenario, params, run_dir)
         tripinfo = run_dir / TRIPINFO_FILE
-        self._invoke(self.build_command(config, tripinfo, scenario.seed))
-        return self.check_result(parse_tripinfo(tripinfo, self.bus_vtypes))
+        cmd = self.build_command(config, tripinfo, scenario.seed)
+        if self.diagnostics:
+            cmd += self._diagnostic_options(run_dir)
+        self._invoke(cmd)
+        result = self.check_result(parse_tripinfo(tripinfo, self.bus_vtypes))
+        if self.diagnostics:
+            meta = dict(result.metadata)
+            meta["diagnostics"] = parse_diagnostics(run_dir, self.bus_vtypes, self.spec)
+            result = SimulationResult(result.mean_bus_speed_mph, result.n_bus_trips, meta)
+        return result
+
+    def apply_curb_change(self, change) -> "SumoAdapter":
+        """Adapter for the same corridor with a proposed curb change's sites added.
+
+        ``change.sites`` are (lane id, position, weight) in this network.
+        """
+        from dataclasses import replace
+
+        from citylab.adapters.sumo_inputs import BlockageSite
+
+        if self.spec is None:
+            raise SimulatorUnavailableError("no SUMO corridor spec configured")
+        sites = tuple(BlockageSite(s.location, s.pos, s.weight) for s in change.sites)
+        return SumoAdapter(spec=replace(self.spec, loading_sites=sites), sumo_binary=self.sumo_binary,
+                           bus_vtypes=self.bus_vtypes, work_dir=self.work_dir, timeout_s=self.timeout_s,
+                           diagnostics=self.diagnostics)
+
+    def _diagnostic_options(self, run_dir: Path) -> list[str]:
+        add = run_dir / "diagnostics.add.xml"
+        root = ET.Element("additional")
+        ET.SubElement(root, "edgeData", id="bus", file=str(run_dir / "edges_bus.xml"),
+                      vTypes=" ".join(self.bus_vtypes), excludeEmpty="true")
+        ET.SubElement(root, "edgeData", id="all", file=str(run_dir / "edges_all.xml"), excludeEmpty="true")
+        ET.ElementTree(root).write(add, encoding="UTF-8", xml_declaration=True)
+        config_adds = ET.parse(next(run_dir.glob("*.sumocfg"))).getroot().find("input/additional-files").get("value")
+        return ["--additional-files", f"{config_adds},{add}", "--lanechange-output", str(run_dir / "lanechanges.xml")]
 
     def build_command(self, config: Path, tripinfo_out: Path, seed: int) -> list[str]:
         return [

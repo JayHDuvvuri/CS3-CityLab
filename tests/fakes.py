@@ -32,7 +32,22 @@ class FakeAdapter(SimulatorAdapter):
         self.calls.append((scenario, dict(params)))
         v = scenario.inputs.get("bus_lane_violations_per_hour", 0.0)
         speed = params["free_speed_mph"] / (1.0 + v * params["blockage_delay_s"] / 3600.0)
-        return self.check_result(SimulationResult(mean_bus_speed_mph=speed, n_bus_trips=10))
+        # proposed curb change (stress tests): extra delay, worse at higher traffic
+        load = scenario.inputs.get("loading_events_per_hour", 0.0) if self.change is not None else 0.0
+        traffic = params.get("background_scale", 1.0)
+        speed = speed / (1.0 + load * 0.01 * traffic ** 2)
+        # ten trips of one mile with deterministic spread
+        durs = tuple(3600.0 / speed * (1.0 + 0.02 * (i - 4.5) * (1 + load * 0.05 * traffic)) for i in range(10))
+        meta = {"trip_durations_s": durs, "trip_lengths_m": (1609.344,) * 10}
+        return self.check_result(SimulationResult(mean_bus_speed_mph=speed, n_bus_trips=10, metadata=meta))
+
+    change = None
+
+    def apply_curb_change(self, change):
+        other = FakeAdapter(self.available)
+        other.change = change
+        other.calls = self.calls
+        return other
 
 
 def synthetic_sumo_spec(tmp_path, **overrides):
