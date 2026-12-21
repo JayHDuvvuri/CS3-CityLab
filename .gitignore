@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Environments
+.venv/
+venv/
+.env
+
+# Tooling
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Local data and outputs (real data is not committed by default; see docs/data_schema.md)
+data/raw/
+results/*
+!results/.gitkeep
+
+# SUMO run artifacts
+*.sumocfg.tmp
+sumo_runs/
