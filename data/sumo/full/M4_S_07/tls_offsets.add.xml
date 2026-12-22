@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21 05:38:07.804787 by Eclipse SUMO tlsCoordinator.py v1.29.0
+<configuration>
+    <net-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_S_07/corridor.net.xml"/>
+    <output-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_S_07/tls_offsets.add.xml"/>
+    <route-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_S_07/progression.rou.xml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="42425127" programID="0" offset="62.05"/>
+    <tlLogic id="42429314" programID="0" offset="186.94"/>
+    <tlLogic id="42430050" programID="0" offset="272.10"/>
+    <tlLogic id="42432395" programID="0" offset="-42.79"/>
+    <tlLogic id="42434165" programID="0" offset="117.52"/>
+    <tlLogic id="42434904" programID="0" offset="54.40"/>
+    <tlLogic id="42435497" programID="0" offset="201.88"/>
+    <tlLogic id="42436475" programID="0" offset="295.81"/>
+    <tlLogic id="42436537" programID="0" offset="163.49"/>
+    <tlLogic id="42436604" programID="0" offset="46.65"/>
+    <tlLogic id="42436637" programID="0" offset="14.48"/>
+    <tlLogic id="42436911" programID="0" offset="248.83"/>
+    <tlLogic id="42438485" programID="0" offset="233.03"/>
+    <tlLogic id="42438788" programID="0" offset="287.60"/>
+    <tlLogic id="42438961" programID="0" offset="69.79"/>
+    <tlLogic id="42439389" programID="0" offset="217.47"/>
+    <tlLogic id="42439553" programID="0" offset="279.82"/>
+    <tlLogic id="42443264" programID="0" offset="101.75"/>
+    <tlLogic id="42443268" programID="0" offset="49.71"/>
+    <tlLogic id="42444485" programID="0" offset="125.23"/>
+    <tlLogic id="42444809" programID="0" offset="155.93"/>
+    <tlLogic id="42445731" programID="0" offset="171.23"/>
+    <tlLogic id="42445840" programID="0" offset="22.06"/>
+    <tlLogic id="42446455" programID="0" offset="256.45"/>
+    <tlLogic id="42448203" programID="0" offset="209.69"/>
+    <tlLogic id="42448726" programID="0" offset="140.57"/>
+    <tlLogic id="42449187" programID="0" offset="194.94"/>
+    <tlLogic id="42450456" programID="0" offset="30.57"/>
+    <tlLogic id="42452809" programID="0" offset="132.82"/>
+    <tlLogic id="42452951" programID="0" offset="225.24"/>
+    <tlLogic id="42453575" programID="0" offset="94.41"/>
+    <tlLogic id="42454189" programID="0" offset="178.83"/>
+    <tlLogic id="42454679" programID="0" offset="264.29"/>
+    <tlLogic id="42456575" programID="0" offset="148.03"/>
+    <tlLogic id="42456708" programID="0" offset="39.01"/>
+    <tlLogic id="42456711" programID="0" offset="6.70"/>
+    <tlLogic id="595703226" programID="0" offset="0.00"/>
+    <tlLogic id="cluster_14395372959_42440397" programID="0" offset="190.95"/>
+</additional>

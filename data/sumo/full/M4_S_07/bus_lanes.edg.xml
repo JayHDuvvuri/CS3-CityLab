@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+  <edge id="195743338#0"><lane index="0" allow="bus"/></edge>
+  <edge id="195743338#2"><lane index="0" allow="bus"/></edge>
+  <edge id="195743338#5"><lane index="0" allow="bus"/></edge>
+  <edge id="195743338#8"><lane index="0" allow="bus"/></edge>
+  <edge id="993517671#0"><lane index="0" allow="bus"/></edge>
+  <edge id="195743332#0"><lane index="0" allow="bus"/></edge>
+  <edge id="195743332#3"><lane index="0" allow="bus"/></edge>
+  <edge id="195743332#6"><lane index="0" allow="bus"/></edge>
+  <edge id="195743332#9"><lane index="0" allow="bus"/></edge>
+  <edge id="195743332#12"><lane index="0" allow="bus"/></edge>
+  <edge id="1378258842#0"><lane index="0" allow="bus"/></edge>
+  <edge id="1378258841#0"><lane index="0" allow="bus"/></edge>
+  <edge id="587061863#0"><lane index="0" allow="bus"/></edge>
+  <edge id="195743334#0"><lane index="0" allow="bus"/></edge>
+  <edge id="195743334#3"><lane index="0" allow="bus"/></edge>
+  <edge id="195743334#6"><lane index="0" allow="bus"/></edge>
+  <edge id="195743334#9"><lane index="0" allow="bus"/></edge>
+  <edge id="195743334#12"><lane index="0" allow="bus"/></edge>
+  <edge id="440122865#0"><lane index="0" allow="bus"/></edge>
+  <edge id="440122867#0"><lane index="0" allow="bus"/></edge>
+  <edge id="440122867#3"><lane index="0" allow="bus"/></edge>
+  <edge id="440122867#6"><lane index="0" allow="bus"/></edge>
+  <edge id="1217393802#0"><lane index="0" allow="bus"/></edge>
+  <edge id="68668564#0"><lane index="0" allow="bus"/></edge>
+  <edge id="1530324517#0"><lane index="0" allow="bus"/></edge>
+  <edge id="1530324517#3"><lane index="0" allow="bus"/></edge>
+  <edge id="68668532#0"><lane index="0" allow="bus"/></edge>
+  <edge id="68668532#3"><lane index="0" allow="bus"/></edge>
+  <edge id="68668532#6"><lane index="0" allow="bus"/></edge>
+  <edge id="68668532#9"><lane index="0" allow="bus"/></edge>
+  <edge id="587061856#0"><lane index="0" allow="bus"/></edge>
+  <edge id="587061856#3"><lane index="0" allow="bus"/></edge>
+  <edge id="587061856#6"><lane index="0" allow="bus"/></edge>
+  <edge id="587061856#9"><lane index="0" allow="bus"/></edge>
+  <edge id="587061856#12"><lane index="0" allow="bus"/></edge>
+  <edge id="587061856#15"><lane index="0" allow="bus"/></edge>
+  <edge id="587061856#18"><lane index="0" allow="bus"/></edge>
+  <edge id="1529544426#0"><lane index="0" allow="bus"/></edge>
+</edges>

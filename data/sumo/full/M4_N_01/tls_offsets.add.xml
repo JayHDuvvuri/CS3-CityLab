@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21 05:37:39.077388 by Eclipse SUMO tlsCoordinator.py v1.29.0
+<configuration>
+    <net-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_N_01/corridor.net.xml"/>
+    <output-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_N_01/tls_offsets.add.xml"/>
+    <route-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_N_01/progression.rou.xml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="42432438" programID="0" offset="14.39"/>
+    <tlLogic id="42432825" programID="0" offset="77.51"/>
+    <tlLogic id="42434074" programID="0" offset="45.31"/>
+    <tlLogic id="42434948" programID="0" offset="-52.06"/>
+    <tlLogic id="42436701" programID="0" offset="49.59"/>
+    <tlLogic id="42438881" programID="0" offset="22.04"/>
+    <tlLogic id="42440453" programID="0" offset="35.71"/>
+    <tlLogic id="42443612" programID="0" offset="114.85"/>
+    <tlLogic id="42444043" programID="0" offset="-7.19"/>
+    <tlLogic id="42445365" programID="0" offset="-64.27"/>
+    <tlLogic id="42445651" programID="0" offset="-36.38"/>
+    <tlLogic id="42445903" programID="0" offset="-66.61"/>
+    <tlLogic id="42445908" programID="0" offset="0.00"/>
+    <tlLogic id="42445909" programID="0" offset="-42.16"/>
+    <tlLogic id="42445910" programID="0" offset="5.71"/>
+    <tlLogic id="42445914" programID="0" offset="11.56"/>
+    <tlLogic id="42445916" programID="0" offset="-27.58"/>
+    <tlLogic id="42445917" programID="0" offset="-21.14"/>
+    <tlLogic id="42445920" programID="0" offset="31.12"/>
+    <tlLogic id="42445924" programID="0" offset="6.97"/>
+    <tlLogic id="42445926" programID="0" offset="59.50"/>
+    <tlLogic id="42445928" programID="0" offset="74.29"/>
+    <tlLogic id="42445930" programID="0" offset="88.14"/>
+    <tlLogic id="42445936" programID="0" offset="101.85"/>
+    <tlLogic id="42445941" programID="0" offset="63.80"/>
+</additional>

@@ -29,9 +29,13 @@ USER_AGENT = "citylab-ace-fetch/0.1"
 
 ROUTES = ("M2", "M4")
 
-# Test segment: southbound 5 Av from the E 72 St timepoint. See
-# docs/sumo_network_build.md for why this segment was chosen.
-SEGMENT_FIRST_TIMEPOINTS = ("400124",)
+# First timepoints of every test segment in config/segments_m2_m4.json.
+CONFIG = Path("config/segments_m2_m4.json")
+
+
+def segment_first_timepoints(config: Path = CONFIG) -> tuple[str, ...]:
+    cfg = json.loads(config.read_text())
+    return tuple(sorted({p[0] for sg in cfg["segments"] for pairs in sg["timepoint_pairs"].values() for p in pairs}))
 
 SEGMENT_COLUMNS = (
     "year, month, timestamp, day_of_week, hour_of_day, route_id, direction, stop_order, "
@@ -45,9 +49,10 @@ def _in(values: tuple[str, ...]) -> str:
     return ",".join(f"'{v}'" for v in values)
 
 
-def queries(since: str) -> list[dict]:
+def queries(since: str, all_timepoints: bool = False) -> list[dict]:
     routes = _in(ROUTES)
-    tps = ",".join(SEGMENT_FIRST_TIMEPOINTS)
+    tps = ",".join(segment_first_timepoints())
+    tp_filter = "" if all_timepoints else f" AND timepoint_stop_id in({tps})"
     return [
         {
             "id": "cudb-vcni",
@@ -60,14 +65,14 @@ def queries(since: str) -> list[dict]:
             "id": "58t6-89vi",
             "name": "segment_speeds_2023_2024",
             "select": SEGMENT_COLUMNS,
-            "where": f"route_id in({routes}) AND timepoint_stop_id in({tps}) AND timestamp >= '{since}'",
+            "where": f"route_id in({routes}){tp_filter} AND timestamp >= '{since}'",
             "order": "timestamp, route_id, hour_of_day, day_of_week, next_timepoint_stop_id",
         },
         {
             "id": "kufs-yh3x",
             "name": "segment_speeds_2025_on",
             "select": SEGMENT_COLUMNS,
-            "where": f"route_id in({routes}) AND timepoint_stop_id in({tps})",
+            "where": f"route_id in({routes}){tp_filter}",
             "order": "timestamp, route_id, hour_of_day, day_of_week, next_timepoint_stop_id",
         },
         {
@@ -135,10 +140,13 @@ def fetch_all(q: dict, out: Path) -> int:
 
 NYC_ATR = "https://data.cityofnewyork.us/resource/7ym2-wayt.json"
 # NYC DOT automated traffic counts on southbound 5 Av inside the test segment
-# (61 St and 52 St, 2017) and just south of it (35 St, 2021).
+# (61 St and 52 St, 2017) and just south of it (35 St, 2021, the newest on 5 Av).
+# Plus the newest cross-street count next to the segment (W 53 St at 5 Av,
+# 2020), used for cross-street traffic.
 ATR_WHERE = (
-    "boro='Manhattan' AND street='5 AVENUE' AND direction='SB' AND ((fromst='East 52 Street' AND yr=2017) "
-    "OR (fromst='East 61 Street' AND yr=2017) OR (fromst='East 35 Street' AND yr=2021))"
+    "boro='Manhattan' AND ((street='5 AVENUE' AND direction='SB' AND ((fromst='East 52 Street' AND yr=2017) "
+    "OR (fromst='East 61 Street' AND yr=2017) OR (fromst='East 35 Street' AND yr=2021))) "
+    "OR (street='WEST 53 STREET' AND fromst='5 Avenue' AND yr=2020))"
 )
 GTFS_URL = "http://web.mta.info/developers/data/nyct/bus/google_transit_manhattan.zip"
 
@@ -169,14 +177,49 @@ def fetch_extra(out: Path) -> list[dict]:
     return files
 
 
+RIDERSHIP = (("kv7t-n8in", "2020", "2025-01"), ("gxb3-akrn", "2025-01", "9999"))
+
+
+def fetch_ridership(out: Path, since: str) -> dict:
+    """Weekday M2/M4 boardings per route, month, and hour, one query per month.
+
+    Server-side aggregation over the whole table times out, so each month is
+    requested separately (date_extract_dow 1 to 5 = Monday to Friday).
+    """
+    rows = []
+    year, month = int(since[:4]), int(since[5:7])
+    today = datetime.now(timezone.utc)
+    started = today.isoformat(timespec="seconds")
+    while (year, month) < (today.year, today.month):
+        start = f"{year:04d}-{month:02d}-01T00:00:00"
+        ny, nm = (year + (month == 12), month % 12 + 1)
+        end = f"{ny:04d}-{nm:02d}-01T00:00:00"
+        ds = next(d for d, lo, hi in RIDERSHIP if lo <= start[:7] < hi)
+        q = ("SELECT bus_route, date_extract_hh(transit_timestamp) as hh, sum(ridership) as r "
+             f"WHERE bus_route in({_in(ROUTES)}) AND transit_timestamp >= '{start}' AND transit_timestamp < '{end}' "
+             "AND date_extract_dow(transit_timestamp) between 1 and 5 GROUP BY bus_route, hh")
+        url = f"https://data.ny.gov/resource/{ds}.json?" + urllib.parse.urlencode({"$query": q})
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            for r in json.loads(resp.read()):
+                rows.append({"dataset_id": ds, "month": f"{year:04d}-{month:02d}", **r})
+        year, month = ny, nm
+    (out / "ridership").mkdir(exist_ok=True)
+    (out / "ridership" / "m2_m4_weekday_hourly.json").write_text(json.dumps(rows))
+    return {"dataset_id": "kv7t-n8in+gxb3-akrn", "file": "ridership/m2_m4_weekday_hourly.json",
+            "rows": len(rows), "downloaded_at": started}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=Path("data/raw"))
     ap.add_argument("--since", default="2024-01-01", help="earliest month/date to fetch (default 2024-01-01)")
+    ap.add_argument("--all-timepoints", action="store_true",
+                    help="fetch segment speeds for every M2/M4 timepoint pair (full routes), not only the configured segments")
     args = ap.parse_args(argv)
     args.out.mkdir(parents=True, exist_ok=True)
     manifest = {"fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "files": []}
-    for q in queries(args.since):
+    for q in queries(args.since, args.all_timepoints):
         path = args.out / f"{q['name']}_{q['id']}.csv"
         print(f"fetching {q['id']} -> {path}", file=sys.stderr)
         started = datetime.now(timezone.utc)
@@ -190,6 +233,7 @@ def main(argv: list[str] | None = None) -> int:
             "downloaded_at": started.isoformat(timespec="seconds"),
         })
     manifest["files"].extend(fetch_extra(args.out))
+    manifest["files"].append(fetch_ridership(args.out, args.since))
     (args.out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print(json.dumps(manifest, indent=2))
     return 0

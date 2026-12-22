@@ -1,0 +1,854 @@
+{
+ "segments_with_results": 28,
+ "segments_missing": [],
+ "groups": [
+  {
+   "group": "ALL",
+   "time_period": "all",
+   "observed_pre_mph": 5.177598459916137,
+   "observed_post_mph": 5.221226325472717,
+   "simulated_pre_mph": 5.026748447002037,
+   "predicted_post_mph": 5.297586111830788,
+   "observed_change_mph": 0.04362786555658005,
+   "predicted_change_mph": 0.2708376648287514,
+   "error_mph": 0.22720979927217133,
+   "observed_change_pct": 0.8426274438687681,
+   "predicted_change_pct": 5.387929546987368,
+   "error_pct_points": 4.5453021031186,
+   "pre_bus_miles": 251561.43934870005,
+   "post_bus_miles": 255684.04837820012
+  },
+  {
+   "group": "ALL",
+   "time_period": "off_peak",
+   "observed_pre_mph": 4.864403446871256,
+   "observed_post_mph": 4.881622762398188,
+   "simulated_pre_mph": 4.8031107123704935,
+   "predicted_post_mph": 4.947028383502897,
+   "observed_change_mph": 0.017219315526932455,
+   "predicted_change_mph": 0.14391767113240395,
+   "error_mph": 0.1266983556054715,
+   "observed_change_pct": 0.35398617148024136,
+   "predicted_change_pct": 2.9963429900073204,
+   "error_pct_points": 2.642356818527079,
+   "pre_bus_miles": 116064.17493760002,
+   "post_bus_miles": 117693.73295279998
+  },
+  {
+   "group": "ALL",
+   "time_period": "peak",
+   "observed_pre_mph": 5.479815426833062,
+   "observed_post_mph": 5.550570814723703,
+   "simulated_pre_mph": 5.2355593820255955,
+   "predicted_post_mph": 5.63836531661395,
+   "observed_change_mph": 0.07075538789064151,
+   "predicted_change_mph": 0.4028059345883541,
+   "error_mph": 0.3320505466977126,
+   "observed_change_pct": 1.2912002025501252,
+   "predicted_change_pct": 7.693656115738903,
+   "error_pct_points": 6.402455913188778,
+   "pre_bus_miles": 135497.2644111,
+   "post_bus_miles": 137990.3154254
+  },
+  {
+   "group": "M2",
+   "time_period": "all",
+   "observed_pre_mph": 5.602317942728821,
+   "observed_post_mph": 5.6341744529841815,
+   "simulated_pre_mph": 5.341507315708761,
+   "predicted_post_mph": 5.671003613616352,
+   "observed_change_mph": 0.03185651025536007,
+   "predicted_change_mph": 0.32949629790759083,
+   "error_mph": 0.29763978765223076,
+   "observed_change_pct": 0.5686308878043281,
+   "predicted_change_pct": 6.168601453349693,
+   "error_pct_points": 5.599970565545364,
+   "pre_bus_miles": 104624.9234573,
+   "post_bus_miles": 107084.84371079998
+  },
+  {
+   "group": "M2",
+   "time_period": "off_peak",
+   "observed_pre_mph": 5.33211220684663,
+   "observed_post_mph": 5.3375244922801475,
+   "simulated_pre_mph": 5.073381226653361,
+   "predicted_post_mph": 5.310149374104979,
+   "observed_change_mph": 0.005412285433517461,
+   "predicted_change_mph": 0.23676814745161767,
+   "error_mph": 0.2313558620181002,
+   "observed_change_pct": 0.10150359226439169,
+   "predicted_change_pct": 4.666870808125747,
+   "error_pct_points": 4.565367215861356,
+   "pre_bus_miles": 47871.36747000001,
+   "post_bus_miles": 49320.498366799984
+  },
+  {
+   "group": "M2",
+   "time_period": "peak",
+   "observed_pre_mph": 5.852477916638096,
+   "observed_post_mph": 5.914857580411333,
+   "simulated_pre_mph": 5.590733171862894,
+   "predicted_post_mph": 6.0203142721821905,
+   "observed_change_mph": 0.062379663773237226,
+   "predicted_change_mph": 0.42958110031929664,
+   "error_mph": 0.3672014365460594,
+   "observed_change_pct": 1.0658675634793455,
+   "predicted_change_pct": 7.683806168416288,
+   "error_pct_points": 6.617938604936942,
+   "pre_bus_miles": 56753.555987299995,
+   "post_bus_miles": 57764.345344
+  },
+  {
+   "group": "M2_N",
+   "time_period": "all",
+   "observed_pre_mph": 5.6239519477672655,
+   "observed_post_mph": 5.664628306102539,
+   "simulated_pre_mph": 5.497533198272674,
+   "predicted_post_mph": 5.928387293520954,
+   "observed_change_mph": 0.04067635833527383,
+   "predicted_change_mph": 0.43085409524828044,
+   "error_mph": 0.3901777369130066,
+   "observed_change_pct": 0.7232700192508318,
+   "predicted_change_pct": 7.83722589221753,
+   "error_pct_points": 7.113955872966699,
+   "pre_bus_miles": 44820.861153100006,
+   "post_bus_miles": 45880.48136180002
+  },
+  {
+   "group": "M2_N",
+   "time_period": "off_peak",
+   "observed_pre_mph": 5.406267629305621,
+   "observed_post_mph": 5.375191338881641,
+   "simulated_pre_mph": 5.240439093182449,
+   "predicted_post_mph": 5.484677208387861,
+   "observed_change_mph": -0.031076290423979636,
+   "predicted_change_mph": 0.2442381152054125,
+   "error_mph": 0.27531440562939213,
+   "observed_change_pct": -0.5748196825389325,
+   "predicted_change_pct": 4.660642187849376,
+   "error_pct_points": 5.235461870388309,
+   "pre_bus_miles": 20623.4080634,
+   "post_bus_miles": 21263.8322965
+  },
+  {
+   "group": "M2_N",
+   "time_period": "peak",
+   "observed_pre_mph": 5.823812825505981,
+   "observed_post_mph": 5.940959068242967,
+   "simulated_pre_mph": 5.737434704950906,
+   "predicted_post_mph": 6.3737963178911565,
+   "observed_change_mph": 0.11714624273698604,
+   "predicted_change_mph": 0.6363616129402505,
+   "error_mph": 0.5192153702032645,
+   "observed_change_pct": 2.011504254119091,
+   "predicted_change_pct": 11.091396166846586,
+   "error_pct_points": 9.079891912727495,
+   "pre_bus_miles": 24197.4530897,
+   "post_bus_miles": 24616.649065300007
+  },
+  {
+   "group": "M2_S",
+   "time_period": "all",
+   "observed_pre_mph": 5.5862128837901945,
+   "observed_post_mph": 5.61155927690127,
+   "simulated_pre_mph": 5.230256981009562,
+   "predicted_post_mph": 5.492255782482053,
+   "observed_change_mph": 0.025346393111075116,
+   "predicted_change_mph": 0.26199880147249033,
+   "error_mph": 0.2366524083614152,
+   "observed_change_pct": 0.4537312422271637,
+   "predicted_change_pct": 5.009291176777292,
+   "error_pct_points": 4.555559934550128,
+   "pre_bus_miles": 59804.06230420001,
+   "post_bus_miles": 61204.36234899999
+  },
+  {
+   "group": "M2_S",
+   "time_period": "off_peak",
+   "observed_pre_mph": 5.27732418785582,
+   "observed_post_mph": 5.30932701303892,
+   "simulated_pre_mph": 4.953853445200803,
+   "predicted_post_mph": 5.185101485607503,
+   "observed_change_mph": 0.03200282518309994,
+   "predicted_change_mph": 0.2312480404067001,
+   "error_mph": 0.19924521522360017,
+   "observed_change_pct": 0.60642143715076,
+   "predicted_change_pct": 4.668043634410072,
+   "error_pct_points": 4.061622197259312,
+   "pre_bus_miles": 27247.9594066,
+   "post_bus_miles": 28056.666070300005
+  },
+  {
+   "group": "M2_S",
+   "time_period": "peak",
+   "observed_pre_mph": 5.873966839797426,
+   "observed_post_mph": 5.895621619333007,
+   "simulated_pre_mph": 5.486466179355935,
+   "predicted_post_mph": 5.782172381540439,
+   "observed_change_mph": 0.021654779535581703,
+   "predicted_change_mph": 0.2957062021845047,
+   "error_mph": 0.274051422648923,
+   "observed_change_pct": 0.36865682299848507,
+   "predicted_change_pct": 5.389738905111016,
+   "error_pct_points": 5.021082082112531,
+   "pre_bus_miles": 32556.1028976,
+   "post_bus_miles": 33147.6962787
+  },
+  {
+   "group": "M4",
+   "time_period": "all",
+   "observed_pre_mph": 4.912421683777637,
+   "observed_post_mph": 4.95928970935203,
+   "simulated_pre_mph": 4.824327100269241,
+   "predicted_post_mph": 5.057597554099328,
+   "observed_change_mph": 0.04686802557439229,
+   "predicted_change_mph": 0.2332704538300865,
+   "error_mph": 0.1864024282556942,
+   "observed_change_pct": 0.9540717102761204,
+   "predicted_change_pct": 4.835295140270814,
+   "error_pct_points": 3.8812234299946935,
+   "pre_bus_miles": 146936.5158913999,
+   "post_bus_miles": 148599.20466740002
+  },
+  {
+   "group": "M4",
+   "time_period": "off_peak",
+   "observed_pre_mph": 4.582245772943111,
+   "observed_post_mph": 4.598307052038175,
+   "simulated_pre_mph": 4.629963309039929,
+   "predicted_post_mph": 4.714476724038763,
+   "observed_change_mph": 0.01606127909506405,
+   "predicted_change_mph": 0.0845134149988338,
+   "error_mph": 0.06845213590376975,
+   "observed_change_pct": 0.35051107886664323,
+   "predicted_change_pct": 1.825358201733969,
+   "error_pct_points": 1.4748471228673257,
+   "pre_bus_miles": 68192.8074676,
+   "post_bus_miles": 68373.23458599999
+  },
+  {
+   "group": "M4",
+   "time_period": "peak",
+   "observed_pre_mph": 5.239361710506493,
+   "observed_post_mph": 5.314882709386787,
+   "simulated_pre_mph": 5.006330732769364,
+   "predicted_post_mph": 5.392053506618128,
+   "observed_change_mph": 0.07552099888029407,
+   "predicted_change_mph": 0.3857227738487641,
+   "error_mph": 0.31020177496847,
+   "observed_change_pct": 1.4414160169329746,
+   "predicted_change_pct": 7.704700197371757,
+   "error_pct_points": 6.263284180438783,
+   "pre_bus_miles": 78743.70842380001,
+   "post_bus_miles": 80225.9700814
+  },
+  {
+   "group": "M4_N",
+   "time_period": "all",
+   "observed_pre_mph": 4.9462864896919045,
+   "observed_post_mph": 5.010459264950516,
+   "simulated_pre_mph": 4.94984929539386,
+   "predicted_post_mph": 5.023411957254766,
+   "observed_change_mph": 0.0641727752586112,
+   "predicted_change_mph": 0.07356266186090643,
+   "error_mph": 0.009389886602295228,
+   "observed_change_pct": 1.2973930117543275,
+   "predicted_change_pct": 1.4861596277155553,
+   "error_pct_points": 0.1887666159612278,
+   "pre_bus_miles": 67750.49788949998,
+   "post_bus_miles": 68552.1015712
+  },
+  {
+   "group": "M4_N",
+   "time_period": "off_peak",
+   "observed_pre_mph": 4.670168241099056,
+   "observed_post_mph": 4.7097679950607745,
+   "simulated_pre_mph": 4.766666240842095,
+   "predicted_post_mph": 4.867899624088316,
+   "observed_change_mph": 0.039599753961718775,
+   "predicted_change_mph": 0.10123338324622111,
+   "error_mph": 0.061633629284502334,
+   "observed_change_pct": 0.8479299228072253,
+   "predicted_change_pct": 2.1237774606249102,
+   "error_pct_points": 1.2758475378176848,
+   "pre_bus_miles": 30822.456567700003,
+   "post_bus_miles": 31100.77398420001
+  },
+  {
+   "group": "M4_N",
+   "time_period": "peak",
+   "observed_pre_mph": 5.203048914748176,
+   "observed_post_mph": 5.290977569452036,
+   "simulated_pre_mph": 5.113882696840401,
+   "predicted_post_mph": 5.160311863760223,
+   "observed_change_mph": 0.0879286547038598,
+   "predicted_change_mph": 0.046429166919822684,
+   "error_mph": -0.041499487784037115,
+   "observed_change_pct": 1.6899448024527266,
+   "predicted_change_pct": 0.9079044176846064,
+   "error_pct_points": -0.7820403847681202,
+   "pre_bus_miles": 36928.04132179999,
+   "post_bus_miles": 37451.32758699999
+  },
+  {
+   "group": "M4_S",
+   "time_period": "all",
+   "observed_pre_mph": 4.883813362826002,
+   "observed_post_mph": 4.916291841657369,
+   "simulated_pre_mph": 4.721878196446238,
+   "predicted_post_mph": 5.087246022717973,
+   "observed_change_mph": 0.032478478831366786,
+   "predicted_change_mph": 0.3653678262717346,
+   "error_mph": 0.3328893474403678,
+   "observed_change_pct": 0.6650229322558147,
+   "predicted_change_pct": 7.737764742570368,
+   "error_pct_points": 7.072741810314554,
+   "pre_bus_miles": 79186.01800190003,
+   "post_bus_miles": 80047.10309620001
+  },
+  {
+   "group": "M4_S",
+   "time_period": "off_peak",
+   "observed_pre_mph": 4.512181919505458,
+   "observed_post_mph": 4.5092615959796545,
+   "simulated_pre_mph": 4.522977160584319,
+   "predicted_post_mph": 4.593669893879114,
+   "observed_change_mph": -0.0029203235258039584,
+   "predicted_change_mph": 0.07069273329479486,
+   "error_mph": 0.07361305682059882,
+   "observed_change_pct": -0.06472087291471683,
+   "predicted_change_pct": 1.5629690530133504,
+   "error_pct_points": 1.6276899259280673,
+   "pre_bus_miles": 37370.3508999,
+   "post_bus_miles": 37272.460601800005
+  },
+  {
+   "group": "M4_S",
+   "time_period": "peak",
+   "observed_pre_mph": 5.271854156730485,
+   "observed_post_mph": 5.33599091325858,
+   "simulated_pre_mph": 4.91504305614579,
+   "predicted_post_mph": 5.612744301490353,
+   "observed_change_mph": 0.06413675652809481,
+   "predicted_change_mph": 0.6977012453445628,
+   "error_mph": 0.633564488816468,
+   "observed_change_pct": 1.2165882177566032,
+   "predicted_change_pct": 14.195221432946639,
+   "error_pct_points": 12.978633215190035,
+   "pre_bus_miles": 41815.66710199999,
+   "post_bus_miles": 42774.642494399995
+  }
+ ],
+ "segments": [
+  {
+   "segment": "M2_N_01",
+   "observed_change_mph": -0.0923999999999996,
+   "predicted_change_mph": 0.21593057604929466,
+   "error_mph": 0.30833057604929426,
+   "pre_rmse_mph": 0.2967614927606367,
+   "near_best": 4,
+   "params": {
+    "bus_dwell_s@peak": 90.0,
+    "bus_dwell_s@off_peak": 120.0,
+    "background_scale": 0.3
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 2.0
+   }
+  },
+  {
+   "segment": "M2_N_02",
+   "observed_change_mph": 0.41756999999999955,
+   "predicted_change_mph": 0.04936490451412823,
+   "error_mph": -0.3682050954858713,
+   "pre_rmse_mph": 0.44093993713265495,
+   "near_best": 16,
+   "params": {
+    "bus_dwell_s@peak": 180.0,
+    "bus_dwell_s@off_peak": 180.0,
+    "background_scale": 0.1
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 0.0
+   }
+  },
+  {
+   "segment": "M2_N_03",
+   "observed_change_mph": -0.0761099999999999,
+   "predicted_change_mph": 0.08682065777700299,
+   "error_mph": 0.16293065777700289,
+   "pre_rmse_mph": 0.3943311495731856,
+   "near_best": 3,
+   "params": {
+    "bus_dwell_s@peak": 60.0,
+    "bus_dwell_s@off_peak": 120.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 4.0
+   }
+  },
+  {
+   "segment": "M2_N_04",
+   "observed_change_mph": -0.18842999999999943,
+   "predicted_change_mph": -0.1671903869344309,
+   "error_mph": 0.02123961306556854,
+   "pre_rmse_mph": 0.3595296281028396,
+   "near_best": 4,
+   "params": {
+    "bus_dwell_s@peak": 30.0,
+    "bus_dwell_s@off_peak": 60.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 0.0
+   }
+  },
+  {
+   "segment": "M2_N_05",
+   "observed_change_mph": -0.038920000000000066,
+   "predicted_change_mph": 1.7859081040267935,
+   "error_mph": 1.8248281040267935,
+   "pre_rmse_mph": 0.15941649576199468,
+   "near_best": 1,
+   "params": {
+    "bus_dwell_s@peak": 10.0,
+    "bus_dwell_s@off_peak": 10.0,
+    "background_scale": 0.3
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 4.0,
+    "peak": 4.0
+   }
+  },
+  {
+   "segment": "M2_S_01",
+   "observed_change_mph": 0.05084999999999962,
+   "predicted_change_mph": 0.8404396104592484,
+   "error_mph": 0.7895896104592488,
+   "pre_rmse_mph": 0.5657500236202824,
+   "near_best": 1,
+   "params": {
+    "bus_dwell_s@peak": 60.0,
+    "bus_dwell_s@off_peak": 60.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 4.0,
+    "peak": 4.0
+   }
+  },
+  {
+   "segment": "M2_S_02",
+   "observed_change_mph": -0.04271000000000047,
+   "predicted_change_mph": 0.00044029697677316904,
+   "error_mph": 0.04315029697677364,
+   "pre_rmse_mph": 0.8120768639781244,
+   "near_best": 16,
+   "params": {
+    "bus_dwell_s@peak": 30.0,
+    "bus_dwell_s@off_peak": 30.0,
+    "background_scale": 0.1
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 0.0
+   }
+  },
+  {
+   "segment": "M2_S_03",
+   "observed_change_mph": 0.006110000000000504,
+   "predicted_change_mph": 0.1260396150918135,
+   "error_mph": 0.11992961509181299,
+   "pre_rmse_mph": 0.4517433835433033,
+   "near_best": 3,
+   "params": {
+    "bus_dwell_s@peak": 90.0,
+    "bus_dwell_s@off_peak": 120.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 4.0,
+    "peak": 0.0
+   }
+  },
+  {
+   "segment": "M2_S_04",
+   "observed_change_mph": 0.0815999999999999,
+   "predicted_change_mph": 0.3872406456082391,
+   "error_mph": 0.3056406456082392,
+   "pre_rmse_mph": 0.2859128411109474,
+   "near_best": 4,
+   "params": {
+    "bus_dwell_s@peak": 90.0,
+    "bus_dwell_s@off_peak": 120.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 2.0
+   }
+  },
+  {
+   "segment": "M2_S_05",
+   "observed_change_mph": 0.04673999999999978,
+   "predicted_change_mph": 0.2580194958134072,
+   "error_mph": 0.21127949581340744,
+   "pre_rmse_mph": 0.36729001983087045,
+   "near_best": 3,
+   "params": {
+    "bus_dwell_s@peak": 60.0,
+    "bus_dwell_s@off_peak": 60.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 4.0,
+    "peak": 0.0
+   }
+  },
+  {
+   "segment": "M2_S_06",
+   "observed_change_mph": 0.2531499999999989,
+   "predicted_change_mph": 0.19190634848028143,
+   "error_mph": -0.061243651519717446,
+   "pre_rmse_mph": 0.48910693972139635,
+   "near_best": 4,
+   "params": {
+    "bus_dwell_s@peak": 10.0,
+    "bus_dwell_s@off_peak": 30.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 0.0
+   }
+  },
+  {
+   "segment": "M4_N_01",
+   "observed_change_mph": 0.40615000000000023,
+   "predicted_change_mph": -0.01003257852405337,
+   "error_mph": -0.4161825785240536,
+   "pre_rmse_mph": 0.2980561416145829,
+   "near_best": 32,
+   "params": {
+    "bus_dwell_s@peak": 60.0,
+    "bus_dwell_s@off_peak": 60.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 4.0
+   }
+  },
+  {
+   "segment": "M4_N_02",
+   "observed_change_mph": -0.16893000000000047,
+   "predicted_change_mph": -0.012426103846787662,
+   "error_mph": 0.1565038961532128,
+   "pre_rmse_mph": 0.4887630523096488,
+   "near_best": 12,
+   "params": {
+    "bus_dwell_s@peak": 30.0,
+    "bus_dwell_s@off_peak": 60.0,
+    "background_scale": 0.3
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 0.0
+   }
+  },
+  {
+   "segment": "M4_N_03",
+   "observed_change_mph": -0.051000000000000156,
+   "predicted_change_mph": -0.14815632106080567,
+   "error_mph": -0.09715632106080552,
+   "pre_rmse_mph": 0.6391010338680593,
+   "near_best": 1,
+   "params": {
+    "bus_dwell_s@peak": 30.0,
+    "bus_dwell_s@off_peak": 30.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 0.0
+   }
+  },
+  {
+   "segment": "M4_N_04",
+   "observed_change_mph": -0.038719999999998755,
+   "predicted_change_mph": -0.02150502484554373,
+   "error_mph": 0.017214975154455026,
+   "pre_rmse_mph": 0.06922432629060175,
+   "near_best": 20,
+   "params": {
+    "bus_dwell_s@peak": 30.0,
+    "bus_dwell_s@off_peak": 30.0,
+    "background_scale": 0.3
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 2.0,
+    "peak": 0.0
+   }
+  },
+  {
+   "segment": "M4_N_05",
+   "observed_change_mph": -0.12734999999999985,
+   "predicted_change_mph": -0.2635196756877054,
+   "error_mph": -0.13616967568770555,
+   "pre_rmse_mph": 0.2933121502543568,
+   "near_best": 2,
+   "params": {
+    "bus_dwell_s@peak": 10.0,
+    "bus_dwell_s@off_peak": 10.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 2.0,
+    "peak": 2.0
+   }
+  },
+  {
+   "segment": "M4_N_06",
+   "observed_change_mph": 0.6013699999999997,
+   "predicted_change_mph": 0.36147507265474,
+   "error_mph": -0.23989492734525975,
+   "pre_rmse_mph": 0.1671144491901796,
+   "near_best": 1,
+   "params": {
+    "bus_dwell_s@peak": 60.0,
+    "bus_dwell_s@off_peak": 90.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 2.0,
+    "peak": 4.0
+   }
+  },
+  {
+   "segment": "M4_N_07",
+   "observed_change_mph": -0.5049599999999996,
+   "predicted_change_mph": 1.1494333702098185,
+   "error_mph": 1.6543933702098181,
+   "pre_rmse_mph": 0.22027776152779535,
+   "near_best": 2,
+   "params": {
+    "bus_dwell_s@peak": 10.0,
+    "bus_dwell_s@off_peak": 10.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 4.0,
+    "peak": 2.0
+   }
+  },
+  {
+   "segment": "M4_N_08",
+   "observed_change_mph": 0.18595999999999968,
+   "predicted_change_mph": 0.10795697745252308,
+   "error_mph": -0.0780030225474766,
+   "pre_rmse_mph": 0.23706675922796108,
+   "near_best": 2,
+   "params": {
+    "bus_dwell_s@peak": 10.0,
+    "bus_dwell_s@off_peak": 10.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 4.0,
+    "peak": 0.0
+   }
+  },
+  {
+   "segment": "M4_S_01",
+   "observed_change_mph": 0.06991000000000014,
+   "predicted_change_mph": -0.0352572894064922,
+   "error_mph": -0.10516728940649234,
+   "pre_rmse_mph": 0.213713501101814,
+   "near_best": 4,
+   "params": {
+    "bus_dwell_s@peak": 10.0,
+    "bus_dwell_s@off_peak": 10.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 0.0
+   }
+  },
+  {
+   "segment": "M4_S_02",
+   "observed_change_mph": -0.06728999999999985,
+   "predicted_change_mph": -0.011864454114803635,
+   "error_mph": 0.055425545885196215,
+   "pre_rmse_mph": 0.488323449316576,
+   "near_best": 32,
+   "params": {
+    "bus_dwell_s@peak": 30.0,
+    "bus_dwell_s@off_peak": 30.0,
+    "background_scale": 0.1
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 4.0,
+    "peak": 4.0
+   }
+  },
+  {
+   "segment": "M4_S_03",
+   "observed_change_mph": 0.005819999999999936,
+   "predicted_change_mph": -0.17080689615134315,
+   "error_mph": -0.17662689615134308,
+   "pre_rmse_mph": 0.2295023324342475,
+   "near_best": 1,
+   "params": {
+    "bus_dwell_s@peak": 10.0,
+    "bus_dwell_s@off_peak": 60.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 1.0
+   }
+  },
+  {
+   "segment": "M4_S_04",
+   "observed_change_mph": 0.01908999999999983,
+   "predicted_change_mph": 1.9388320132585508,
+   "error_mph": 1.919742013258551,
+   "pre_rmse_mph": 0.12674028063585482,
+   "near_best": 2,
+   "params": {
+    "bus_dwell_s@peak": 10.0,
+    "bus_dwell_s@off_peak": 120.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 1.0
+   }
+  },
+  {
+   "segment": "M4_S_05",
+   "observed_change_mph": 0.004799999999999471,
+   "predicted_change_mph": -0.007150627785928343,
+   "error_mph": -0.011950627785927814,
+   "pre_rmse_mph": 0.8019117721202901,
+   "near_best": 18,
+   "params": {
+    "bus_dwell_s@peak": 30.0,
+    "bus_dwell_s@off_peak": 30.0,
+    "background_scale": 0.1
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 0.0
+   }
+  },
+  {
+   "segment": "M4_S_06",
+   "observed_change_mph": 0.007010000000000183,
+   "predicted_change_mph": 0.01892771092770218,
+   "error_mph": 0.011917710927701997,
+   "pre_rmse_mph": 0.27245134791528713,
+   "near_best": 1,
+   "params": {
+    "bus_dwell_s@peak": 60.0,
+    "bus_dwell_s@off_peak": 30.0,
+    "background_scale": 0.1
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 0.0
+   }
+  },
+  {
+   "segment": "M4_S_07",
+   "observed_change_mph": -0.060880000000000045,
+   "predicted_change_mph": 1.648907274378085,
+   "error_mph": 1.709787274378085,
+   "pre_rmse_mph": 0.2986574741500699,
+   "near_best": 3,
+   "params": {
+    "bus_dwell_s@peak": 10.0,
+    "bus_dwell_s@off_peak": 60.0,
+    "background_scale": 0.3
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 0.0,
+    "peak": 4.0
+   }
+  },
+  {
+   "segment": "M4_S_08",
+   "observed_change_mph": 0.0009600000000000719,
+   "predicted_change_mph": 1.0314113817976924,
+   "error_mph": 1.0304513817976924,
+   "pre_rmse_mph": 0.2525762715407363,
+   "near_best": 3,
+   "params": {
+    "bus_dwell_s@peak": 30.0,
+    "bus_dwell_s@off_peak": 60.0,
+    "background_scale": 0.6
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 4.0,
+    "peak": 4.0
+   }
+  },
+  {
+   "segment": "M4_S_09",
+   "observed_change_mph": 1.0484599999999995,
+   "predicted_change_mph": 0.005209181572244148,
+   "error_mph": -1.0432508184277554,
+   "pre_rmse_mph": 0.43199403179627754,
+   "near_best": 16,
+   "params": {
+    "bus_dwell_s@peak": 60.0,
+    "bus_dwell_s@off_peak": 60.0,
+    "background_scale": 0.1
+   },
+   "fitted_pre_obstruction": {
+    "off_peak": 4.0,
+    "peak": 2.0
+   }
+  }
+ ],
+ "mta_route_level_context": [
+  {
+   "route": "M2",
+   "mta_period": "Off-Peak",
+   "pre_mph": 6.456405584823292,
+   "post_mph": 6.330270331715627,
+   "change_mph": -0.12613525310766516,
+   "change_pct": -1.9536451273161055
+  },
+  {
+   "route": "M2",
+   "mta_period": "Peak",
+   "pre_mph": 5.945104641691681,
+   "post_mph": 5.985596425921119,
+   "change_mph": 0.04049178422943811,
+   "change_pct": 0.6810945587984834
+  },
+  {
+   "route": "M4",
+   "mta_period": "Off-Peak",
+   "pre_mph": 5.3673543652889455,
+   "post_mph": 5.461538801094878,
+   "change_mph": 0.09418443580593294,
+   "change_pct": 1.754764626964641
+  },
+  {
+   "route": "M4",
+   "mta_period": "Peak",
+   "pre_mph": 5.497283961087308,
+   "post_mph": 5.574362783138366,
+   "change_mph": 0.07707882205105854,
+   "change_pct": 1.4021255332026383
+  }
+ ]
+}

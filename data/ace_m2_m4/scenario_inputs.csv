@@ -1,181 +1,337 @@
 corridor_id,month,time_period,input_name,value,source
-M2_M4_5AV_MADISON,2024-08,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2024-08,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2024-09,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2024-09,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2024-10,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2024-10,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2024-11,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2024-11,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2024-12,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2024-12,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-01,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-01,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-02,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-02,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-03,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-03,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-04,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-04,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-05,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-05,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-06,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-06,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-07,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-07,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-08,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-08,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-09,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-09,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-10,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-10,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-11,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-11,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-12,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2025-12,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2026-01,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2026-01,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2026-02,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2026-02,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2026-03,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2026-03,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2026-04,peak,background_veh_per_hour,1163.1,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2026-04,off_peak,background_veh_per_hour,1088.0,NYC Open Data 7ym2-wayt downloaded 2026-12-21; 5 Av SB; mean of East 61 Street 2017-11-27..2017-12-01 (5 weekdays); East 52 Street 2017-12-11..2017-12-15 (5 weekdays)
-M2_M4_5AV_MADISON,2024-08,peak,bus_headway_s,291.4,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1631 M2+M4 trips over 132 weekday peak hours
-M2_M4_5AV_MADISON,2024-08,off_peak,bus_headway_s,373.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1274 M2+M4 trips over 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2024-09,peak,bus_headway_s,286.2,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1585 M2+M4 trips over 126 weekday peak hours
-M2_M4_5AV_MADISON,2024-09,off_peak,bus_headway_s,358.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1267 M2+M4 trips over 126 weekday off_peak hours
-M2_M4_5AV_MADISON,2024-10,peak,bus_headway_s,274.5,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1810 M2+M4 trips over 138 weekday peak hours
-M2_M4_5AV_MADISON,2024-10,off_peak,bus_headway_s,364.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1365 M2+M4 trips over 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2024-11,peak,bus_headway_s,283.7,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1599 M2+M4 trips over 126 weekday peak hours
-M2_M4_5AV_MADISON,2024-11,off_peak,bus_headway_s,364.9,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1243 M2+M4 trips over 126 weekday off_peak hours
-M2_M4_5AV_MADISON,2024-12,peak,bus_headway_s,306.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1553 M2+M4 trips over 132 weekday peak hours
-M2_M4_5AV_MADISON,2024-12,off_peak,bus_headway_s,380.5,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1249 M2+M4 trips over 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-01,peak,bus_headway_s,272.8,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1821 M2+M4 trips over 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-01,off_peak,bus_headway_s,349.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1420 M2+M4 trips over 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-02,peak,bus_headway_s,307.7,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1404 M2+M4 trips over 120 weekday peak hours
-M2_M4_5AV_MADISON,2025-02,off_peak,bus_headway_s,381.6,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1132 M2+M4 trips over 120 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-03,peak,bus_headway_s,282.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1606 M2+M4 trips over 126 weekday peak hours
-M2_M4_5AV_MADISON,2025-03,off_peak,bus_headway_s,365.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1242 M2+M4 trips over 126 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-04,peak,bus_headway_s,276.3,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1720 M2+M4 trips over 132 weekday peak hours
-M2_M4_5AV_MADISON,2025-04,off_peak,bus_headway_s,352.3,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1349 M2+M4 trips over 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-05,peak,bus_headway_s,289.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1643 M2+M4 trips over 132 weekday peak hours
-M2_M4_5AV_MADISON,2025-05,off_peak,bus_headway_s,377.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1259 M2+M4 trips over 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-06,peak,bus_headway_s,271.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1671 M2+M4 trips over 126 weekday peak hours
-M2_M4_5AV_MADISON,2025-06,off_peak,bus_headway_s,348.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1302 M2+M4 trips over 126 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-07,peak,bus_headway_s,275.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1805 M2+M4 trips over 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-07,off_peak,bus_headway_s,342.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1451 M2+M4 trips over 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-08,peak,bus_headway_s,266.8,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1700 M2+M4 trips over 126 weekday peak hours
-M2_M4_5AV_MADISON,2025-08,off_peak,bus_headway_s,338.8,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1339 M2+M4 trips over 126 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-09,peak,bus_headway_s,291.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1630 M2+M4 trips over 132 weekday peak hours
-M2_M4_5AV_MADISON,2025-09,off_peak,bus_headway_s,378.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1254 M2+M4 trips over 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-10,peak,bus_headway_s,278.3,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1785 M2+M4 trips over 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-10,off_peak,bus_headway_s,370.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1342 M2+M4 trips over 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-11,peak,bus_headway_s,276.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1560 M2+M4 trips over 120 weekday peak hours
-M2_M4_5AV_MADISON,2025-11,off_peak,bus_headway_s,365.8,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1181 M2+M4 trips over 120 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-12,peak,bus_headway_s,292.1,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1701 M2+M4 trips over 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-12,off_peak,bus_headway_s,367.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1352 M2+M4 trips over 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-01,peak,bus_headway_s,296.6,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1602 M2+M4 trips over 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-01,off_peak,bus_headway_s,374.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1269 M2+M4 trips over 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-02,peak,bus_headway_s,302.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1426 M2+M4 trips over 120 weekday peak hours
-M2_M4_5AV_MADISON,2026-02,off_peak,bus_headway_s,387.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1115 M2+M4 trips over 120 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-03,peak,bus_headway_s,296.6,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1602 M2+M4 trips over 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-03,off_peak,bus_headway_s,387.6,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1226 M2+M4 trips over 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-04,peak,bus_headway_s,274.8,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1729 M2+M4 trips over 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-04,off_peak,bus_headway_s,363.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1306 M2+M4 trips over 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-05,peak,bus_lane_violations_per_hour,1.5833,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday peak hours
-M2_M4_5AV_MADISON,2025-05,peak,violations_mobile_bus_lane_per_hour,0.4500,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday peak hours
-M2_M4_5AV_MADISON,2025-05,peak,violations_mobile_bus_stop_per_hour,1.1167,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday peak hours
-M2_M4_5AV_MADISON,2025-05,peak,violations_mobile_double_parked_per_hour,0.0167,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday peak hours
-M2_M4_5AV_MADISON,2025-05,off_peak,bus_lane_violations_per_hour,3.0833,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-05,off_peak,violations_mobile_bus_lane_per_hour,1.5833,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-05,off_peak,violations_mobile_bus_stop_per_hour,1.4833,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-05,off_peak,violations_mobile_double_parked_per_hour,0.0167,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-06,peak,bus_lane_violations_per_hour,1.6667,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
-M2_M4_5AV_MADISON,2025-06,peak,violations_mobile_bus_lane_per_hour,0.6111,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
-M2_M4_5AV_MADISON,2025-06,peak,violations_mobile_bus_stop_per_hour,1.0476,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
-M2_M4_5AV_MADISON,2025-06,peak,violations_mobile_double_parked_per_hour,0.0079,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
-M2_M4_5AV_MADISON,2025-06,off_peak,bus_lane_violations_per_hour,2.8571,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-06,off_peak,violations_mobile_bus_lane_per_hour,1.3175,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-06,off_peak,violations_mobile_bus_stop_per_hour,1.5238,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-06,off_peak,violations_mobile_double_parked_per_hour,0.0159,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-07,peak,bus_lane_violations_per_hour,1.4565,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-07,peak,violations_mobile_bus_lane_per_hour,0.3551,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-07,peak,violations_mobile_bus_stop_per_hour,1.1014,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-07,peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-07,off_peak,bus_lane_violations_per_hour,2.2826,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-07,off_peak,violations_mobile_bus_lane_per_hour,0.6232,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-07,off_peak,violations_mobile_bus_stop_per_hour,1.6594,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-07,off_peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-08,peak,bus_lane_violations_per_hour,1.5397,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
-M2_M4_5AV_MADISON,2025-08,peak,violations_mobile_bus_lane_per_hour,0.4048,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
-M2_M4_5AV_MADISON,2025-08,peak,violations_mobile_bus_stop_per_hour,1.1349,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
-M2_M4_5AV_MADISON,2025-08,peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
-M2_M4_5AV_MADISON,2025-08,off_peak,bus_lane_violations_per_hour,1.9444,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-08,off_peak,violations_mobile_bus_lane_per_hour,0.5000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-08,off_peak,violations_mobile_bus_stop_per_hour,1.4444,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-08,off_peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-09,peak,bus_lane_violations_per_hour,1.5379,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2025-09,peak,violations_mobile_bus_lane_per_hour,0.3258,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2025-09,peak,violations_mobile_bus_stop_per_hour,1.1818,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2025-09,peak,violations_mobile_double_parked_per_hour,0.0303,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2025-09,off_peak,bus_lane_violations_per_hour,1.4773,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-09,off_peak,violations_mobile_bus_lane_per_hour,0.4924,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-09,off_peak,violations_mobile_bus_stop_per_hour,0.9773,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-09,off_peak,violations_mobile_double_parked_per_hour,0.0076,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-10,peak,bus_lane_violations_per_hour,1.3261,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-10,peak,violations_mobile_bus_lane_per_hour,0.2609,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-10,peak,violations_mobile_bus_stop_per_hour,1.0652,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-10,peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-10,off_peak,bus_lane_violations_per_hour,1.7029,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-10,off_peak,violations_mobile_bus_lane_per_hour,0.3986,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-10,off_peak,violations_mobile_bus_stop_per_hour,1.2899,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-10,off_peak,violations_mobile_double_parked_per_hour,0.0145,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-11,peak,bus_lane_violations_per_hour,1.1333,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
-M2_M4_5AV_MADISON,2025-11,peak,violations_mobile_bus_lane_per_hour,0.2333,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
-M2_M4_5AV_MADISON,2025-11,peak,violations_mobile_bus_stop_per_hour,0.9000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
-M2_M4_5AV_MADISON,2025-11,peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
-M2_M4_5AV_MADISON,2025-11,off_peak,bus_lane_violations_per_hour,1.8250,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-11,off_peak,violations_mobile_bus_lane_per_hour,0.4750,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-11,off_peak,violations_mobile_bus_stop_per_hour,1.3250,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-11,off_peak,violations_mobile_double_parked_per_hour,0.0250,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-12,peak,bus_lane_violations_per_hour,1.3478,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-12,peak,violations_mobile_bus_lane_per_hour,0.2609,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-12,peak,violations_mobile_bus_stop_per_hour,1.0797,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-12,peak,violations_mobile_double_parked_per_hour,0.0072,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
-M2_M4_5AV_MADISON,2025-12,off_peak,bus_lane_violations_per_hour,1.4275,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-12,off_peak,violations_mobile_bus_lane_per_hour,0.2609,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-12,off_peak,violations_mobile_bus_stop_per_hour,1.1522,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2025-12,off_peak,violations_mobile_double_parked_per_hour,0.0145,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-01,peak,bus_lane_violations_per_hour,0.5076,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-01,peak,violations_mobile_bus_lane_per_hour,0.0530,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-01,peak,violations_mobile_bus_stop_per_hour,0.4318,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-01,peak,violations_mobile_double_parked_per_hour,0.0227,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-01,off_peak,bus_lane_violations_per_hour,0.5152,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-01,off_peak,violations_mobile_bus_lane_per_hour,0.0682,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-01,off_peak,violations_mobile_bus_stop_per_hour,0.4394,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-01,off_peak,violations_mobile_double_parked_per_hour,0.0076,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-02,peak,bus_lane_violations_per_hour,0.2917,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
-M2_M4_5AV_MADISON,2026-02,peak,violations_mobile_bus_lane_per_hour,0.0750,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
-M2_M4_5AV_MADISON,2026-02,peak,violations_mobile_bus_stop_per_hour,0.2167,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
-M2_M4_5AV_MADISON,2026-02,peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
-M2_M4_5AV_MADISON,2026-02,off_peak,bus_lane_violations_per_hour,0.5750,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-02,off_peak,violations_mobile_bus_lane_per_hour,0.0917,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-02,off_peak,violations_mobile_bus_stop_per_hour,0.4583,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-02,off_peak,violations_mobile_double_parked_per_hour,0.0250,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-03,peak,bus_lane_violations_per_hour,0.9394,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-03,peak,violations_mobile_bus_lane_per_hour,0.1742,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-03,peak,violations_mobile_bus_stop_per_hour,0.7500,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-03,peak,violations_mobile_double_parked_per_hour,0.0152,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-03,off_peak,bus_lane_violations_per_hour,1.1818,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-03,off_peak,violations_mobile_bus_lane_per_hour,0.3030,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-03,off_peak,violations_mobile_bus_stop_per_hour,0.8788,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-03,off_peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-04,peak,bus_lane_violations_per_hour,0.3182,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-04,peak,violations_mobile_bus_lane_per_hour,0.1212,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-04,peak,violations_mobile_bus_stop_per_hour,0.1894,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-04,peak,violations_mobile_double_parked_per_hour,0.0076,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
-M2_M4_5AV_MADISON,2026-04,off_peak,bus_lane_violations_per_hour,0.9697,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-04,off_peak,violations_mobile_bus_lane_per_hour,0.7348,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-04,off_peak,violations_mobile_bus_stop_per_hour,0.2045,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
-M2_M4_5AV_MADISON,2026-04,off_peak,violations_mobile_double_parked_per_hour,0.0303,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
+M2_M4_5AV_SB,2024-08,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2024-08,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2024-08,peak,bus_headway_s,291.4,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1631 M2+M4 trips over 132 weekday peak hours
+M2_M4_5AV_SB,2024-08,peak,dwell_index,0.8982,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 159279 weekday peak boardings / 1631 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2024-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2024-08,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2024-08,off_peak,bus_headway_s,373.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1274 M2+M4 trips over 132 weekday off_peak hours
+M2_M4_5AV_SB,2024-08,off_peak,dwell_index,0.9436,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 136574 weekday off_peak boardings / 1274 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2024-09,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2024-09,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2024-09,peak,bus_headway_s,286.2,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1585 M2+M4 trips over 126 weekday peak hours
+M2_M4_5AV_SB,2024-09,peak,dwell_index,1.0514,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 181193 weekday peak boardings / 1585 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2024-09,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2024-09,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2024-09,off_peak,bus_headway_s,358.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1267 M2+M4 trips over 126 weekday off_peak hours
+M2_M4_5AV_SB,2024-09,off_peak,dwell_index,0.9766,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 140571 weekday off_peak boardings / 1267 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2024-10,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2024-10,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2024-10,peak,bus_headway_s,274.5,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1810 M2+M4 trips over 138 weekday peak hours
+M2_M4_5AV_SB,2024-10,peak,dwell_index,1.0618,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 208952 weekday peak boardings / 1810 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2024-10,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2024-10,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2024-10,off_peak,bus_headway_s,364.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1365 M2+M4 trips over 138 weekday off_peak hours
+M2_M4_5AV_SB,2024-10,off_peak,dwell_index,1.0358,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 160615 weekday off_peak boardings / 1365 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2024-11,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2024-11,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2024-11,peak,bus_headway_s,283.7,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1599 M2+M4 trips over 126 weekday peak hours
+M2_M4_5AV_SB,2024-11,peak,dwell_index,0.9657,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 167886 weekday peak boardings / 1599 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2024-11,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2024-11,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2024-11,off_peak,bus_headway_s,364.9,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1243 M2+M4 trips over 126 weekday off_peak hours
+M2_M4_5AV_SB,2024-11,off_peak,dwell_index,0.9456,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 133534 weekday off_peak boardings / 1243 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2024-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2024-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2024-12,peak,bus_headway_s,306.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1553 M2+M4 trips over 132 weekday peak hours
+M2_M4_5AV_SB,2024-12,peak,dwell_index,0.9639,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 162759 weekday peak boardings / 1553 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2024-12,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2024-12,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2024-12,off_peak,bus_headway_s,380.5,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1249 M2+M4 trips over 132 weekday off_peak hours
+M2_M4_5AV_SB,2024-12,off_peak,dwell_index,0.9910,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 140614 weekday off_peak boardings / 1249 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-05,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-05,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-05,peak,bus_headway_s,289.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1643 M2+M4 trips over 132 weekday peak hours
+M2_M4_5AV_SB,2025-05,peak,dwell_index,1.1260,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 201148 weekday peak boardings / 1643 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-05,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-05,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-05,off_peak,bus_headway_s,377.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1259 M2+M4 trips over 132 weekday off_peak hours
+M2_M4_5AV_SB,2025-05,off_peak,dwell_index,1.1157,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 159577 weekday off_peak boardings / 1259 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-06,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-06,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-06,peak,bus_headway_s,271.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1671 M2+M4 trips over 126 weekday peak hours
+M2_M4_5AV_SB,2025-06,peak,dwell_index,1.0290,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 186947 weekday peak boardings / 1671 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-06,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-06,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-06,off_peak,bus_headway_s,348.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1302 M2+M4 trips over 126 weekday off_peak hours
+M2_M4_5AV_SB,2025-06,off_peak,dwell_index,1.0421,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 154136 weekday off_peak boardings / 1302 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-07,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-07,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-07,peak,bus_headway_s,275.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1805 M2+M4 trips over 138 weekday peak hours
+M2_M4_5AV_SB,2025-07,peak,dwell_index,0.9997,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 196179 weekday peak boardings / 1805 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-07,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-07,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-07,off_peak,bus_headway_s,342.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1451 M2+M4 trips over 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-07,off_peak,dwell_index,1.0118,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 166777 weekday off_peak boardings / 1451 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-08,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-08,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-08,peak,bus_headway_s,266.8,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1700 M2+M4 trips over 126 weekday peak hours
+M2_M4_5AV_SB,2025-08,peak,dwell_index,0.9056,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 167383 weekday peak boardings / 1700 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-08,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-08,off_peak,bus_headway_s,338.8,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1339 M2+M4 trips over 126 weekday off_peak hours
+M2_M4_5AV_SB,2025-08,off_peak,dwell_index,0.9576,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 145673 weekday off_peak boardings / 1339 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-09,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-09,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-09,peak,bus_headway_s,291.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1630 M2+M4 trips over 132 weekday peak hours
+M2_M4_5AV_SB,2025-09,peak,dwell_index,1.1203,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 198537 weekday peak boardings / 1630 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-09,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-09,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-09,off_peak,bus_headway_s,378.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1254 M2+M4 trips over 132 weekday off_peak hours
+M2_M4_5AV_SB,2025-09,off_peak,dwell_index,1.0860,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 154713 weekday off_peak boardings / 1254 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-10,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-10,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-10,peak,bus_headway_s,278.3,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1785 M2+M4 trips over 138 weekday peak hours
+M2_M4_5AV_SB,2025-10,peak,dwell_index,1.0546,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 204662 weekday peak boardings / 1785 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-10,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-10,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-10,off_peak,bus_headway_s,370.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1342 M2+M4 trips over 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-10,off_peak,dwell_index,1.0384,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 158314 weekday off_peak boardings / 1342 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-11,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-11,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-11,peak,bus_headway_s,276.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1560 M2+M4 trips over 120 weekday peak hours
+M2_M4_5AV_SB,2025-11,peak,dwell_index,0.9413,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 159661 weekday peak boardings / 1560 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-11,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-11,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-11,off_peak,bus_headway_s,365.8,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1181 M2+M4 trips over 120 weekday off_peak hours
+M2_M4_5AV_SB,2025-11,off_peak,dwell_index,0.9633,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 129240 weekday off_peak boardings / 1181 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-12,peak,bus_headway_s,292.1,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1701 M2+M4 trips over 138 weekday peak hours
+M2_M4_5AV_SB,2025-12,peak,dwell_index,0.8824,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 163193 weekday peak boardings / 1701 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-12,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_5AV_SB,2025-12,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_5AV_SB,2025-12,off_peak,bus_headway_s,367.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1352 M2+M4 trips over 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-12,off_peak,dwell_index,0.8925,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 137074 weekday off_peak boardings / 1352 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_5AV_SB,2025-05,peak,bus_lane_violations_per_hour,1.5833,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday peak hours
+M2_M4_5AV_SB,2025-05,peak,violations_mobile_bus_lane_per_hour,0.4500,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday peak hours
+M2_M4_5AV_SB,2025-05,peak,violations_mobile_bus_stop_per_hour,1.1167,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday peak hours
+M2_M4_5AV_SB,2025-05,peak,violations_mobile_double_parked_per_hour,0.0167,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday peak hours
+M2_M4_5AV_SB,2025-05,off_peak,bus_lane_violations_per_hour,3.0833,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday off_peak hours
+M2_M4_5AV_SB,2025-05,off_peak,violations_mobile_bus_lane_per_hour,1.5833,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday off_peak hours
+M2_M4_5AV_SB,2025-05,off_peak,violations_mobile_bus_stop_per_hour,1.4833,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday off_peak hours
+M2_M4_5AV_SB,2025-05,off_peak,violations_mobile_double_parked_per_hour,0.0167,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday off_peak hours
+M2_M4_5AV_SB,2025-06,peak,bus_lane_violations_per_hour,1.6667,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_5AV_SB,2025-06,peak,violations_mobile_bus_lane_per_hour,0.6111,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_5AV_SB,2025-06,peak,violations_mobile_bus_stop_per_hour,1.0476,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_5AV_SB,2025-06,peak,violations_mobile_double_parked_per_hour,0.0079,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_5AV_SB,2025-06,off_peak,bus_lane_violations_per_hour,2.8571,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_5AV_SB,2025-06,off_peak,violations_mobile_bus_lane_per_hour,1.3175,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_5AV_SB,2025-06,off_peak,violations_mobile_bus_stop_per_hour,1.5238,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_5AV_SB,2025-06,off_peak,violations_mobile_double_parked_per_hour,0.0159,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_5AV_SB,2025-07,peak,bus_lane_violations_per_hour,1.4565,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_5AV_SB,2025-07,peak,violations_mobile_bus_lane_per_hour,0.3551,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_5AV_SB,2025-07,peak,violations_mobile_bus_stop_per_hour,1.1014,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_5AV_SB,2025-07,peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_5AV_SB,2025-07,off_peak,bus_lane_violations_per_hour,2.2826,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-07,off_peak,violations_mobile_bus_lane_per_hour,0.6232,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-07,off_peak,violations_mobile_bus_stop_per_hour,1.6594,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-07,off_peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-08,peak,bus_lane_violations_per_hour,1.5397,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_5AV_SB,2025-08,peak,violations_mobile_bus_lane_per_hour,0.4048,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_5AV_SB,2025-08,peak,violations_mobile_bus_stop_per_hour,1.1349,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_5AV_SB,2025-08,peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_5AV_SB,2025-08,off_peak,bus_lane_violations_per_hour,1.9444,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_5AV_SB,2025-08,off_peak,violations_mobile_bus_lane_per_hour,0.5000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_5AV_SB,2025-08,off_peak,violations_mobile_bus_stop_per_hour,1.4444,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_5AV_SB,2025-08,off_peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_5AV_SB,2025-09,peak,bus_lane_violations_per_hour,1.5379,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
+M2_M4_5AV_SB,2025-09,peak,violations_mobile_bus_lane_per_hour,0.3258,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
+M2_M4_5AV_SB,2025-09,peak,violations_mobile_bus_stop_per_hour,1.1818,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
+M2_M4_5AV_SB,2025-09,peak,violations_mobile_double_parked_per_hour,0.0303,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
+M2_M4_5AV_SB,2025-09,off_peak,bus_lane_violations_per_hour,1.4773,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
+M2_M4_5AV_SB,2025-09,off_peak,violations_mobile_bus_lane_per_hour,0.4924,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
+M2_M4_5AV_SB,2025-09,off_peak,violations_mobile_bus_stop_per_hour,0.9773,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
+M2_M4_5AV_SB,2025-09,off_peak,violations_mobile_double_parked_per_hour,0.0076,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
+M2_M4_5AV_SB,2025-10,peak,bus_lane_violations_per_hour,1.3261,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_5AV_SB,2025-10,peak,violations_mobile_bus_lane_per_hour,0.2609,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_5AV_SB,2025-10,peak,violations_mobile_bus_stop_per_hour,1.0652,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_5AV_SB,2025-10,peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_5AV_SB,2025-10,off_peak,bus_lane_violations_per_hour,1.7029,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-10,off_peak,violations_mobile_bus_lane_per_hour,0.3986,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-10,off_peak,violations_mobile_bus_stop_per_hour,1.2899,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-10,off_peak,violations_mobile_double_parked_per_hour,0.0145,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-11,peak,bus_lane_violations_per_hour,1.1333,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
+M2_M4_5AV_SB,2025-11,peak,violations_mobile_bus_lane_per_hour,0.2333,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
+M2_M4_5AV_SB,2025-11,peak,violations_mobile_bus_stop_per_hour,0.9000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
+M2_M4_5AV_SB,2025-11,peak,violations_mobile_double_parked_per_hour,0.0000,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
+M2_M4_5AV_SB,2025-11,off_peak,bus_lane_violations_per_hour,1.8250,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
+M2_M4_5AV_SB,2025-11,off_peak,violations_mobile_bus_lane_per_hour,0.4750,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
+M2_M4_5AV_SB,2025-11,off_peak,violations_mobile_bus_stop_per_hour,1.3250,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
+M2_M4_5AV_SB,2025-11,off_peak,violations_mobile_double_parked_per_hour,0.0250,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
+M2_M4_5AV_SB,2025-12,peak,bus_lane_violations_per_hour,1.3478,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_5AV_SB,2025-12,peak,violations_mobile_bus_lane_per_hour,0.2609,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_5AV_SB,2025-12,peak,violations_mobile_bus_stop_per_hour,1.0797,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_5AV_SB,2025-12,peak,violations_mobile_double_parked_per_hour,0.0072,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_5AV_SB,2025-12,off_peak,bus_lane_violations_per_hour,1.4275,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-12,off_peak,violations_mobile_bus_lane_per_hour,0.2609,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-12,off_peak,violations_mobile_bus_stop_per_hour,1.1522,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_5AV_SB,2025-12,off_peak,violations_mobile_double_parked_per_hour,0.0145,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_MADISON_NB,2024-08,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2024-08,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2024-08,peak,bus_headway_s,292.1,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1627 M2+M4 trips over 132 weekday peak hours
+M2_M4_MADISON_NB,2024-08,peak,dwell_index,0.8527,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 159279 weekday peak boardings / 1627 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2024-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2024-08,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2024-08,off_peak,bus_headway_s,374.2,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1270 M2+M4 trips over 132 weekday off_peak hours
+M2_M4_MADISON_NB,2024-08,off_peak,dwell_index,0.9294,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 136574 weekday off_peak boardings / 1270 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2024-09,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2024-09,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2024-09,peak,bus_headway_s,303.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1497 M2+M4 trips over 126 weekday peak hours
+M2_M4_MADISON_NB,2024-09,peak,dwell_index,1.0543,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 181193 weekday peak boardings / 1497 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2024-09,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2024-09,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2024-09,off_peak,bus_headway_s,370.3,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1225 M2+M4 trips over 126 weekday off_peak hours
+M2_M4_MADISON_NB,2024-09,off_peak,dwell_index,0.9918,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 140571 weekday off_peak boardings / 1225 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2024-10,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2024-10,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2024-10,peak,bus_headway_s,290.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1713 M2+M4 trips over 138 weekday peak hours
+M2_M4_MADISON_NB,2024-10,peak,dwell_index,1.0625,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 208952 weekday peak boardings / 1713 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2024-10,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2024-10,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2024-10,off_peak,bus_headway_s,353.8,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1404 M2+M4 trips over 138 weekday off_peak hours
+M2_M4_MADISON_NB,2024-10,off_peak,dwell_index,0.9887,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 160615 weekday off_peak boardings / 1404 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2024-11,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2024-11,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2024-11,peak,bus_headway_s,295.5,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1535 M2+M4 trips over 126 weekday peak hours
+M2_M4_MADISON_NB,2024-11,peak,dwell_index,0.9527,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 167886 weekday peak boardings / 1535 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2024-11,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2024-11,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2024-11,off_peak,bus_headway_s,373.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1216 M2+M4 trips over 126 weekday off_peak hours
+M2_M4_MADISON_NB,2024-11,off_peak,dwell_index,0.9491,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 133534 weekday off_peak boardings / 1216 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2024-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2024-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2024-12,peak,bus_headway_s,328.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1449 M2+M4 trips over 132 weekday peak hours
+M2_M4_MADISON_NB,2024-12,peak,dwell_index,0.9784,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 162759 weekday peak boardings / 1449 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2024-12,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2024-12,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2024-12,off_peak,bus_headway_s,382.0,data.ny.gov 58t6-89vi downloaded 2026-12-21; 1244 M2+M4 trips over 132 weekday off_peak hours
+M2_M4_MADISON_NB,2024-12,off_peak,dwell_index,0.9769,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 140614 weekday off_peak boardings / 1244 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-05,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-05,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-05,peak,bus_headway_s,302.3,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1572 M2+M4 trips over 132 weekday peak hours
+M2_M4_MADISON_NB,2025-05,peak,dwell_index,1.1145,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 201148 weekday peak boardings / 1572 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-05,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-05,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-05,off_peak,bus_headway_s,393.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1208 M2+M4 trips over 132 weekday off_peak hours
+M2_M4_MADISON_NB,2025-05,off_peak,dwell_index,1.1417,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 159577 weekday off_peak boardings / 1208 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-06,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-06,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-06,peak,bus_headway_s,281.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1613 M2+M4 trips over 126 weekday peak hours
+M2_M4_MADISON_NB,2025-06,peak,dwell_index,1.0095,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 186947 weekday peak boardings / 1613 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-06,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-06,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-06,off_peak,bus_headway_s,352.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1288 M2+M4 trips over 126 weekday off_peak hours
+M2_M4_MADISON_NB,2025-06,off_peak,dwell_index,1.0343,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 154136 weekday off_peak boardings / 1288 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-07,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-07,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-07,peak,bus_headway_s,287.0,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1731 M2+M4 trips over 138 weekday peak hours
+M2_M4_MADISON_NB,2025-07,peak,dwell_index,0.9872,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 196179 weekday peak boardings / 1731 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-07,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-07,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-07,off_peak,bus_headway_s,346.9,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1432 M2+M4 trips over 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-07,off_peak,dwell_index,1.0066,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 166777 weekday off_peak boardings / 1432 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-08,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-08,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-08,peak,bus_headway_s,276.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1642 M2+M4 trips over 126 weekday peak hours
+M2_M4_MADISON_NB,2025-08,peak,dwell_index,0.8879,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 167383 weekday peak boardings / 1642 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-08,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-08,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-08,off_peak,bus_headway_s,344.7,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1316 M2+M4 trips over 126 weekday off_peak hours
+M2_M4_MADISON_NB,2025-08,off_peak,dwell_index,0.9567,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 145673 weekday off_peak boardings / 1316 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-09,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-09,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-09,peak,bus_headway_s,322.4,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1474 M2+M4 trips over 132 weekday peak hours
+M2_M4_MADISON_NB,2025-09,peak,dwell_index,1.1732,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 198537 weekday peak boardings / 1474 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-09,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-09,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-09,off_peak,bus_headway_s,400.0,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1188 M2+M4 trips over 132 weekday off_peak hours
+M2_M4_MADISON_NB,2025-09,off_peak,dwell_index,1.1255,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 154713 weekday off_peak boardings / 1188 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-10,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-10,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-10,peak,bus_headway_s,308.2,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1612 M2+M4 trips over 138 weekday peak hours
+M2_M4_MADISON_NB,2025-10,peak,dwell_index,1.1059,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 204662 weekday peak boardings / 1612 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-10,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-10,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-10,off_peak,bus_headway_s,384.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1292 M2+M4 trips over 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-10,off_peak,dwell_index,1.0590,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 158314 weekday off_peak boardings / 1292 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-11,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-11,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-11,peak,bus_headway_s,291.3,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1483 M2+M4 trips over 120 weekday peak hours
+M2_M4_MADISON_NB,2025-11,peak,dwell_index,0.9378,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 159661 weekday peak boardings / 1483 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-11,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-11,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-11,off_peak,bus_headway_s,369.5,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1169 M2+M4 trips over 120 weekday off_peak hours
+M2_M4_MADISON_NB,2025-11,off_peak,dwell_index,0.9555,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 129240 weekday off_peak boardings / 1169 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-12,peak,background_veh_per_hour,1106.8,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-12,peak,cross_street_veh_per_hour,411.6,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-12,peak,bus_headway_s,308.8,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1609 M2+M4 trips over 138 weekday peak hours
+M2_M4_MADISON_NB,2025-12,peak,dwell_index,0.8834,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 163193 weekday peak boardings / 1609 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-12,off_peak,background_veh_per_hour,1042.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of 5 AVENUE at East 61 Street 2017-11-27..2017-12-01 (5 weekdays); 5 AVENUE at East 52 Street 2017-12-11..2017-12-15 (5 weekdays); 5 AVENUE at East 35 Street 2021-07-13..2021-07-19 (5 weekdays)
+M2_M4_MADISON_NB,2025-12,off_peak,cross_street_veh_per_hour,480.2,NYC Open Data 7ym2-wayt downloaded 2026-12-21; mean of WEST 53 STREET at 5 Avenue 2020-12-07..2020-12-11 (5 weekdays)
+M2_M4_MADISON_NB,2025-12,off_peak,bus_headway_s,371.0,data.ny.gov kufs-yh3x downloaded 2026-12-21; 1339 M2+M4 trips over 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-12,off_peak,dwell_index,0.8848,"data.ny.gov kv7t-n8in and gxb3-akrn downloaded 2026-12-21; 137074 weekday off_peak boardings / 1339 segment trips, relative to the 2024-08..2025-12 mean"
+M2_M4_MADISON_NB,2025-05,peak,bus_lane_violations_per_hour,1.4833,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday peak hours
+M2_M4_MADISON_NB,2025-05,peak,violations_mobile_bus_lane_per_hour,0.5333,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday peak hours
+M2_M4_MADISON_NB,2025-05,peak,violations_mobile_bus_stop_per_hour,0.9167,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday peak hours
+M2_M4_MADISON_NB,2025-05,peak,violations_mobile_double_parked_per_hour,0.0333,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday peak hours
+M2_M4_MADISON_NB,2025-05,off_peak,bus_lane_violations_per_hour,1.7833,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday off_peak hours
+M2_M4_MADISON_NB,2025-05,off_peak,violations_mobile_bus_lane_per_hour,0.5167,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday off_peak hours
+M2_M4_MADISON_NB,2025-05,off_peak,violations_mobile_bus_stop_per_hour,1.2500,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday off_peak hours
+M2_M4_MADISON_NB,2025-05,off_peak,violations_mobile_double_parked_per_hour,0.0167,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 60 weekday off_peak hours
+M2_M4_MADISON_NB,2025-06,peak,bus_lane_violations_per_hour,1.5317,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_MADISON_NB,2025-06,peak,violations_mobile_bus_lane_per_hour,0.4365,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_MADISON_NB,2025-06,peak,violations_mobile_bus_stop_per_hour,1.0794,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_MADISON_NB,2025-06,peak,violations_mobile_double_parked_per_hour,0.0159,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_MADISON_NB,2025-06,off_peak,bus_lane_violations_per_hour,1.8016,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_MADISON_NB,2025-06,off_peak,violations_mobile_bus_lane_per_hour,0.2937,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_MADISON_NB,2025-06,off_peak,violations_mobile_bus_stop_per_hour,1.4603,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_MADISON_NB,2025-06,off_peak,violations_mobile_double_parked_per_hour,0.0476,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_MADISON_NB,2025-07,peak,bus_lane_violations_per_hour,1.5435,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_MADISON_NB,2025-07,peak,violations_mobile_bus_lane_per_hour,0.4493,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_MADISON_NB,2025-07,peak,violations_mobile_bus_stop_per_hour,1.0652,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_MADISON_NB,2025-07,peak,violations_mobile_double_parked_per_hour,0.0290,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_MADISON_NB,2025-07,off_peak,bus_lane_violations_per_hour,2.0362,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-07,off_peak,violations_mobile_bus_lane_per_hour,0.3913,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-07,off_peak,violations_mobile_bus_stop_per_hour,1.5797,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-07,off_peak,violations_mobile_double_parked_per_hour,0.0652,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-08,peak,bus_lane_violations_per_hour,1.3254,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_MADISON_NB,2025-08,peak,violations_mobile_bus_lane_per_hour,0.2063,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_MADISON_NB,2025-08,peak,violations_mobile_bus_stop_per_hour,1.1111,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_MADISON_NB,2025-08,peak,violations_mobile_double_parked_per_hour,0.0079,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday peak hours
+M2_M4_MADISON_NB,2025-08,off_peak,bus_lane_violations_per_hour,1.9286,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_MADISON_NB,2025-08,off_peak,violations_mobile_bus_lane_per_hour,0.3016,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_MADISON_NB,2025-08,off_peak,violations_mobile_bus_stop_per_hour,1.5873,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_MADISON_NB,2025-08,off_peak,violations_mobile_double_parked_per_hour,0.0397,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 126 weekday off_peak hours
+M2_M4_MADISON_NB,2025-09,peak,bus_lane_violations_per_hour,1.6212,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
+M2_M4_MADISON_NB,2025-09,peak,violations_mobile_bus_lane_per_hour,0.2273,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
+M2_M4_MADISON_NB,2025-09,peak,violations_mobile_bus_stop_per_hour,1.3485,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
+M2_M4_MADISON_NB,2025-09,peak,violations_mobile_double_parked_per_hour,0.0455,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday peak hours
+M2_M4_MADISON_NB,2025-09,off_peak,bus_lane_violations_per_hour,1.7727,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
+M2_M4_MADISON_NB,2025-09,off_peak,violations_mobile_bus_lane_per_hour,0.2652,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
+M2_M4_MADISON_NB,2025-09,off_peak,violations_mobile_bus_stop_per_hour,1.4242,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
+M2_M4_MADISON_NB,2025-09,off_peak,violations_mobile_double_parked_per_hour,0.0833,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 132 weekday off_peak hours
+M2_M4_MADISON_NB,2025-10,peak,bus_lane_violations_per_hour,1.0942,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_MADISON_NB,2025-10,peak,violations_mobile_bus_lane_per_hour,0.2464,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_MADISON_NB,2025-10,peak,violations_mobile_bus_stop_per_hour,0.8406,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_MADISON_NB,2025-10,peak,violations_mobile_double_parked_per_hour,0.0072,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_MADISON_NB,2025-10,off_peak,bus_lane_violations_per_hour,1.7464,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-10,off_peak,violations_mobile_bus_lane_per_hour,0.2681,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-10,off_peak,violations_mobile_bus_stop_per_hour,1.4275,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-10,off_peak,violations_mobile_double_parked_per_hour,0.0507,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-11,peak,bus_lane_violations_per_hour,0.7417,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
+M2_M4_MADISON_NB,2025-11,peak,violations_mobile_bus_lane_per_hour,0.0917,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
+M2_M4_MADISON_NB,2025-11,peak,violations_mobile_bus_stop_per_hour,0.6417,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
+M2_M4_MADISON_NB,2025-11,peak,violations_mobile_double_parked_per_hour,0.0083,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday peak hours
+M2_M4_MADISON_NB,2025-11,off_peak,bus_lane_violations_per_hour,1.4500,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
+M2_M4_MADISON_NB,2025-11,off_peak,violations_mobile_bus_lane_per_hour,0.2667,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
+M2_M4_MADISON_NB,2025-11,off_peak,violations_mobile_bus_stop_per_hour,1.1167,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
+M2_M4_MADISON_NB,2025-11,off_peak,violations_mobile_double_parked_per_hour,0.0667,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 120 weekday off_peak hours
+M2_M4_MADISON_NB,2025-12,peak,bus_lane_violations_per_hour,0.9058,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_MADISON_NB,2025-12,peak,violations_mobile_bus_lane_per_hour,0.2246,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_MADISON_NB,2025-12,peak,violations_mobile_bus_stop_per_hour,0.6739,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_MADISON_NB,2025-12,peak,violations_mobile_double_parked_per_hour,0.0072,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday peak hours
+M2_M4_MADISON_NB,2025-12,off_peak,bus_lane_violations_per_hour,1.2319,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-12,off_peak,violations_mobile_bus_lane_per_hour,0.2754,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-12,off_peak,violations_mobile_bus_stop_per_hour,0.9420,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours
+M2_M4_MADISON_NB,2025-12,off_peak,violations_mobile_double_parked_per_hour,0.0145,data.ny.gov kh8p-hcbm downloaded 2026-12-21; 138 weekday off_peak hours

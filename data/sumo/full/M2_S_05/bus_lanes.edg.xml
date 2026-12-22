@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+  <edge id="511699185#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="438385431#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="438385431#3"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="438385431#6"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="438385431#9"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="420496529#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="458166892#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="458166892#3"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="195743343#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+</edges>

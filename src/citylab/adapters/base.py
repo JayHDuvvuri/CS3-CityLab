@@ -38,6 +38,12 @@ class SimulatorAdapter(ABC):
     def run(self, scenario: Scenario, params: Mapping[str, float]) -> SimulationResult:
         """Run one simulation and return its result."""
 
+    def apply_curb_change(self, change) -> "SimulatorAdapter":
+        """Return an adapter for the same corridor with ``change`` (a
+        citylab.stress.CurbChange) built in. Backends that support stress
+        testing override this."""
+        raise NotImplementedError(f"{self.name} does not support curb changes")
+
     @staticmethod
     def check_result(result: SimulationResult) -> SimulationResult:
         """Validate a result against the contract; return it unchanged if valid."""

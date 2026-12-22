@@ -121,3 +121,12 @@ def test_invoke_nonzero_exit_raises(tmp_path):
     a = SumoAdapter(spec=synthetic_sumo_spec(tmp_path))
     with pytest.raises(SimulatorError):
         a._invoke(["python3", "-c", "import sys; sys.exit(3)"])
+
+
+def test_sumo_run_dirs_removed_unless_kept(monkeypatch, tmp_path):
+    adapter = _mocked_sumo(monkeypatch, tmp_path)
+    adapter.run(SCENARIO, SUMO_PARAMS)
+    assert not list(tmp_path.glob("citylab_sumo_*"))
+    adapter.keep_run_dirs = True
+    adapter.run(SCENARIO, SUMO_PARAMS)
+    assert len(list(tmp_path.glob("citylab_sumo_*"))) == 1

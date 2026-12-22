@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21 05:37:48.729946 by Eclipse SUMO tlsCoordinator.py v1.29.0
+<configuration>
+    <net-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_N_06/corridor.net.xml"/>
+    <output-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_N_06/tls_offsets.add.xml"/>
+    <route-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_N_06/progression.rou.xml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="cluster_2541754747_42428873" programID="0" offset="2.85"/>
+    <tlLogic id="cluster_42428876_561035346" programID="0" offset="5.84"/>
+    <tlLogic id="cluster_42428892_561035349" programID="0" offset="14.92"/>
+    <tlLogic id="cluster_6198320765_7732654932" programID="0" offset="0.00"/>
+    <tlLogic id="cluster_7732653969_7732653970" programID="0" offset="8.77"/>
+</additional>

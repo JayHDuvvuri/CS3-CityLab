@@ -8,7 +8,8 @@ coverage). For every corridor edge where DOT coverage is at least
 - DOT "Bus Lane" with lane_width "Double": lanes 0 and 1 become bus-only.
 - DOT "Bus Lane" with lane_width "Single": lane 0 becomes bus-only.
 - DOT "Shared Lane": DOT does not define this type. With
-  ``--shared-lane-access bus`` (default) lane 0 becomes bus-only; with
+  ``--shared-lane-access bus`` (default) lane 0 (and lane 1 if "Double")
+  becomes bus-only; with
   ``general`` the edge is left unchanged. This is a modelling assumption
   (see docs/sumo_network_build.md).
 
@@ -71,7 +72,7 @@ def main(argv=None) -> int:
         elif kind.startswith("Shared Lane"):
             if args.shared_lane_access == "general":
                 continue
-            n_bus = 1
+            n_bus = 2 if widths.get(kind) == "Double" else 1
         else:
             continue
         n_bus = min(n_bus, n_lanes - 1)  # always leave at least one general lane

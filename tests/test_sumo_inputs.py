@@ -244,3 +244,93 @@ def test_background_traffic_flow(tmp_path):
 def test_no_background_without_input(tmp_path):
     run_dir, _ = _write(tmp_path, _scenario(), {"bus_dwell_s": 20.0, "background_scale": 2.0})
     assert [f.get("id") for f in ET.parse(run_dir / ROUTES_FILE).getroot().findall("flow")] == ["bus_flow"]
+
+
+def test_blockage_duration_mix(tmp_path):
+    run_dir, _ = _write(
+        tmp_path, _scenario(bus_lane_violations_per_hour=36.0), {"bus_dwell_s": 20.0},
+        blockage_durations=((300.0, 0.25), (900.0, 0.75)),
+    )
+    flows = ET.parse(run_dir / ADDITIONAL_FILE).getroot().findall("flow")
+    assert len(flows) == 4  # 2 sites x 2 classes
+    first_site = [f for f in flows if f.get("id").startswith("blocker_0_")]
+    assert [f.find("stop").get("duration") for f in first_site] == ["300", "900"]
+    assert [f.get("probability") for f in first_site] == ["0.00125", "0.00375"]  # 18/h x 0.25, x 0.75
+
+
+def test_duration_param_overrides_mix(tmp_path):
+    run_dir, _ = _write(tmp_path, _scenario(bus_lane_violations_per_hour=36.0), PARAMS,
+                        blockage_durations=((300.0, 1.0),))
+    assert {f.find("stop").get("duration") for f in ET.parse(run_dir / ADDITIONAL_FILE).getroot().findall("flow")} == {"45"}
+
+
+def test_duration_mix_validation(tmp_path):
+    with pytest.raises(SumoSpecError, match="blockage_durations"):
+        synthetic_sumo_spec(tmp_path, blockage_durations=((300.0, 0.5),))
+
+
+def test_cross_street_flows_and_extra_additional(tmp_path):
+    extra = tmp_path / "tls_offsets.add.xml"
+    extra.write_text("<additional/>")
+    run_dir, cfg = _write(
+        tmp_path, _scenario(cross_street_veh_per_hour=200.0), {"bus_dwell_s": 20.0, "background_scale": 0.5},
+        cross_routes=(("c1", "c2"),), additional_files=(extra,),
+    )
+    root = ET.parse(run_dir / ROUTES_FILE).getroot()
+    cross = [f for f in root.findall("flow") if f.get("id") == "cross_0"]
+    assert cross and cross[0].get("vehsPerHour") == "100"
+    assert root.find("route[@id='cross_route_0']").get("edges") == "c1 c2"
+    assert ET.parse(cfg).getroot().find("input/additional-files").get("value").endswith(str(extra.resolve()))
+
+
+def test_dwell_index_scales_dwell(tmp_path):
+    spec = synthetic_sumo_spec(tmp_path)
+    assert resolve_dwell(spec, _scenario(dwell_index=1.2), {"bus_dwell_s": 50.0}) == pytest.approx(60.0)
+    with pytest.raises(SumoSpecError, match="dwell_index"):
+        resolve_dwell(spec, _scenario(dwell_index=0.0), {"bus_dwell_s": 50.0})
+
+
+def test_loading_sites_flows(tmp_path):
+    from citylab.adapters.sumo_inputs import LOADING_VTYPE, BlockageSite
+
+    run_dir, _ = _write(
+        tmp_path, _scenario(loading_events_per_hour=7.2, loading_duration_s=900.0), {"bus_dwell_s": 20.0},
+        loading_sites=(BlockageSite("e2_0", 150.0),),
+    )
+    root = ET.parse(run_dir / ADDITIONAL_FILE).getroot()
+    flows = [f for f in root.findall("flow") if f.get("type") == LOADING_VTYPE]
+    assert len(flows) == 1 and flows[0].get("probability") == "0.002"
+    assert flows[0].find("stop").get("duration") == "900"
+
+
+def test_loading_rate_needs_sites(tmp_path):
+    with pytest.raises(SumoSpecError, match="loading_sites"):
+        _write(tmp_path, _scenario(loading_events_per_hour=5.0), {"bus_dwell_s": 20.0})
+
+
+def test_explicit_events_common_random_numbers(tmp_path):
+    from citylab.adapters.sumo_inputs import BlockageSite
+
+    kw = dict(explicit_events=True, loading_sites=(BlockageSite("e2_0", 150.0),),
+              blockage_durations=((300.0, 0.5), (900.0, 0.5)))
+
+    def blockers(load, seed=3, sub="a"):
+        d = tmp_path / f"{sub}{load}{seed}"
+        d.mkdir()
+        spec = synthetic_sumo_spec(tmp_path, **kw)
+        write_inputs(spec, Scenario("SYN", "x", {"bus_lane_violations_per_hour": 20.0, "loading_events_per_hour": load}, seed),
+                     {"bus_dwell_s": 20.0}, d)
+        root = ET.parse(d / ADDITIONAL_FILE).getroot()
+        vs = root.findall("vehicle")
+        assert root.findall("flow") == []
+        departs = [float(v.get("depart")) for v in vs]
+        assert departs == sorted(departs)
+        return ([(v.get("depart"), v.get("route"), v.find("stop").get("duration")) for v in vs if v.get("type") == "bus_lane_blocker"],
+                sum(1 for v in vs if v.get("type") == "loading_vehicle"))
+
+    b0, n0 = blockers(0.0)
+    b8, n8 = blockers(8.0)
+    assert b0 == b8 and b0  # same obstruction events whatever the loading rate
+    assert n0 == 0 and n8 > 0
+    b_other, _ = blockers(0.0, seed=4, sub="b")
+    assert b_other != b0

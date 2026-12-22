@@ -1,0 +1,85 @@
+{
+ "net_file": "corridor.net.xml",
+ "bus_route_edges": [
+  "195743150#0",
+  "1363282650#0"
+ ],
+ "bus_stops": [
+  {
+   "id": "401450",
+   "lane": "195743150#0_0",
+   "start_pos": 0.0,
+   "end_pos": 20.0
+  },
+  {
+   "id": "404148",
+   "lane": "1363282650#0_0",
+   "start_pos": 21.83,
+   "end_pos": 41.83
+  }
+ ],
+ "bus_services": [
+  {
+   "id": "M4_0",
+   "stop_ids": [
+    "401450",
+    "404148"
+   ],
+   "share": 1
+  }
+ ],
+ "blockage_sites": [
+  {
+   "lane": "1363282650#0_0",
+   "pos": 14.33,
+   "weight": 311.0
+  }
+ ],
+ "blockage_durations": [
+  {
+   "duration_s": 486.0,
+   "share": 0.2
+  },
+  {
+   "duration_s": 823.0,
+   "share": 0.2
+  },
+  {
+   "duration_s": 2020.0,
+   "share": 0.2
+  },
+  {
+   "duration_s": 5273.0,
+   "share": 0.2
+  },
+  {
+   "duration_s": 5400.0,
+   "share": 0.2
+  }
+ ],
+ "cross_routes": [
+  [
+   "-1363282651#2",
+   "-5670226#1"
+  ],
+  [
+   "5670226#0",
+   "1363282651#0"
+  ],
+  [
+   "944999162#3",
+   "1363282649#0"
+  ],
+  [
+   "944999162#0",
+   "944999162#3"
+  ]
+ ],
+ "additional_files": [
+  "tls_offsets.add.xml"
+ ],
+ "bus_headway_s": 300.0,
+ "begin_s": 0.0,
+ "end_s": 3600.0,
+ "drain_s": 1800.0
+}

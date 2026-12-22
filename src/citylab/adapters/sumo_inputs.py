@@ -19,16 +19,29 @@ Per run, three files are written:
 from __future__ import annotations
 
 import json
+import random
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Mapping
 
-from citylab.scenario import BACKGROUND_INPUT, DWELL_INPUT, HEADWAY_INPUT, OBSTRUCTION_INPUT, Scenario
+from citylab.scenario import (
+    BACKGROUND_INPUT,
+    CROSS_STREET_INPUT,
+    DWELL_INDEX_INPUT,
+    DWELL_INPUT,
+    HEADWAY_INPUT,
+    LOADING_DURATION_INPUT,
+    LOADING_RATE_INPUT,
+    OBSTRUCTION_INPUT,
+    Scenario,
+)
 
 BUS_VTYPE = "bus"
 BLOCKER_VTYPE = "bus_lane_blocker"
 BACKGROUND_VTYPE = "background"
+LOADING_VTYPE = "loading_vehicle"
+DEFAULT_LOADING_DURATION_S = 600.0
 
 # Fitted parameters the SUMO adapter understands. Anything else is rejected
 # so a typo in a calibration grid cannot be silently ignored.
@@ -118,6 +131,23 @@ class SumoCorridorSpec:
     """Stopping patterns. Empty means one service stopping at every bus stop."""
     background_route_edges: tuple[str, ...] = ()
     """Path for generated general traffic. Empty means ``bus_route_edges``."""
+    cross_routes: tuple[tuple[str, ...], ...] = ()
+    """Cross-street through paths (edge lists); each gets the cross-street volume."""
+    additional_files: tuple[Path, ...] = ()
+    """Extra SUMO additional files, e.g. coordinated signal offsets."""
+    explicit_events: bool = False
+    """Generate obstruction and loading vehicles as explicit departures drawn
+    by CityLab (Poisson arrivals, separate random streams seeded from the
+    scenario seed) instead of SUMO probability flows. Runs that differ only
+    in the loading rate then share the same obstruction events (common
+    random numbers), which stress tests need."""
+    loading_sites: tuple[BlockageSite, ...] = ()
+    """Sites of a proposed curb or loading change (see citylab.stress). Used by
+    the ``loading_events_per_hour`` input; empty means no proposal."""
+    blockage_durations: tuple[tuple[float, float], ...] = ()
+    """Observed blockage duration classes as (duration_s, share). Used when the
+    ``blockage_duration_s`` parameter is not given; each site gets one
+    obstruction flow per class."""
     extra: Mapping[str, object] = field(default_factory=dict)
 
     def services(self) -> tuple[BusService, ...]:
@@ -144,6 +174,14 @@ class SumoCorridorSpec:
                 raise SumoSpecError(f"blockage site on {site.lane!r}: pos must be >= 0")
             if not site.weight > 0:
                 raise SumoSpecError(f"blockage site on {site.lane!r}: weight must be > 0")
+        for site in self.loading_sites:
+            split_lane_id(site.lane)
+            if site.pos < 0 or not site.weight > 0:
+                raise SumoSpecError(f"loading site on {site.lane!r}: need pos >= 0 and weight > 0")
+        if self.blockage_durations:
+            total = sum(sh for _, sh in self.blockage_durations)
+            if any(d <= 0 or sh <= 0 for d, sh in self.blockage_durations) or abs(total - 1.0) > 1e-6:
+                raise SumoSpecError("blockage_durations need positive durations and shares summing to 1")
         stop_ids = {s.id for s in self.bus_stops}
         if self.bus_services:
             total = sum(sv.share for sv in self.bus_services)
@@ -187,18 +225,29 @@ class SumoCorridorSpec:
                     for sv in raw.get("bus_services", [])
                 ),
                 background_route_edges=tuple(raw.get("background_route_edges", [])),
+                cross_routes=tuple(tuple(r) for r in raw.get("cross_routes", [])),
+                additional_files=tuple(resolve(p) for p in raw.get("additional_files", [])),
+                loading_sites=tuple(BlockageSite(**x) for x in raw.get("loading_sites", [])),
+                explicit_events=bool(raw.get("explicit_events", False)),
+                blockage_durations=tuple(
+                    (float(c["duration_s"]), float(c["share"])) for c in raw.get("blockage_durations", [])
+                ),
             )
         except (KeyError, TypeError) as exc:
             raise SumoSpecError(f"{path}: invalid SUMO corridor spec: {exc}") from exc
 
 
 def resolve_dwell(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping[str, float]) -> float:
-    """Dwell time: scenario input, else fitted parameter, else corridor default."""
+    """Dwell time: scenario input, else fitted parameter, else corridor default,
+    times the ``dwell_index`` input (default 1)."""
+    index = float(scenario.inputs.get(DWELL_INDEX_INPUT, 1.0))
+    if index <= 0:
+        raise SumoSpecError(f"{DWELL_INDEX_INPUT} must be positive, got {index}")
     for value in (scenario.inputs.get(DWELL_INPUT), params.get(PARAM_DWELL), spec.default_dwell_s):
         if value is not None:
             if value < 0:
                 raise SumoSpecError(f"dwell time must be >= 0, got {value}")
-            return float(value)
+            return float(value) * index
     raise SumoSpecError(
         f"no dwell time: set scenario input {DWELL_INPUT!r}, parameter {PARAM_DWELL!r}, or default_dwell_s"
     )
@@ -239,11 +288,22 @@ def write_bus_routes(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping
         for sid in sorted(sv.stop_ids, key=order.__getitem__):
             ET.SubElement(flow, "stop", busStop=sid, duration=_fmt(dwell))
 
-    volume = float(scenario.inputs.get(BACKGROUND_INPUT, 0.0)) * float(params.get(PARAM_BACKGROUND_SCALE, 1.0))
-    if volume < 0:
-        raise SumoSpecError(f"background volume must be >= 0, got {volume}")
-    if volume > 0:
+    scale = float(params.get(PARAM_BACKGROUND_SCALE, 1.0))
+    volume = float(scenario.inputs.get(BACKGROUND_INPUT, 0.0)) * scale
+    cross = float(scenario.inputs.get(CROSS_STREET_INPUT, 0.0)) * scale
+    if volume < 0 or cross < 0:
+        raise SumoSpecError(f"background volumes must be >= 0, got {volume}, {cross}")
+    if (volume > 0) or (cross > 0 and spec.cross_routes):
         ET.SubElement(root, "vType", id=BACKGROUND_VTYPE, vClass="passenger")
+    if cross > 0:
+        for i, edges in enumerate(spec.cross_routes):
+            ET.SubElement(root, "route", id=f"cross_route_{i}", edges=" ".join(edges))
+            ET.SubElement(
+                root, "flow", id=f"cross_{i}", type=BACKGROUND_VTYPE, route=f"cross_route_{i}",
+                begin=_fmt(spec.begin_s), end=_fmt(spec.end_s), vehsPerHour=_fmt(cross),
+                departLane="best", departSpeed="max",
+            )
+    if volume > 0:
         edges = spec.background_route_edges or spec.bus_route_edges
         ET.SubElement(root, "route", id="background_route", edges=" ".join(edges))
         ET.SubElement(
@@ -275,11 +335,16 @@ def write_additional(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping
     if rate > 0:
         if not spec.blockage_sites:
             raise SumoSpecError("obstruction rate > 0 but the corridor spec has no blockage_sites")
-        if PARAM_BLOCKAGE_DURATION not in params:
-            raise SumoSpecError(f"obstruction rate > 0 needs parameter {PARAM_BLOCKAGE_DURATION!r}")
-        duration = params[PARAM_BLOCKAGE_DURATION]
-        if duration <= 0:
-            raise SumoSpecError(f"{PARAM_BLOCKAGE_DURATION} must be positive, got {duration}")
+        if PARAM_BLOCKAGE_DURATION in params:
+            classes = ((float(params[PARAM_BLOCKAGE_DURATION]), 1.0),)
+        elif spec.blockage_durations:
+            classes = spec.blockage_durations
+        else:
+            raise SumoSpecError(
+                f"obstruction rate > 0 needs parameter {PARAM_BLOCKAGE_DURATION!r} or spec blockage_durations"
+            )
+        if any(d <= 0 for d, _ in classes):
+            raise SumoSpecError(f"{PARAM_BLOCKAGE_DURATION} must be positive, got {classes}")
         total_w = sum(site.weight for site in spec.blockage_sites)
         probs = [rate * site.weight / total_w / 3600.0 for site in spec.blockage_sites]
         if max(probs) > 1:
@@ -288,20 +353,106 @@ def write_additional(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping
             root, "vType", id=BLOCKER_VTYPE, vClass=spec.blocker_vclass,
             length=_fmt(spec.blocker_length_m),
         )
+        if spec.explicit_events:
+            _explicit_vehicles(root, spec, BLOCKER_VTYPE, "blocker", spec.blockage_sites, rate, classes,
+                               random.Random(f"{scenario.seed}-obstruction"))
+            _write_loading(spec, scenario, root)
+            _sort_vehicles(root)
+            return _write(root, path)
         for i, (site, prob) in enumerate(zip(spec.blockage_sites, probs)):
             edge, lane_idx = split_lane_id(site.lane)
             front = site.pos + spec.blocker_length_m
             ET.SubElement(root, "route", id=f"blocker_route_{i}", edges=edge)
-            flow = ET.SubElement(
-                root, "flow", id=f"blocker_{i}", type=BLOCKER_VTYPE, route=f"blocker_route_{i}",
-                begin=_fmt(spec.begin_s), end=_fmt(spec.end_s), probability=_fmt(prob),
-                departLane=str(lane_idx), departPos=_fmt(front), departSpeed="0",
-            )
-            ET.SubElement(
-                flow, "stop", lane=site.lane, startPos=_fmt(site.pos), endPos=_fmt(front),
-                duration=_fmt(duration), parking="false",
-            )
+            for j, (duration, share) in enumerate(classes):
+                flow = ET.SubElement(
+                    root, "flow", id=f"blocker_{i}" if len(classes) == 1 else f"blocker_{i}_{j}",
+                    type=BLOCKER_VTYPE, route=f"blocker_route_{i}",
+                    begin=_fmt(spec.begin_s), end=_fmt(spec.end_s), probability=_fmt(prob * share),
+                    departLane=str(lane_idx), departPos=_fmt(front), departSpeed="0",
+                )
+                ET.SubElement(
+                    flow, "stop", lane=site.lane, startPos=_fmt(site.pos), endPos=_fmt(front),
+                    duration=_fmt(duration), parking="false",
+                )
+    _write_loading(spec, scenario, root)
+    _sort_vehicles(root)
     return _write(root, path)
+
+
+def _sort_vehicles(root: ET.Element) -> None:
+    """Put explicit vehicles after all other elements, in departure order."""
+    vehicles = root.findall("vehicle")
+    for v in vehicles:
+        root.remove(v)
+    for v in sorted(vehicles, key=lambda v: float(v.get("depart"))):
+        root.append(v)
+
+
+def _poisson_times(rng: random.Random, rate_per_h: float, begin: float, end: float) -> list[float]:
+    out, t = [], begin
+    if rate_per_h <= 0:
+        return out
+    while True:
+        t += rng.expovariate(rate_per_h / 3600.0)
+        if t >= end:
+            return out
+        out.append(round(t, 1))
+
+
+def _explicit_vehicles(root: ET.Element, spec: SumoCorridorSpec, vtype: str, prefix: str, sites, rate: float,
+                       classes, rng: random.Random) -> None:
+    """Standing vehicles at ``sites`` as explicit departures, sorted by time."""
+    total_w = sum(site.weight for site in sites)
+    vehicles = []
+    for i, site in enumerate(sites):
+        edge, lane_idx = split_lane_id(site.lane)
+        ET.SubElement(root, "route", id=f"{prefix}_route_{i}", edges=edge)
+        for j, (duration, share) in enumerate(classes):
+            for t in _poisson_times(rng, rate * site.weight / total_w * share, spec.begin_s, spec.end_s):
+                vehicles.append((t, i, j, site, lane_idx, duration))
+    vehicles.sort(key=lambda v: (v[0], v[1], v[2]))
+    for k, (t, i, j, site, lane_idx, duration) in enumerate(vehicles):
+        front = site.pos + spec.blocker_length_m
+        veh = ET.SubElement(root, "vehicle", id=f"{prefix}_{k}", type=vtype, route=f"{prefix}_route_{i}",
+                            depart=_fmt(t), departLane=str(lane_idx), departPos=_fmt(front), departSpeed="0")
+        ET.SubElement(veh, "stop", lane=site.lane, startPos=_fmt(site.pos), endPos=_fmt(front),
+                      duration=_fmt(duration), parking="false")
+
+
+def _write_loading(spec: SumoCorridorSpec, scenario: Scenario, root: ET.Element) -> None:
+    """Vehicles using a proposed curb or loading site: same mechanics as
+    obstructions (stand in the lane for the loading duration), separate
+    vType so they can be told apart in outputs."""
+    rate = float(scenario.inputs.get(LOADING_RATE_INPUT, 0.0))
+    if rate < 0:
+        raise SumoSpecError(f"{LOADING_RATE_INPUT} must be >= 0, got {rate}")
+    if rate == 0:
+        return
+    if not spec.loading_sites:
+        raise SumoSpecError(f"{LOADING_RATE_INPUT} > 0 but the spec has no loading_sites")
+    duration = float(scenario.inputs.get(LOADING_DURATION_INPUT, DEFAULT_LOADING_DURATION_S))
+    if duration <= 0:
+        raise SumoSpecError(f"{LOADING_DURATION_INPUT} must be positive, got {duration}")
+    total_w = sum(site.weight for site in spec.loading_sites)
+    ET.SubElement(root, "vType", id=LOADING_VTYPE, vClass=spec.blocker_vclass, length=_fmt(spec.blocker_length_m))
+    if spec.explicit_events:
+        _explicit_vehicles(root, spec, LOADING_VTYPE, "loading", spec.loading_sites, rate, ((duration, 1.0),),
+                           random.Random(f"{scenario.seed}-loading"))
+        return
+    for i, site in enumerate(spec.loading_sites):
+        prob = rate * site.weight / total_w / 3600.0
+        if prob > 1:
+            raise SumoSpecError(f"loading rate {rate}/h is too high")
+        edge, lane_idx = split_lane_id(site.lane)
+        front = site.pos + spec.blocker_length_m
+        ET.SubElement(root, "route", id=f"loading_route_{i}", edges=edge)
+        flow = ET.SubElement(
+            root, "flow", id=f"loading_{i}", type=LOADING_VTYPE, route=f"loading_route_{i}",
+            begin=_fmt(spec.begin_s), end=_fmt(spec.end_s), probability=_fmt(prob),
+            departLane=str(lane_idx), departPos=_fmt(front), departSpeed="0",
+        )
+        ET.SubElement(flow, "stop", lane=site.lane, startPos=_fmt(site.pos), endPos=_fmt(front),
+                      duration=_fmt(duration), parking="false")
 
 
 def write_config(spec: SumoCorridorSpec, routes: Path, additional: Path, tripinfo: Path, path: Path) -> Path:
@@ -310,7 +461,8 @@ def write_config(spec: SumoCorridorSpec, routes: Path, additional: Path, tripinf
     ET.SubElement(inp, "net-file", value=str(Path(spec.net_file).resolve()))
     route_files = [str(routes)] + [str(Path(p).resolve()) for p in spec.background_route_files]
     ET.SubElement(inp, "route-files", value=",".join(route_files))
-    ET.SubElement(inp, "additional-files", value=str(additional))
+    ET.SubElement(inp, "additional-files",
+                  value=",".join([str(additional)] + [str(Path(p).resolve()) for p in spec.additional_files]))
     t = ET.SubElement(root, "time")
     ET.SubElement(t, "begin", value=_fmt(spec.begin_s))
     ET.SubElement(t, "end", value=_fmt(spec.end_s + spec.drain_s))

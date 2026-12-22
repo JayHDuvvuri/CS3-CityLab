@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+  <edge id="1529544426#0"><lane index="0" allow="bus"/></edge>
+  <edge id="1530262945#0"><lane index="0" allow="bus"/></edge>
+  <edge id="195743339#0"><lane index="0" allow="bus"/></edge>
+  <edge id="1530567894#0"><lane index="0" allow="bus"/></edge>
+  <edge id="1530526470#0"><lane index="0" allow="bus"/></edge>
+  <edge id="195743335#0"><lane index="0" allow="bus"/></edge>
+  <edge id="195743342#0"><lane index="0" allow="bus"/></edge>
+  <edge id="1533402211#0"><lane index="0" allow="bus"/></edge>
+  <edge id="1532515755#0"><lane index="0" allow="bus"/></edge>
+  <edge id="1532515756#0"><lane index="0" allow="bus"/></edge>
+  <edge id="1532178066#0"><lane index="0" allow="bus"/></edge>
+  <edge id="1174928402#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="198924778#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="962626218#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="1150705656#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="422298615#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="195743336#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="195743336#3"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="195743336#6"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="988984235#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="458180197#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="458180191#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="458180191#3"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="1352944235#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="458180190#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="384178816#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="384178816#3"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="511699175#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="458180183#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="438397345#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="464515891#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="511699184#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+  <edge id="511699185#0"><lane index="0" allow="bus"/><lane index="1" allow="bus"/></edge>
+</edges>

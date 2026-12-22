@@ -140,8 +140,12 @@ def on_segment(row: Mapping[str, str], segment: SegmentDef) -> bool:
     lat = row.get("bus_stop_latitude") or ""
     if not name.startswith(segment.violation_stop_prefix) or not lat:
         return False
-    # previous stop strictly north of the last timepoint and at or south of the first
-    return segment.last_stop_lat < float(lat) <= segment.first_stop_lat
+    # previous stop at or after the first timepoint and strictly before the last,
+    # in travel direction (works for either direction of travel)
+    lat_f = float(lat)
+    if segment.first_stop_lat >= segment.last_stop_lat:  # southbound
+        return segment.last_stop_lat < lat_f <= segment.first_stop_lat
+    return segment.first_stop_lat <= lat_f < segment.last_stop_lat
 
 
 def count_violations(

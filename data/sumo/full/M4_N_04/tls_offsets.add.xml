@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21 05:37:45.452995 by Eclipse SUMO tlsCoordinator.py v1.29.0
+<configuration>
+    <net-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_N_04/corridor.net.xml"/>
+    <output-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_N_04/tls_offsets.add.xml"/>
+    <route-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M4_N_04/progression.rou.xml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="4016646214" programID="0" offset="0.00"/>
+    <tlLogic id="42435359" programID="0" offset="24.89"/>
+    <tlLogic id="42435736" programID="0" offset="-43.98"/>
+    <tlLogic id="42442569" programID="0" offset="6.98"/>
+    <tlLogic id="cluster_12534082093_12534082095_5838916777" programID="0" offset="12.43"/>
+    <tlLogic id="cluster_1504153604_1506591536" programID="0" offset="129.65"/>
+    <tlLogic id="cluster_1506445762_470209120" programID="0" offset="96.07"/>
+    <tlLogic id="cluster_1506445808_42428790" programID="0" offset="80.57"/>
+    <tlLogic id="cluster_1506591534_1506599378" programID="0" offset="135.38"/>
+    <tlLogic id="cluster_2141026499_42433743" programID="0" offset="-10.04"/>
+    <tlLogic id="cluster_3099327964_42426374" programID="0" offset="-21.06"/>
+    <tlLogic id="cluster_42421857_561035342" programID="0" offset="145.30"/>
+    <tlLogic id="cluster_42428799_561035333" programID="0" offset="83.64"/>
+    <tlLogic id="cluster_42428807_561035334" programID="0" offset="86.71"/>
+    <tlLogic id="cluster_42428814_561035335" programID="0" offset="89.82"/>
+    <tlLogic id="cluster_42428833_627905367" programID="0" offset="92.94"/>
+    <tlLogic id="cluster_42428844_561035338" programID="0" offset="132.74"/>
+    <tlLogic id="cluster_6223571521_6223571522" programID="0" offset="122.75"/>
+    <tlLogic id="cluster_6223571523_6223571524" programID="0" offset="113.69"/>
+</additional>

@@ -1,0 +1,34 @@
+  [calibration] candidate 117/2352, 210 unique runs, 28 s
+  [calibration] candidate 234/2352, 355 unique runs, 50 s
+  [calibration] candidate 351/2352, 500 unique runs, 73 s
+  [calibration] candidate 468/2352, 540 unique runs, 79 s
+  [calibration] candidate 585/2352, 540 unique runs, 79 s
+  [calibration] candidate 702/2352, 580 unique runs, 84 s
+  [calibration] candidate 819/2352, 600 unique runs, 88 s
+  [calibration] candidate 936/2352, 600 unique runs, 88 s
+  [calibration] candidate 1053/2352, 660 unique runs, 97 s
+  [calibration] candidate 1170/2352, 660 unique runs, 97 s
+  [calibration] candidate 1287/2352, 660 unique runs, 97 s
+  [calibration] candidate 1404/2352, 720 unique runs, 106 s
+  [calibration] candidate 1521/2352, 720 unique runs, 106 s
+  [calibration] candidate 1638/2352, 720 unique runs, 106 s
+  [calibration] candidate 1755/2352, 780 unique runs, 116 s
+  [calibration] candidate 1872/2352, 780 unique runs, 116 s
+  [calibration] candidate 1989/2352, 780 unique runs, 116 s
+  [calibration] candidate 2106/2352, 840 unique runs, 125 s
+  [calibration] candidate 2223/2352, 840 unique runs, 125 s
+  [calibration] candidate 2340/2352, 840 unique runs, 125 s
+  [calibration] candidate 2352/2352, 840 unique runs, 125 s
+Corridor: M2_S_05 (M2 S: 5 AV/W 42 ST to 5 AV/W 23 ST)
+Adapter: sumo
+Data sources: camera_start: data.ny.gov ki2b-sg5y implementation_date for M2 and M4, and first M2/M4 records in kh8p-hcbm (checked 2026-12-21); the announced warning start (2025-04-28, https://www.mta.info/press-release/mta-announces-automated-camera-enforcement-expanding-two-manhattan-bus-routes) is not what the data shows, see docs/corridor_candidates.md. enforcement_start: https://www.mta.info/press-release/automated-camera-enforcement-fines-begin-july-18-two-manhattan-bus-routes (read via the Internet Archive). Corridor chosen in docs/decisions.md., data.ny.gov 58t6-89vi downloaded 2026-12-21, data.ny.gov kufs-yh3x downloaded 2026-12-21
+Calibrated params: {'bus_dwell_s@peak': 60.0, 'bus_dwell_s@off_peak': 60.0, 'background_scale': 0.6}  (pre RMSE 0.367 mph)
+Pre-period obstruction: option fit_pre, fitted {'off_peak': 4.0, 'peak': 0.0}
+WARNING: 3 candidates are within the tie tolerance of the best fit; the pre-period data does not pin down a unique parameter set (see near_best in the results file).
+
+period      obs chg mph  pred chg mph  error mph   obs %  pred %  err pp
+off_peak          0.047         0.520      0.473    0.68    7.71    7.03
+peak              0.046        -0.004     -0.050    0.63   -0.05   -0.68
+all               0.047         0.258      0.211    0.66    3.65    2.99
+
+Wrote results/full/M2_S_05.json

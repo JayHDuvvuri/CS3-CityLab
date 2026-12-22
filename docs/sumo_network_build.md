@@ -59,10 +59,36 @@ when they are not set, so the adapter and tests work without the exports.
 
 Results are added here per corridor as they are run.
 
-### M2/M4 test segment (southbound 5 Av, E 72 St to W 41 St)
+### Current pipeline (both midtown segments)
 
-Rebuild everything with `scripts/sumo/build_m2_m4.sh`. Generated
-`.net.xml` files are not committed; the patch, check reports, and spec are.
+`scripts/sumo/build_segments.py` builds every segment in
+`config/segments_m2_m4.json` (southbound 5 Av and northbound Madison Av)
+into `data/sumo/<corridor_id>/`:
+
+1. one OSM extract (40.7400,-73.9900 to 40.7760,-73.9620) and one base
+   network with a 90 s signal cycle, exported to netconvert plain files;
+2. per segment: network check, NYC DOT bus-lane patch, network rebuilt from
+   the plain files with the patch (so lane connections respect bus-only
+   lanes; patching a finished network kept old connections and left
+   general traffic on Madison with no connection), a bus and car
+   connectivity check along the route, a second check, the corridor spec,
+   and signal offsets coordinated for the bus direction (tlsCoordinator).
+
+Generated `.net.xml` and plain files are not committed; patches, check
+reports, specs, and offsets are.
+
+| segment | corridor edges (route edges) | edge length | signals on route | bus lanes per edge | stops | services | blockage sites | cross routes |
+|---------|------------------:|------------:|-----------------:|--------------------|------:|---------:|---------------:|-------------:|
+| M2_M4_5AV_SB | 34 (33) | 2113 m | 31 | 1 on 13 edges, 2 on 21 | 18 | 4 | 35 | 23 |
+| M2_M4_MADISON_NB | 38 (37) | 1982 m | 30 | 2 on 20, 1 on 3, none on 15 (DOT has no bus lane from 28 to 42 St) | 16 | 3 | 32 | 33 |
+
+Full routes: see "Full-route segments" below.
+
+### History: first build of the 5 Av segment
+
+The sections below describe the first single-segment build (since replaced
+by the pipeline above; the old script `build_m2_m4.sh` and
+`data/sumo/m2_m4/` were removed).
 
 **Segment and why.** Southbound 5 Av from the MTA timepoint at E 72 St
 (stop 400124) to the timepoint at W 41 St (400518). M2 and M4 both run it
@@ -95,15 +121,24 @@ downloaded 2026-12-21T06:48Z) records on southbound 5 Av:
 | 82 St to 61 St   | Curbside Shared Lane   | Single | 7 AM to 7 PM, Mon to Fri |
 
 The patch (`scripts/sumo/patch_bus_lanes.py`, output
-`data/sumo/m2_m4/bus_lanes.edg.xml`) is applied with
+`bus_lanes.edg.xml`) is applied with
 `netconvert --sumo-net-file base --edge-files patch`. It sets lanes 0 and 1
 to `allow="bus"` on the 21 corridor edges DOT marks as a double bus lane,
 and lane 0 on the 13 edges DOT marks as a shared lane. Lane 0 is the curb
 lane: both MTA timepoint stops lie on the right side of travel
 (`check_patched.json`, `stops`).
 
-Assumption: DOT does not define "Shared Lane". It is modeled as bus-only
-because all CityLab periods (weekdays 7 AM to 7 PM) fall inside its hours.
+Assumption: DOT does not define "Shared Lane". Neither the dataset's data
+dictionary (Data_Dictionary_BusLanes_LocalStreets.xlsx, which defines only
+the position types Curbside, Offset, Median, Center Running) nor NYC DOT's
+bus lane pages (checked 2026-12-21) give a definition. NYC's bus lane rules
+let general traffic enter any bus lane to turn right at the next street or
+a curb cut within 200 feet
+(https://www.nyc.gov/html/brt/html/about/bus-lanes.shtml), so a "shared"
+curb lane most likely means one that turning traffic also uses. It is
+modeled as bus-only because all CityLab periods (weekdays 7 AM to 7 PM) fall
+inside its hours; right-turn entry within 200 feet is not modeled on any
+bus lane.
 `--shared-lane-access general` leaves those edges unrestricted instead.
 Right-turning general traffic is therefore not modeled using the curb lane.
 
@@ -111,13 +146,14 @@ Right-turning general traffic is therefore not modeled using the curb lane.
 34 corridor edges, one at every cross street. The two exceptions are short
 edges inside a joined junction (`198924778#0` at about 61 St and
 `195743336#6`, 0.2 m, at about 58 St). The list is in
-`data/sumo/m2_m4/check_patched.json` (`corridor_signals`). Signal timings
-are netconvert defaults, not NYC DOT timings.
+`check_patched.json` (`corridor_signals`). In the first build signal
+timings were netconvert defaults; the current pipeline uses a 90 s cycle
+with coordinated offsets (an assumption, see docs/decisions.md).
 
 **Coordinate check.** Network x/y is converted to lat/lon with an affine
 fit on 637 nodes that keep their OSM ids: RMS error 0.10 m, max 0.71 m.
 
-**Corridor spec** (`data/sumo/m2_m4/spec.json`, from
+**Corridor spec** (first build, from
 `scripts/sumo/build_corridor_spec.py`):
 
 - route: 33 edges from the 72 St stop edge to the 41 St stop edge,
@@ -138,7 +174,7 @@ stops, real signal timings, right turns across the bus lane, pedestrians.
 ## End-to-end SUMO check (M2/M4 test segment)
 
 Run on 2026-12-21 with SUMO 1.29.0 (eclipse-sumo pip package) through
-`SumoAdapter` and `data/sumo/m2_m4/spec.json`. Scenario: headway 280 s,
+`SumoAdapter` and the first-build spec. Scenario: headway 280 s,
 dwell 20 s per stop, blockage duration 300 s, seed 1.
 
 **Runs and tripinfo.** SUMO runs in 0.3 to 0.5 s wall time per scenario.
@@ -185,3 +221,35 @@ blockage sites weighted by violation location were then added (see
 docs/decisions.md, section 6). With them, bus speed responds to obstruction
 (pilot at 25 s dwell: 6.45 mph with none, 6.27 at 1.5/h, 6.10 at 6/h).
 Run results: docs/results_ace_m2_m4.md.
+
+## Full-route segments
+
+`scripts/full_routes/build_full_routes.py` (steps `segments`, `network`,
+`data`) builds one model per route and timepoint pair into
+`data/sumo/full/<segment>/`:
+
+- one OSM extract for the bounding box of all GTFS shapes plus about 400 m,
+  one base network (90 s cycle);
+- per segment, the base network cut to the shape's bounding box plus about
+  400 m (`--keep-edges.in-geo-boundary`);
+- the path: GTFS shape points every 100 m snapped to the nearest bus edge
+  within 25 m whose heading agrees within 45 degrees (unnamed edges get an
+  8 m penalty), joined by bus shortest paths; joins longer than 4 times the
+  straight-line distance plus 300 m are skipped as wrong-road snaps (for
+  example the two levels of W 155 St), and more than 3 in a row reject the
+  segment. An earlier version used sumolib's mapTrace and a single
+  end-to-end shortest path; both produced wrong paths in Harlem and were
+  replaced;
+- NYC DOT bus lanes matched by geometry (within 15 m of the centerline,
+  same street axis) and DOT travel direction against the edge heading on the
+  Manhattan grid (avenues at 29 degrees east of north);
+- the same rebuild, connectivity check, stops, services, weighted blockage
+  sites, duration classes, cross routes, and signal offsets as the midtown
+  pipeline;
+- a segment is excluded if its path is outside 0.65 to 1.3 times the MTA
+  road distance.
+
+Results of the build are in `data/sumo/full/build_info.json`. 28 of 30
+segments build; M2_N_06 (145 St to 168 St, path 1.57 x) and M4_N_09
+(168 St to Cabrini Blvd, 1.92 x) are excluded as terminal loops. All built
+segments have every stop within 17.5 m of the path.

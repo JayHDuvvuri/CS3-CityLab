@@ -1,0 +1,970 @@
+{
+ "generated_at": "2026-12-21T10:36:59+00:00",
+ "pre_months": [
+  "2024-08",
+  "2024-09",
+  "2024-10",
+  "2024-11",
+  "2024-12",
+  "2025-01",
+  "2025-02",
+  "2025-03",
+  "2025-04"
+ ],
+ "post_months": [
+  "2025-08",
+  "2025-09",
+  "2025-10",
+  "2025-11",
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03",
+  "2026-04"
+ ],
+ "min_months": 7,
+ "segments": [
+  {
+   "route": "M2",
+   "direction": "N",
+   "from_name": "4 AV/E 10 ST",
+   "to_name": "MADISON AV/E 28 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M2_N_01",
+   "timepoint_pairs": [
+    [
+     "400001",
+     "405380"
+    ],
+    [
+     "405527",
+     "405380"
+    ]
+   ],
+   "from_stop": "405527",
+   "to_stop": "405380",
+   "from_latlon": [
+    40.731354,
+    -73.990292
+   ],
+   "to_latlon": [
+    40.744189,
+    -73.985425
+   ],
+   "road_distance_mi": 1.03
+  },
+  {
+   "route": "M2",
+   "direction": "N",
+   "from_name": "MADISON AV/E 28 ST",
+   "to_name": "MADISON AV/E 58 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M2_N_02",
+   "timepoint_pairs": [
+    [
+     "405380",
+     "400024"
+    ],
+    [
+     "405380",
+     "400363"
+    ]
+   ],
+   "from_stop": "405380",
+   "to_stop": "400024",
+   "from_latlon": [
+    40.744189,
+    -73.985425
+   ],
+   "to_latlon": [
+    40.762701,
+    -73.971959
+   ],
+   "road_distance_mi": 1.463
+  },
+  {
+   "route": "M2",
+   "direction": "N",
+   "from_name": "MADISON AV/E 58 ST",
+   "to_name": "MADISON AV/E 95 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M2_N_03",
+   "timepoint_pairs": [
+    [
+     "400024",
+     "404191"
+    ],
+    [
+     "400363",
+     "404191"
+    ]
+   ],
+   "from_stop": "400024",
+   "to_stop": "404191",
+   "from_latlon": [
+    40.762701,
+    -73.971959
+   ],
+   "to_latlon": [
+    40.786932,
+    -73.954292
+   ],
+   "road_distance_mi": 1.911
+  },
+  {
+   "route": "M2",
+   "direction": "N",
+   "from_name": "MADISON AV/E 95 ST",
+   "to_name": "CENTRAL PARK NORTH/5 AV",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M2_N_04",
+   "timepoint_pairs": [
+    [
+     "404191",
+     "403267"
+    ]
+   ],
+   "from_stop": "404191",
+   "to_stop": "403267",
+   "from_latlon": [
+    40.786932,
+    -73.954292
+   ],
+   "to_latlon": [
+    40.797362,
+    -73.950273
+   ],
+   "road_distance_mi": 0.886
+  },
+  {
+   "route": "M2",
+   "direction": "N",
+   "from_name": "CENTRAL PARK NORTH/5 AV",
+   "to_name": "ADAM C POWELL BLVD/W 145 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M2_N_05",
+   "timepoint_pairs": [
+    [
+     "403267",
+     "400241"
+    ]
+   ],
+   "from_stop": "403267",
+   "to_stop": "400241",
+   "from_latlon": [
+    40.797362,
+    -73.950273
+   ],
+   "to_latlon": [
+    40.821878,
+    -73.938687
+   ],
+   "road_distance_mi": 2.085
+  },
+  {
+   "route": "M2",
+   "direction": "N",
+   "from_name": "ADAM C POWELL BLVD/W 145 ST",
+   "to_name": "W 168 ST/AUDUBON AV",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M2_N_06",
+   "timepoint_pairs": [
+    [
+     "400241",
+     "404876"
+    ],
+    [
+     "400241",
+     "903049"
+    ]
+   ],
+   "from_stop": "400241",
+   "to_stop": "903049",
+   "from_latlon": [
+    40.821878,
+    -73.938687
+   ],
+   "to_latlon": [
+    40.840644,
+    -73.938543
+   ],
+   "road_distance_mi": 1.689
+  },
+  {
+   "route": "M2",
+   "direction": "S",
+   "from_name": "W 168 ST/AUDUBON AV",
+   "to_name": "ADAM C POWELL BLVD/W 145 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M2_S_01",
+   "timepoint_pairs": [
+    [
+     "404876",
+     "400275"
+    ],
+    [
+     "903049",
+     "400275"
+    ]
+   ],
+   "from_stop": "404876",
+   "to_stop": "400275",
+   "from_latlon": [
+    40.840634,
+    -73.938644
+   ],
+   "to_latlon": [
+    40.821387,
+    -73.939471
+   ],
+   "road_distance_mi": 1.865
+  },
+  {
+   "route": "M2",
+   "direction": "S",
+   "from_name": "ADAM C POWELL BLVD/W 145 ST",
+   "to_name": "5 AV/E 109 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M2_S_02",
+   "timepoint_pairs": [
+    [
+     "400275",
+     "400107"
+    ]
+   ],
+   "from_stop": "400275",
+   "to_stop": "400107",
+   "from_latlon": [
+    40.821387,
+    -73.939471
+   ],
+   "to_latlon": [
+    40.796533,
+    -73.94957
+   ],
+   "road_distance_mi": 2.112
+  },
+  {
+   "route": "M2",
+   "direction": "S",
+   "from_name": "5 AV/E 109 ST",
+   "to_name": "5 AV/E 72 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M2_S_03",
+   "timepoint_pairs": [
+    [
+     "400107",
+     "400124"
+    ]
+   ],
+   "from_stop": "400107",
+   "to_stop": "400124",
+   "from_latlon": [
+    40.796533,
+    -73.94957
+   ],
+   "to_latlon": [
+    40.771976,
+    -73.967447
+   ],
+   "road_distance_mi": 1.941
+  },
+  {
+   "route": "M2",
+   "direction": "S",
+   "from_name": "5 AV/E 72 ST",
+   "to_name": "5 AV/W 42 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M2_S_04",
+   "timepoint_pairs": [
+    [
+     "400124",
+     "400135"
+    ],
+    [
+     "400124",
+     "400518"
+    ]
+   ],
+   "from_stop": "400124",
+   "to_stop": "400135",
+   "from_latlon": [
+    40.771976,
+    -73.967447
+   ],
+   "to_latlon": [
+    40.753348,
+    -73.981034
+   ],
+   "road_distance_mi": 1.48
+  },
+  {
+   "route": "M2",
+   "direction": "S",
+   "from_name": "5 AV/W 42 ST",
+   "to_name": "5 AV/W 23 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M2_S_05",
+   "timepoint_pairs": [
+    [
+     "400135",
+     "400329"
+    ],
+    [
+     "400518",
+     "400329"
+    ]
+   ],
+   "from_stop": "400135",
+   "to_stop": "400329",
+   "from_latlon": [
+    40.753348,
+    -73.981034
+   ],
+   "to_latlon": [
+    40.74124,
+    -73.990062
+   ],
+   "road_distance_mi": 0.947
+  },
+  {
+   "route": "M2",
+   "direction": "S",
+   "from_name": "5 AV/W 23 ST",
+   "to_name": "E 8 ST/LAFAYETTE ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M2_S_06",
+   "timepoint_pairs": [
+    [
+     "400329",
+     "403793"
+    ],
+    [
+     "400329",
+     "404010"
+    ]
+   ],
+   "from_stop": "400329",
+   "to_stop": "404010",
+   "from_latlon": [
+    40.74124,
+    -73.990062
+   ],
+   "to_latlon": [
+    40.730069,
+    -73.991279
+   ],
+   "road_distance_mi": 1.01
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "MADISON AV/E 32 ST",
+   "to_name": "MADISON AV/E 57 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_N_01",
+   "timepoint_pairs": [
+    [
+     "400353",
+     "400363"
+    ]
+   ],
+   "from_stop": "400353",
+   "to_stop": "400363",
+   "from_latlon": [
+    40.746763,
+    -73.983626
+   ],
+   "to_latlon": [
+    40.762702,
+    -73.971997
+   ],
+   "road_distance_mi": 1.268
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "MADISON AV/E 57 ST",
+   "to_name": "MADISON AV/E 95 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_N_02",
+   "timepoint_pairs": [
+    [
+     "400363",
+     "404191"
+    ]
+   ],
+   "from_stop": "400363",
+   "to_stop": "404191",
+   "from_latlon": [
+    40.762702,
+    -73.971997
+   ],
+   "to_latlon": [
+    40.786932,
+    -73.954292
+   ],
+   "road_distance_mi": 1.912
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "MADISON AV/E 95 ST",
+   "to_name": "CENTRAL PARK NORTH/5 AV",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_N_03",
+   "timepoint_pairs": [
+    [
+     "404191",
+     "403267"
+    ]
+   ],
+   "from_stop": "404191",
+   "to_stop": "403267",
+   "from_latlon": [
+    40.786932,
+    -73.954292
+   ],
+   "to_latlon": [
+    40.797362,
+    -73.950273
+   ],
+   "road_distance_mi": 0.887
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "CENTRAL PARK NORTH/5 AV",
+   "to_name": "BROADWAY/TIEMANN PL",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_N_04",
+   "timepoint_pairs": [
+    [
+     "403267",
+     "403127"
+    ],
+    [
+     "403267",
+     "405072"
+    ],
+    [
+     "403267",
+     "903346"
+    ]
+   ],
+   "from_stop": "403267",
+   "to_stop": "405072",
+   "from_latlon": [
+    40.797362,
+    -73.950273
+   ],
+   "to_latlon": [
+    40.814899,
+    -73.95853
+   ],
+   "road_distance_mi": 1.877
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "BROADWAY/TIEMANN PL",
+   "to_name": "BROADWAY/W 131 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_N_05",
+   "timepoint_pairs": [
+    [
+     "403127",
+     "404232"
+    ],
+    [
+     "403127",
+     "903229"
+    ],
+    [
+     "405072",
+     "404232"
+    ],
+    [
+     "903346",
+     "903229"
+    ]
+   ],
+   "from_stop": "405072",
+   "to_stop": "404232",
+   "from_latlon": [
+    40.814899,
+    -73.95853
+   ],
+   "to_latlon": [
+    40.817322,
+    -73.956852
+   ],
+   "road_distance_mi": 0.189
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "BROADWAY/W 131 ST",
+   "to_name": "BROADWAY/W 135 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_N_06",
+   "timepoint_pairs": [
+    [
+     "404232",
+     "403462"
+    ],
+    [
+     "404232",
+     "903236"
+    ],
+    [
+     "903229",
+     "903236"
+    ]
+   ],
+   "from_stop": "404232",
+   "to_stop": "403462",
+   "from_latlon": [
+    40.817322,
+    -73.956852
+   ],
+   "to_latlon": [
+    40.820447,
+    -73.954599
+   ],
+   "road_distance_mi": 0.247
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "BROADWAY/W 135 ST",
+   "to_name": "BROADWAY/W 145 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_N_07",
+   "timepoint_pairs": [
+    [
+     "403462",
+     "400613"
+    ],
+    [
+     "903236",
+     "400613"
+    ]
+   ],
+   "from_stop": "403462",
+   "to_stop": "400613",
+   "from_latlon": [
+    40.820447,
+    -73.954599
+   ],
+   "to_latlon": [
+    40.826791,
+    -73.94997
+   ],
+   "road_distance_mi": 0.501
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "BROADWAY/W 145 ST",
+   "to_name": "FORT WASHINGTON AV/W 168 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_N_08",
+   "timepoint_pairs": [
+    [
+     "400613",
+     "404921"
+    ]
+   ],
+   "from_stop": "400613",
+   "to_stop": "404921",
+   "from_latlon": [
+    40.826791,
+    -73.94997
+   ],
+   "to_latlon": [
+    40.842408,
+    -73.94209
+   ],
+   "road_distance_mi": 1.303
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "FORT WASHINGTON AV/W 168 ST",
+   "to_name": "FORT WASHINGTON AV/CABRINI BLVD",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_N_09",
+   "timepoint_pairs": [
+    [
+     "404921",
+     "400636"
+    ],
+    [
+     "404921",
+     "903290"
+    ]
+   ],
+   "from_stop": "404921",
+   "to_stop": "903290",
+   "from_latlon": [
+    40.842408,
+    -73.94209
+   ],
+   "to_latlon": [
+    40.859056,
+    -73.934253
+   ],
+   "road_distance_mi": 1.26
+  },
+  {
+   "route": "M4",
+   "direction": "S",
+   "from_name": "FORT WASHINGTON AV/CABRINI BLVD",
+   "to_name": "FORT WASHINGTON AV/W 168 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_S_01",
+   "timepoint_pairs": [
+    [
+     "400639",
+     "403373"
+    ]
+   ],
+   "from_stop": "400639",
+   "to_stop": "403373",
+   "from_latlon": [
+    40.858763,
+    -73.934434
+   ],
+   "to_latlon": [
+    40.8419,
+    -73.942467
+   ],
+   "road_distance_mi": 1.268
+  },
+  {
+   "route": "M4",
+   "direction": "S",
+   "from_name": "FORT WASHINGTON AV/W 168 ST",
+   "to_name": "BROADWAY/W 145 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_S_02",
+   "timepoint_pairs": [
+    [
+     "403373",
+     "403483"
+    ]
+   ],
+   "from_stop": "403373",
+   "to_stop": "403483",
+   "from_latlon": [
+    40.8419,
+    -73.942467
+   ],
+   "to_latlon": [
+    40.826693,
+    -73.95048
+   ],
+   "road_distance_mi": 1.168
+  },
+  {
+   "route": "M4",
+   "direction": "S",
+   "from_name": "BROADWAY/W 145 ST",
+   "to_name": "BROADWAY/W 135 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_S_03",
+   "timepoint_pairs": [
+    [
+     "403483",
+     "401450"
+    ],
+    [
+     "403483",
+     "803157"
+    ]
+   ],
+   "from_stop": "403483",
+   "to_stop": "401450",
+   "from_latlon": [
+    40.826693,
+    -73.95048
+   ],
+   "to_latlon": [
+    40.820088,
+    -73.955315
+   ],
+   "road_distance_mi": 0.526
+  },
+  {
+   "route": "M4",
+   "direction": "S",
+   "from_name": "BROADWAY/W 135 ST",
+   "to_name": "BROADWAY/W 133 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_S_04",
+   "timepoint_pairs": [
+    [
+     "401450",
+     "404148"
+    ],
+    [
+     "803157",
+     "404148"
+    ],
+    [
+     "803157",
+     "903230"
+    ]
+   ],
+   "from_stop": "401450",
+   "to_stop": "404148",
+   "from_latlon": [
+    40.820088,
+    -73.955315
+   ],
+   "to_latlon": [
+    40.818488,
+    -73.956469
+   ],
+   "road_distance_mi": 0.123
+  },
+  {
+   "route": "M4",
+   "direction": "S",
+   "from_name": "BROADWAY/W 133 ST",
+   "to_name": "CATHEDRAL PKWY/MANHATTAN AV",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_S_05",
+   "timepoint_pairs": [
+    [
+     "404148",
+     "400485"
+    ],
+    [
+     "903230",
+     "400485"
+    ]
+   ],
+   "from_stop": "404148",
+   "to_stop": "400485",
+   "from_latlon": [
+    40.818488,
+    -73.956469
+   ],
+   "to_latlon": [
+    40.801047,
+    -73.959575
+   ],
+   "road_distance_mi": 1.56
+  },
+  {
+   "route": "M4",
+   "direction": "S",
+   "from_name": "CATHEDRAL PKWY/MANHATTAN AV",
+   "to_name": "CENTRAL PARK NORTH/5 AV",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_S_06",
+   "timepoint_pairs": [
+    [
+     "400485",
+     "400292"
+    ]
+   ],
+   "from_stop": "400485",
+   "to_stop": "400292",
+   "from_latlon": [
+    40.801047,
+    -73.959575
+   ],
+   "to_latlon": [
+    40.797099,
+    -73.949858
+   ],
+   "road_distance_mi": 0.609
+  },
+  {
+   "route": "M4",
+   "direction": "S",
+   "from_name": "CENTRAL PARK NORTH/5 AV",
+   "to_name": "5 AV/E 72 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_S_07",
+   "timepoint_pairs": [
+    [
+     "400292",
+     "400124"
+    ]
+   ],
+   "from_stop": "400292",
+   "to_stop": "400124",
+   "from_latlon": [
+    40.797099,
+    -73.949858
+   ],
+   "to_latlon": [
+    40.771976,
+    -73.967447
+   ],
+   "road_distance_mi": 1.985
+  },
+  {
+   "route": "M4",
+   "direction": "S",
+   "from_name": "5 AV/E 72 ST",
+   "to_name": "5 AV/W 41 ST",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_S_08",
+   "timepoint_pairs": [
+    [
+     "400124",
+     "400518"
+    ]
+   ],
+   "from_stop": "400124",
+   "to_stop": "400518",
+   "from_latlon": [
+    40.771976,
+    -73.967447
+   ],
+   "to_latlon": [
+    40.752943,
+    -73.981327
+   ],
+   "road_distance_mi": 1.485
+  },
+  {
+   "route": "M4",
+   "direction": "S",
+   "from_name": "5 AV/W 41 ST",
+   "to_name": "E 32 ST/5 AV",
+   "pre_months": 9,
+   "post_months": 9,
+   "id": "M4_S_09",
+   "timepoint_pairs": [
+    [
+     "400518",
+     "405548"
+    ],
+    [
+     "400518",
+     "903128"
+    ]
+   ],
+   "from_stop": "400518",
+   "to_stop": "405548",
+   "from_latlon": [
+    40.752943,
+    -73.981327
+   ],
+   "to_latlon": [
+    40.746891,
+    -73.984976
+   ],
+   "road_distance_mi": 0.51
+  }
+ ],
+ "excluded": [
+  {
+   "route": "M2",
+   "direction": "N",
+   "from_name": "MADISON AV/E 28 ST",
+   "to_name": "MADISON AV/E 95 ST",
+   "pre_months": 1,
+   "post_months": 0
+  },
+  {
+   "route": "M2",
+   "direction": "S",
+   "from_name": "5 AV/W 72 ST",
+   "to_name": "5 AV/W 23 ST",
+   "pre_months": 1,
+   "post_months": 0
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "CENTRAL PK N/5 AV",
+   "to_name": "BROADWAY/W 131 ST",
+   "pre_months": 1,
+   "post_months": 0
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "BROADWAY/TIEMANN PL",
+   "to_name": "BROADWAY/W 135 ST",
+   "pre_months": 0,
+   "post_months": 0
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "FORT WASHINGTON AV/W 168 ST",
+   "to_name": "MARGARET CORBIN DR/CLOISTERS",
+   "pre_months": 0,
+   "post_months": 9
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "FORT WASHINGTON AV/CABRINI BLVD",
+   "to_name": "MARGARET CORBIN DR/CLOISTERS",
+   "pre_months": 9,
+   "post_months": 0
+  },
+  {
+   "route": "M4",
+   "direction": "N",
+   "from_name": "MARGARET CORBIN DR/CLOISTERS",
+   "to_name": "FORT WASHINGTON AV/CABRINI BLVD",
+   "pre_months": 0,
+   "post_months": 9
+  },
+  {
+   "route": "M4",
+   "direction": "S",
+   "from_name": "MARGARET CORBIN DR/CLOISTERS",
+   "to_name": "FORT WASHINGTON AV/CABRINI BLVD",
+   "pre_months": 9,
+   "post_months": 0
+  },
+  {
+   "route": "M4",
+   "direction": "S",
+   "from_name": "BROADWAY/W 135 ST",
+   "to_name": "CATHEDRAL PKWY/MANHATTAN AV",
+   "pre_months": 0,
+   "post_months": 0
+  }
+ ]
+}

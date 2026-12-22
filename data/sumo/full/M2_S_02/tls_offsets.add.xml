@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-21 05:37:28.704807 by Eclipse SUMO tlsCoordinator.py v1.29.0
+<configuration>
+    <net-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M2_S_02/corridor.net.xml"/>
+    <output-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M2_S_02/tls_offsets.add.xml"/>
+    <route-file value="/Users/ryanpurakal/CS3-CityLab/data/sumo/full/M2_S_02/progression.rou.xml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <tlLogic id="42432395" programID="0" offset="216.33"/>
+    <tlLogic id="595703226" programID="0" offset="259.12"/>
+    <tlLogic id="GS_cluster_2141026493_42436728" programID="0" offset="113.52"/>
+    <tlLogic id="GS_cluster_2141026524_42439868" programID="0" offset="105.97"/>
+    <tlLogic id="cluster_2141026491_42439858" programID="0" offset="150.05"/>
+    <tlLogic id="cluster_2141026492_42439851" programID="0" offset="178.83"/>
+    <tlLogic id="cluster_2141026494_42436003" programID="0" offset="63.20"/>
+    <tlLogic id="cluster_2141026496_42439910" programID="0" offset="-7.57"/>
+    <tlLogic id="cluster_2141026497_4163940359" programID="0" offset="164.54"/>
+    <tlLogic id="cluster_2141026498_42439849" programID="0" offset="186.53"/>
+    <tlLogic id="cluster_2141026499_42433743" programID="0" offset="191.84"/>
+    <tlLogic id="cluster_2141026500_42446728" programID="0" offset="230.68"/>
+    <tlLogic id="cluster_2141026501_42439864" programID="0" offset="121.07"/>
+    <tlLogic id="cluster_2141026502_42439905" programID="0" offset="0.00"/>
+    <tlLogic id="cluster_2141026503_42439861" programID="0" offset="88.86"/>
+    <tlLogic id="cluster_2141026504_42439852" programID="0" offset="172.11"/>
+    <tlLogic id="cluster_2141026505_42439897" programID="0" offset="28.52"/>
+    <tlLogic id="cluster_2141026506_42432889" programID="0" offset="193.85"/>
+    <tlLogic id="cluster_2141026507_42439891" programID="0" offset="49.52"/>
+    <tlLogic id="cluster_2141026508_42439873" programID="0" offset="99.28"/>
+    <tlLogic id="cluster_2141026510_42439855" programID="0" offset="157.69"/>
+    <tlLogic id="cluster_2141026511_42439860" programID="0" offset="134.78"/>
+    <tlLogic id="cluster_2141026513_42439878" programID="0" offset="91.68"/>
+    <tlLogic id="cluster_2141026514_42439899" programID="0" offset="14.27"/>
+    <tlLogic id="cluster_2141026515_42434111" programID="0" offset="70.82"/>
+    <tlLogic id="cluster_2141026520_42433781" programID="0" offset="21.00"/>
+    <tlLogic id="cluster_2141026523_42448506" programID="0" offset="208.71"/>
+    <tlLogic id="cluster_2141026525_42437211" programID="0" offset="223.16"/>
+    <tlLogic id="cluster_2141026532_42439887" programID="0" offset="56.38"/>
+    <tlLogic id="cluster_2141026534_42429536" programID="0" offset="77.45"/>
+    <tlLogic id="cluster_2141026536_42438281" programID="0" offset="6.64"/>
+    <tlLogic id="cluster_2141026538_42438913" programID="0" offset="142.43"/>
+    <tlLogic id="cluster_2141026540_42439894" programID="0" offset="42.92"/>
+    <tlLogic id="cluster_2141026542_42435967" programID="0" offset="35.25"/>
+    <tlLogic id="cluster_2141026544_42431203" programID="0" offset="216.40"/>
+    <tlLogic id="cluster_2141026551_42438240" programID="0" offset="85.04"/>
+    <tlLogic id="cluster_3099327964_42426374" programID="0" offset="247.86"/>
+    <tlLogic id="joinedS_42433173_cluster_2141026546_42446775" programID="0" offset="201.96"/>
+</additional>
