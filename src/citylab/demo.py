@@ -248,7 +248,10 @@ def write_gui_settings(path: Path, viewport: Mapping[str, float], delay_ms: floa
         # sumo-gui resolves relative paths against the settings file's directory
         snapshot = (snapshot[0], Path(snapshot[1]).absolute())
     root = ET.Element("viewsettings")
-    ET.SubElement(root, "scheme", name="real world")
+    scheme = ET.SubElement(root, "scheme", name="real world")
+    # vehicles in their vType colors (bus blue, delivery orange, as in the video), 1.5x size
+    ET.SubElement(scheme, "vehicles", vehicleMode="0", vehicleQuality="2", vehicle_minSize="1",
+                  vehicle_exaggeration="1.5", vehicleName_show="0")
     ET.SubElement(root, "delay", value=f"{delay_ms:g}")
     ET.SubElement(root, "viewport", zoom=f"{viewport['zoom']:g}", x=f"{viewport['x']:.2f}", y=f"{viewport['y']:.2f}",
                   angle=f"{viewport['angle']:g}")
@@ -257,6 +260,34 @@ def write_gui_settings(path: Path, viewport: Mapping[str, float], delay_ms: floa
     ET.indent(root)
     ET.ElementTree(root).write(path, encoding="UTF-8", xml_declaration=True)
     return path
+
+
+def find_x_display(socket_dir: Path = Path("/tmp/.X11-unix"), probe=None) -> str | None:
+    """A working X display (":N") from the X server sockets, newest first.
+
+    ``probe(display) -> bool`` tests a display; by default xdpyinfo is used.
+    XQuartz can come back on a new display number (for example ":1" when a
+    stale ":0" socket is left behind), so a fixed ":0" is not reliable.
+    """
+    import subprocess
+
+    if probe is None:
+        def probe(d):
+            for exe in ("/opt/X11/bin/xdpyinfo", "xdpyinfo"):
+                try:
+                    return subprocess.run([exe, "-display", d], capture_output=True, timeout=10).returncode == 0
+                except (OSError, subprocess.TimeoutExpired):
+                    continue
+            return False
+    try:
+        socks = sorted(socket_dir.glob("X*"), key=lambda p: p.stat().st_mtime, reverse=True)
+    except OSError:
+        return None
+    for sock in socks:
+        n = sock.name[1:]
+        if n.isdigit() and probe(f":{n}"):
+            return f":{n}"
+    return None
 
 
 def gui_command(binary: str, run: DemoRun, settings: Path, seed: int, index: int,
@@ -326,3 +357,72 @@ def stress_series(stress: Mapping, key: str, traffic_factor: float) -> list[tupl
         raise ValueError(f"no {key} rows at traffic factor {traffic_factor}")
     base = rows[0]["p90_time_per_mile_s"]
     return [(r["level"], 100.0 * (r["p90_time_per_mile_s"] - base) / base) for r in rows]
+
+
+# ---------------------------------------------------------------- video layout helpers
+def fmt_mmss(seconds: float) -> str:
+    """Seconds as m:ss (proportional display text, e.g. 419 -> '6:59')."""
+    s = int(round(seconds))
+    return f"{s // 60}:{s % 60:02d}"
+
+
+def fmt_delta_mmss(seconds: float) -> str:
+    """Signed m:ss difference, e.g. 215 -> '+3:35', -12 -> '-0:12'."""
+    sign = "+" if seconds >= 0 else "-"
+    return sign + fmt_mmss(abs(seconds))
+
+
+@dataclass(frozen=True)
+class Schematic:
+    """Map from the rotated corridor frame to pixels for a strip map.
+
+    Along the corridor (rotated y, north larger) maps left to right with north
+    on the left at ``scale`` px per metre; positions along the corridor are
+    true to scale. Across the corridor (rotated x, east larger) maps downward
+    in two parts: up to ``x_break`` (the avenue) at ``scale * exaggeration``,
+    so a 15 m wide avenue is readable on a 1 km strip, and beyond it (cross
+    streets) at ``scale * outer``, so off-avenue sites still fit.
+    """
+
+    left: float
+    top: float
+    y_north: float  # rotated y shown at the left edge
+    x_ref: float  # rotated x shown at the top edge
+    scale: float
+    exaggeration: float = 3.0
+    x_break: float = math.inf
+    outer: float = 1.0
+
+    def across_px(self, rx: float) -> float:
+        inner = (min(rx, self.x_break) - self.x_ref) * self.scale * self.exaggeration
+        return inner + max(0.0, rx - self.x_break) * self.scale * self.outer
+
+    def to_px(self, rx: float, ry: float) -> Point:
+        return (self.left + (self.y_north - ry) * self.scale, self.top + self.across_px(rx))
+
+    def direction_px(self, rel_bearing_deg: float) -> float:
+        """Screen angle (radians, cairo convention) of a heading given relative
+        to the corridor axis (0 = northward), for a vehicle on the avenue."""
+        r = math.radians(rel_bearing_deg)
+        dx = -math.cos(r) * self.scale  # northward is leftward
+        dy = math.sin(r) * self.scale * self.exaggeration  # eastward is downward
+        return math.atan2(dy, dx)
+
+    def stroke_width(self, p: Point, q: Point, lane_width_m: float) -> float:
+        """Line width for a lane segment between rotated points p and q: lanes
+        along the corridor get the across scale at their position, lanes across
+        it (cross streets) the true along scale."""
+        along = abs(q[1] - p[1])
+        across = abs(q[0] - p[0])
+        if along < across:
+            return lane_width_m * self.scale
+        k = self.exaggeration if (p[0] + q[0]) / 2 <= self.x_break else self.outer
+        return lane_width_m * self.scale * k
+
+    @staticmethod
+    def fit(width_px: float, height_px: float, y_span: float, x_inner: float, x_outer: float,
+            exaggeration: float, outer: float) -> float:
+        """Largest px-per-metre scale that fits the along span in ``width_px``
+        and the two-part across span in ``height_px``."""
+        across = x_inner * exaggeration + x_outer * outer
+        return min(width_px / y_span, height_px / across if across > 0 else math.inf)

@@ -45,6 +45,9 @@ from citylab.calibration import params_for
 from citylab.data import load_corridor_dataset
 from citylab.demo import (
     EDGES_FILE,
+    Schematic,
+    fmt_delta_mmss,
+    fmt_mmss,
     RUN_NAMES,
     choose_view,
     bus_passages,
@@ -63,11 +66,6 @@ from citylab.stress import CurbChange
 from citylab.sumo_env import find_binary
 
 DEFAULT_PROPOSAL = Path("config/proposals/m2_m4_5av_sb_curb_lane_to_loading_example.json")
-TITLES = {
-    "before": ("Before", "bus lane as today"),
-    "after": ("After: curb lane to loading", "loading allowed in the bus lane on 6 blocks"),
-    "fix": ("Fix: loading on cross streets", "same deliveries moved to E 64 and E 70 St"),
-}
 
 
 def setup(args):
@@ -99,13 +97,24 @@ def setup(args):
 
 # ---------------------------------------------------------------- --gui
 def check_display() -> None:
-    """sumo-gui from the eclipse-sumo package draws through X11 on macOS."""
-    if sys.platform == "darwin" and not os.environ.get("DISPLAY"):
-        raise SystemExit(
-            "sumo-gui needs an X11 display on macOS, and DISPLAY is not set.\n"
-            "Install XQuartz (brew install --cask xquartz). Then either log out and back in, or start it\n"
-            "for this shell: open -a XQuartz; DISPLAY=:0 .venv/bin/python scripts/demo.py --gui\n"
-            "Without it, use --video or --still instead.")
+    """sumo-gui from the eclipse-sumo package draws through X11 on macOS.
+
+    If DISPLAY is unset, look for a running X server (XQuartz) and use it.
+    """
+    if sys.platform != "darwin" or os.environ.get("DISPLAY"):
+        return
+    from citylab.demo import find_x_display
+
+    display = find_x_display()
+    if display:
+        os.environ["DISPLAY"] = display
+        print(f"using X display {display}", file=sys.stderr)
+        return
+    raise SystemExit(
+        "sumo-gui needs an X11 display on macOS, and none was found.\n"
+        "Install XQuartz (brew install --cask xquartz) and start it: open -a XQuartz\n"
+        "If it then refuses connections, run once: DISPLAY=:N /opt/X11/bin/xhost +si:localuser:$USER\n"
+        "(N from ls /tmp/.X11-unix). Without it, use --video or --still instead.")
 
 
 def run_gui(args) -> int:
@@ -146,34 +155,54 @@ def run_sims(runs, out_dir: Path, seed: int) -> None:
         raise SystemExit("SUMO failed:\n" + "\n".join(failed))
 
 
+# Design tokens (dataviz skill reference palette, light mode). Categorical hues
+# validated with validate_palette.js --pairs all: blue, orange, aqua pass every
+# check; aqua is below 3:1 on the surface, so it is always paired with text.
+def _hex(h):
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5))
+
+
+TOK = {
+    "page": _hex("#f4f3f0"), "surface": _hex("#fcfcfb"), "ink": _hex("#0b0b0b"), "ink2": _hex("#52514e"),
+    "muted": _hex("#8a8984"), "hairline": _hex("#e4e3df"), "road": _hex("#d9d8d3"), "road_edge": _hex("#c9c8c2"),
+    "bus_lane": _hex("#f2d2c9"), "traffic": _hex("#a9a8a2"), "obstruction": _hex("#3d3c39"),
+    "bus": _hex("#2a78d6"), "delivery": _hex("#eb6834"), "fix": _hex("#1baf7a"), "critical": _hex("#d03b3b"),
+}
+SCENARIO = {  # accent per scenario: same colour in its panel label and its chart line
+    "before": {"accent": TOK["ink2"], "title": "Before", "desc": "Bus lane as today"},
+    "after": {"accent": TOK["delivery"], "title": "After", "desc": "Loading allowed in the curb bus lane on 6 blocks"},
+    "fix": {"accent": TOK["fix"], "title": "Fix", "desc": "Same deliveries moved onto E 64 and E 70 St"},
+}
+FONT = "Helvetica Neue"
+
+
 class Renderer:
     W, H = 1920, 1080
-    HEAD, GAP, CHART_H, PANEL_TOP = 128, 8, 290, 34
-    COL = {"bus": (0.13, 0.42, 0.86), "loading_vehicle": (0.93, 0.45, 0.10), "bus_lane_blocker": (0.75, 0.15, 0.15)}
+    PAD = 40
+    HEADER_H = 162
+    ROW_HEAD = 40  # scenario label and headline number above each strip
+    STRIP_H = 150
+    ROW_GAP = 12
+    EXAG = 2.0  # across-corridor exaggeration of the avenue in the schematic strip
+    OUTER = 0.6  # across-corridor scale beyond the avenue (cross streets)
     LEN = {"bus": 12.0, "loading_vehicle": 6.5, "bus_lane_blocker": 6.5}
-    FIX_COL = (0.2, 0.6, 0.35)
+    COLOR = {"bus": TOK["bus"], "loading_vehicle": TOK["delivery"], "bus_lane_blocker": TOK["obstruction"]}
 
-    def __init__(self, net, view, frames, stress, n_seeds, traffic_factor, level, t0, step):
+    def __init__(self, net, view, frames, stress, n_seeds, traffic_factor, level, t0, t1, step):
         import cairocffi as cairo
 
         self.cairo = cairo
         self.view, self.frames, self.stress = view, frames, stress
-        self.n_seeds, self.tf, self.level, self.t0, self.step = n_seeds, traffic_factor, level, t0, step
+        self.n_seeds, self.tf, self.level = n_seeds, traffic_factor, level
+        self.t0, self.t1, self.step = t0, t1, step
         h = view.heading_deg
         self.rot = lambda x, y: rotate_to_corridor((x, y), h)
         ch = [self.rot(*p) for p in view.change_points]
         fx = [self.rot(*p) for p in view.fix_points]
         self.change_rot, self.fix_rot = ch, fx
         along = [p[1] for p in ch + fx]
-        across = [p[0] for p in ch + fx]
-        self.Y0, self.Y1 = min(along) - 40, max(along) + 40   # along the corridor (north larger)
-        self.X0, self.X1 = min(across) - 16, max(across) + 26  # across the corridor
-        # three panels share the height left above the chart; fit the stretch both ways
-        self.panel_h = (self.H - self.HEAD - self.CHART_H - 3 * self.GAP) // 3
-        fit_along = (self.W - 60) / (self.Y1 - self.Y0)
-        fit_across = (self.panel_h - self.PANEL_TOP - 22) / (self.X1 - self.X0)
-        self.scale = min(fit_along, fit_across)
-        self.left = 30 + ((self.W - 60) - (self.Y1 - self.Y0) * self.scale) / 2
+        self.Y0, self.Y1 = min(along) - 45, max(along) + 45
+        avenue_x = sum(p[0] for p in ch) / len(ch)  # the curb lane at the change sites
         self.lanes = []
         names = {}
         for eid in view.edges:
@@ -183,171 +212,301 @@ class Renderer:
                                    ln.allows("bus") and not ln.allows("passenger")))
             if e.getName():
                 names.setdefault(e.getName(), []).append([self.rot(x, y) for x, y in e.getShape()])
-        cx = sum(p[0] for p in ch) / len(ch)
+        # avenue band: lanes running along the corridor near the curb lane
+        east = [p[0] + w / 2 for shape, w, _ in self.lanes for p in shape
+                if abs(p[0] - avenue_x) < 30 and len(shape) > 1 and abs(shape[-1][1] - shape[0][1]) > abs(shape[-1][0] - shape[0][0])]
+        self.X0 = avenue_x - 6
+        self.x_break = min(max(east, default=avenue_x + 16), avenue_x + 30) + 1
+        self.X1 = max([p[0] for p in fx] + [self.x_break]) + 8
+        width_px = self.W - 2 * self.PAD
+        scale = Schematic.fit(width_px, self.STRIP_H - 30, self.Y1 - self.Y0, self.x_break - self.X0,
+                              self.X1 - self.x_break, self.EXAG, self.OUTER)
+        self.strip_w = (self.Y1 - self.Y0) * scale
+        self.strip_left = self.PAD + (width_px - self.strip_w) / 2
+        self.schematic = lambda top: Schematic(self.strip_left, top, self.Y1, self.X0, scale, self.EXAG,
+                                               self.x_break, self.OUTER)
+        self.scale = scale
         self.street_labels = []
         for nm, shapes in names.items():
             m = re.match(r"East (\d+)(?:th|st|nd|rd) Street", nm)
             if not m:
                 continue
-            best = min((p for sh in shapes for p in sh), key=lambda p: abs(p[0] - cx))
-            if abs(best[0] - cx) < 60 and self.Y0 <= best[1] <= self.Y1:
-                sx = self.left + (self.Y1 - best[1]) * self.scale
-                if all(abs(sx - o) > 40 for _, o in self.street_labels):
+            best = min((p for sh in shapes for p in sh), key=lambda p: abs(p[0] - avenue_x))
+            if abs(best[0] - avenue_x) < 60 and self.Y0 <= best[1] <= self.Y1:
+                sx = self.strip_left + (self.Y1 - best[1]) * scale
+                if all(abs(sx - o) > 50 for _, o in self.street_labels):
                     self.street_labels.append((f"E {m.group(1)} St", sx))
         self.passages = {k: bus_passages(v, self.inside, step) for k, v in frames.items()}
+        self.series = None
+        if stress:
+            self.series = (stress_series(stress, "rows_change", traffic_factor),
+                           stress_series(stress, "rows_fix", traffic_factor))
 
+    # ------------------------------------------------------------ primitives
     def inside(self, x, y):
         rx, ry = self.rot(x, y)
-        return self.X0 <= rx <= self.X1 and self.Y0 <= ry <= self.Y1
+        return self.X0 - 20 <= rx <= self.X1 and self.Y0 <= ry <= self.Y1
 
-    def px(self, py0, x, y):
-        """Rotated coordinates to pixels: north to the left, east down."""
-        return self.left + (self.Y1 - y) * self.scale, py0 + self.PANEL_TOP + (x - self.X0) * self.scale
-
-    def text(self, ctx, x, y, s, size, rgb, bold=False):
-        cairo = self.cairo
-        ctx.select_font_face("Helvetica", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
+    def font(self, ctx, size, bold=False):
+        c = self.cairo
+        ctx.select_font_face(FONT, c.FONT_SLANT_NORMAL, c.FONT_WEIGHT_BOLD if bold else c.FONT_WEIGHT_NORMAL)
         ctx.set_font_size(size)
+
+    def text(self, ctx, x, y, s, size, rgb, bold=False, align="left"):
+        self.font(ctx, size, bold)
+        w = ctx.text_extents(s)[4]
+        if align == "right":
+            x -= w
+        elif align == "center":
+            x -= w / 2
         ctx.set_source_rgb(*rgb)
         ctx.move_to(x, y)
         ctx.show_text(s)
-        return ctx.text_extents(s)[4]
+        return w
 
-    def draw(self, ctx, t):
-        cairo = self.cairo
-        ctx.set_source_rgb(0.97, 0.97, 0.96)
-        ctx.paint()
-        self.text(ctx, 30, 48, "CityLab stress test: 5th Ave southbound (M2/M4), E 72 to E 61 St", 30, (0.1, 0.1, 0.12), True)
-        self.text(ctx, 30, 78, f"Hypothetical proposal. Heavy traffic ({self.tf:g}x calibrated), {self.level:g} deliveries/h. "
-                               f"Panels: one simulation seed. Sim time {int(t // 60):02d}:{int(t % 60):02d}",
-                  19, (0.35, 0.35, 0.38))
-        for i, key in enumerate(RUN_NAMES):
-            py0 = self.HEAD + i * (self.panel_h + self.GAP)
-            ctx.set_source_rgb(1, 1, 1)
-            ctx.rectangle(10, py0, self.W - 20, self.panel_h)
-            ctx.fill()
-            ctx.save()
-            ctx.rectangle(10, py0 + 30, self.W - 20, self.panel_h - 30)
-            ctx.clip()
-            for shape, w, busonly in self.lanes:
-                ctx.set_source_rgb(*((0.86, 0.55, 0.52) if busonly else (0.80, 0.80, 0.80)))
-                ctx.set_line_width(max(1.0, w * self.scale * 0.92))
-                ctx.set_line_cap(cairo.LINE_CAP_BUTT)
-                ctx.move_to(*self.px(py0, *shape[0]))
-                for p in shape[1:]:
-                    ctx.line_to(*self.px(py0, *p))
-                ctx.stroke()
-            if key != "before":
-                for x, y in (self.fix_rot if key == "fix" else self.change_rot):
-                    ctx.set_source_rgba(0.93, 0.45, 0.10, 0.25)
-                    ctx.arc(*self.px(py0, x, y), 14, 0, 2 * math.pi)
-                    ctx.fill()
-            for x, y, ang, typ, _spd, _vid in self.frames[key].get(round(t, 2), []):
-                rx, ry = self.rot(x, y)
-                if not (self.X0 - 20 <= rx <= self.X1 + 20 and self.Y0 - 20 <= ry <= self.Y1 + 20):
-                    continue
-                sx, sy = self.px(py0, rx, ry)
-                ln = self.LEN.get(typ, 4.5) * self.scale
-                wd = 2.6 * self.scale
-                ctx.save()
-                ctx.translate(sx, sy)
-                ctx.rotate(math.radians(ang - self.view.heading_deg - 90))
-                ctx.rectangle(-wd / 2, 0, wd, ln)  # FCD position is the vehicle front
-                ctx.set_source_rgb(*self.COL.get(typ, (0.45, 0.45, 0.48)))
-                ctx.fill()
-                ctx.restore()
-            ctx.restore()
-            for lbl, sx in self.street_labels:
-                ctx.set_font_size(13)
-                self.text(ctx, sx - ctx.text_extents(lbl)[4] / 2, py0 + self.panel_h - 8, lbl, 13, (0.5, 0.5, 0.52))
-            title, sub = TITLES[key]
-            tw = self.text(ctx, 24, py0 + 24, title, 23, (0.1, 0.1, 0.12), True)
-            self.text(ctx, 24 + tw + 16, py0 + 24, sub, 16, (0.35, 0.35, 0.38))
-            done = [b - a for a, b in self.passages[key] if b <= t]
-            if done:
-                avg = sum(done) / len(done)
-                msg = (f"this seed: {len(done)} buses through, avg {int(avg // 60)} min {int(avg % 60):02d} s "
-                       "in the window")
-            else:
-                msg = "this seed: 0 buses through so far"
-            self.text(ctx, self.W - 700, py0 + 24, msg, 18, self.COL["bus"])
-        items = [("bus", self.COL["bus"]), ("delivery vehicle", self.COL["loading_vehicle"]),
-                 ("ACE obstruction", self.COL["bus_lane_blocker"]), ("other traffic", (0.45, 0.45, 0.48)),
-                 ("bus lane", (0.86, 0.55, 0.52)), ("proposed loading site", (0.97, 0.78, 0.62))]
-        x = 30
-        for lbl, col in items:
-            ctx.set_source_rgb(*col)
-            ctx.rectangle(x, 98, 22, 12)
-            ctx.fill()
-            x += 60 + self.text(ctx, x + 30, 110, lbl, 17, (0.25, 0.25, 0.28))
-        self.draw_chart(ctx)
+    def rounded(self, ctx, x, y, w, h, r):
+        ctx.new_sub_path()
+        ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+        ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+        ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+        ctx.arc(x + r, y + r, r, math.pi, 3 * math.pi / 2)
+        ctx.close_path()
 
-    def draw_chart(self, ctx):
-        if not self.stress:
-            return
-        ch = stress_series(self.stress, "rows_change", self.tf)
-        fx = stress_series(self.stress, "rows_fix", self.tf)
-        top = self.H - self.CHART_H
-        x0, x1, y0, y1 = 110, 1080, top + 44, self.H - 50
-        ctx.set_source_rgb(1, 1, 1)
-        ctx.rectangle(10, top, self.W - 20, self.H - top - 10)
+    def card(self, ctx, x, y, w, h):
+        ctx.set_source_rgb(*TOK["surface"])
+        self.rounded(ctx, x, y, w, h, 10)
         ctx.fill()
+
+    # ------------------------------------------------------------ header
+    def draw_header(self, ctx, t):
+        P = self.PAD
+        self.text(ctx, P, 44, "CITYLAB STRESS TEST  |  HYPOTHETICAL PROPOSAL", 15, TOK["muted"], bold=True)
+        tc = self.threshold("thresholds_change")
+        tfx = self.threshold("thresholds_fix")
+        if tc is not None:
+            title = (f"Loading in the 5th Ave bus lane breaks bus reliability above about {tc:.0f} deliveries an hour"
+                     + ("; moving it to side streets does not" if tfx is None else ""))
+        else:
+            title = "Loading in the 5th Ave bus lane at heavy traffic"
+        size = 32
+        self.font(ctx, size, True)
+        while size > 22 and ctx.text_extents(title)[4] > self.W - 2 * P - 300:
+            size -= 1
+            self.font(ctx, size, True)
+        self.text(ctx, P, 88, title, size, TOK["ink"], bold=True)
+        self.text(ctx, P, 122, f"Southbound 5th Ave, E 72 to E 61 St (M2, M4 buses). Heavy traffic ({self.tf:g}x calibrated), "
+                               f"{self.level:g} deliveries an hour, 10 minutes each. Strip maps are schematic: the avenue is drawn "
+                               f"{self.EXAG:g}x wider than true scale.", 17, TOK["ink2"])
+        # legend for the map marks
+        x = P
+        for lbl, col in (("bus", TOK["bus"]), ("delivery vehicle", TOK["delivery"]), ("camera-detected obstruction", TOK["obstruction"]),
+                         ("other traffic", TOK["traffic"]), ("bus lane", TOK["bus_lane"])):
+            ctx.set_source_rgb(*col)
+            self.rounded(ctx, x, 140, 22, 12, 3)
+            ctx.fill()
+            x += 22 + 8 + self.text(ctx, x + 30, 151, lbl, 15, TOK["ink2"]) + 26
+        # simulated clock and progress
+        rx = self.W - P
+        self.text(ctx, rx, 44, "SIMULATED TIME", 15, TOK["muted"], bold=True, align="right")
+        self.text(ctx, rx, 88, fmt_mmss(t).rjust(5), 32, TOK["ink"], bold=True, align="right")
+        bw, by = 240, 104
+        frac = 0 if self.t1 <= self.t0 else min(1.0, max(0.0, (t - self.t0) / (self.t1 - self.t0)))
+        ctx.set_source_rgb(*TOK["hairline"])
+        self.rounded(ctx, rx - bw, by, bw, 6, 3)
+        ctx.fill()
+        ctx.set_source_rgb(*TOK["ink2"])
+        self.rounded(ctx, rx - bw, by, max(6, bw * frac), 6, 3)
+        ctx.fill()
+        self.text(ctx, rx, 132, f"{fmt_mmss(self.t0)} to {fmt_mmss(self.t1)}, one run (seed 0)", 15, TOK["muted"], align="right")
+
+    # ------------------------------------------------------------ panels
+    def avg_time(self, key, t):
+        done = [b - a for a, b in self.passages[key] if b <= t]
+        return (sum(done) / len(done), len(done)) if done else (None, 0)
+
+    def draw_panel(self, ctx, key, top, t, before_avg):
+        P = self.PAD
+        sc = SCENARIO[key]
+        h = self.ROW_HEAD + self.STRIP_H
+        self.card(ctx, P - 16, top, self.W - 2 * P + 32, h)
+        # label: accent bar + title + description
+        ctx.set_source_rgb(*sc["accent"])
+        self.rounded(ctx, P, top + 14, 6, 24, 3)
+        ctx.fill()
+        tw = self.text(ctx, P + 16, top + 34, sc["title"], 22, TOK["ink"], bold=True)
+        self.text(ctx, P + 16 + tw + 14, top + 34, sc["desc"], 17, TOK["ink2"])
+        # headline number: average time through the stretch so far (this run)
+        avg, n = self.avg_time(key, t)
+        rx = self.W - P
+        if avg is None:
+            self.text(ctx, rx, top + 34, "waiting for the first bus to pass", 16, TOK["muted"], align="right")
+        else:
+            lbl_w = 0
+            if key != "before" and before_avg is not None:
+                d = avg - before_avg
+                lbl = f"{fmt_delta_mmss(d)} vs before"
+                lbl_w = self.text(ctx, rx, top + 34, lbl, 18, TOK["ink"] if abs(d) >= 30 else TOK["ink2"],
+                                  bold=abs(d) >= 30, align="right") + 18
+            cap = f"avg bus time through, {n} bus{'es' if n != 1 else ''} so far"
+            cw = self.text(ctx, rx - lbl_w, top + 34, cap, 15, TOK["muted"], align="right")
+            self.text(ctx, rx - lbl_w - cw - 12, top + 36, fmt_mmss(avg), 30, TOK["ink"], bold=True, align="right")
+        # strip map
+        stop = top + self.ROW_HEAD + 8
+        S = self.schematic(stop)
+        ctx.save()
+        ctx.rectangle(P - 16, stop - 6, self.W - 2 * P + 32, self.STRIP_H - 10)
+        ctx.clip()
+        c = self.cairo
+        for pass_ in ("road", "bus_lane"):
+            for shape, w, busonly in self.lanes:
+                if (pass_ == "bus_lane") != busonly:
+                    continue
+                ctx.set_source_rgb(*(TOK["bus_lane"] if busonly else TOK["road"]))
+                ctx.set_line_cap(c.LINE_CAP_BUTT)
+                for p, q in zip(shape, shape[1:]):
+                    ctx.set_line_width(max(1.0, S.stroke_width(p, q, w) * 0.94))
+                    ctx.move_to(*S.to_px(*p))
+                    ctx.line_to(*S.to_px(*q))
+                    ctx.stroke()
+        if key != "before":
+            # each loading site: an outline around 20 m of its lane, under the vehicles
+            on_avenue = key == "after"
+            for x, y in (self.fix_rot if key == "fix" else self.change_rot):
+                if on_avenue:
+                    (ax, ay), (bx, by) = S.to_px(x - 1.8, y + 12), S.to_px(x + 1.8, y - 12)
+                else:  # cross street: the lane runs across the corridor
+                    (ax, ay), (bx, by) = S.to_px(x - 12, y + 3), S.to_px(x + 12, y - 3)
+                rx0, ry0, rw, rh = min(ax, bx) - 3, min(ay, by) - 3, abs(bx - ax) + 6, abs(by - ay) + 6
+                ctx.set_source_rgba(*sc["accent"], 0.16)
+                self.rounded(ctx, rx0, ry0, rw, rh, 4)
+                ctx.fill()
+                ctx.set_source_rgb(*sc["accent"])
+                ctx.set_line_width(1.5)
+                self.rounded(ctx, rx0, ry0, rw, rh, 4)
+                ctx.stroke()
+        rows = sorted(self.frames[key].get(round(t, 2), []), key=lambda r: r[3] == "bus")  # buses drawn last
+        for x, y, ang, typ, _spd, _vid in rows:
+            rx_, ry_ = self.rot(x, y)
+            if not (self.X0 - 30 <= rx_ <= self.X1 + 30 and self.Y0 - 30 <= ry_ <= self.Y1 + 30):
+                continue
+            px, py = S.to_px(rx_, ry_)
+            a = S.direction_px(ang - self.view.heading_deg)
+            ln = max(6.0, self.LEN.get(typ, 4.5) * self.scale)
+            wd = max(3.0, (2.4 if typ in self.COLOR else 2.0) * self.scale * self.EXAG * 0.85)
+            ctx.save()
+            ctx.translate(px, py)
+            ctx.rotate(a + math.pi)  # body extends behind the front position
+            self.rounded(ctx, 0, -wd / 2, ln, wd, min(2.5, wd / 2))
+            ctx.set_source_rgb(*self.COLOR.get(typ, TOK["traffic"]))
+            ctx.fill()
+            ctx.restore()
+        ctx.restore()
+        for lbl, sx in self.street_labels:  # beside the cross street, clear of site outlines on it
+            self.text(ctx, sx + 12, top + h - 10, lbl, 14, TOK["muted"])
+
+    # ------------------------------------------------------------ chart
+    def threshold(self, key):
+        if not self.stress:
+            return None
+        th = [x for x in self.stress[key] if abs(x["traffic_factor"] - self.tf) < 1e-6]
+        return th[0]["level"] if th and th[0]["level"] is not None else None
+
+    def draw_chart(self, ctx, top):
+        P = self.PAD
+        h = self.H - top - 24
+        self.card(ctx, P - 16, top, self.W - 2 * P + 32, h)
+        if not self.series:
+            self.text(ctx, P, top + 40, "Stress-test results not found; run scripts/stress_test.py.", 18, TOK["ink2"])
+            return
+        ch, fx = self.series
+        self.text(ctx, P, top + 34, "Average over the stress test", 22, TOK["ink"], bold=True)
+        self.text(ctx, P, top + 58, f"Change in slowest-10% bus trip time vs. no loading, {self.n_seeds} runs per point, "
+                                    f"traffic {self.tf:g}x", 16, TOK["ink2"])
+        x0, x1 = P + 70, P + 1080
+        y0, y1 = top + 84, top + h - 46
         vals = [v for _, v in ch + fx]
-        ymax, ymin = max(30.0, max(vals) + 5), min(-5.0, min(vals) - 2)
+        ymin = min(-5.0, math.floor(min(vals) / 10) * 10)
+        ymax = max(30.0, math.ceil((max(vals) + 2) / 10) * 10)
         lmax = max(lv for lv, _ in ch)
         X = lambda lv: x0 + (x1 - x0) * math.sqrt(lv / lmax)  # noqa: E731
         Y = lambda v: y1 - (y1 - y0) * (v - ymin) / (ymax - ymin)  # noqa: E731
-        self.text(ctx, 24, top + 22, "Stress-test result (averaged over "
-                  f"{self.n_seeds} seeds per point): slowest-10% bus trip time vs. deliveries per hour, "
-                  f"traffic {self.tf:g}x", 18, (0.1, 0.1, 0.12), True)
+        ctx.set_line_width(1)
         for v in range(int(math.ceil(ymin / 10) * 10), int(ymax) + 1, 10):
-            self.text(ctx, x0 - 44, Y(v) + 4, f"{v:+d}%", 13, (0.5, 0.5, 0.52))
-            ctx.set_source_rgb(0.92, 0.92, 0.92)
-            ctx.set_line_width(1)
+            ctx.set_source_rgb(*(TOK["road_edge"] if v == 0 else TOK["hairline"]))
             ctx.move_to(x0, Y(v))
             ctx.line_to(x1, Y(v))
             ctx.stroke()
+            self.text(ctx, x0 - 12, Y(v) + 5, f"{v:+d}%" if v else "0%", 14, TOK["muted"], align="right")
         for lv, _ in ch:
-            self.text(ctx, X(lv) - 8, y1 + 18, f"{lv:g}", 13, (0.5, 0.5, 0.52))
+            self.text(ctx, X(lv), y1 + 22, f"{lv:g}", 14, TOK["muted"], align="center")
+        self.text(ctx, x1, y1 + 40, "deliveries per hour (square-root scale)", 14, TOK["muted"], align="right")
         lim = self.stress["criterion"]["max_p90_time_increase_pct"]
-        ctx.set_source_rgb(0.75, 0.15, 0.15)
-        ctx.set_dash([6, 4])
+        ctx.set_source_rgb(*TOK["critical"])
+        ctx.set_line_width(1.5)
         ctx.move_to(x0, Y(lim))
         ctx.line_to(x1, Y(lim))
         ctx.stroke()
-        ctx.set_dash([])
-        self.text(ctx, x1 + 10, Y(lim) + 4, f"reliability limit (+{lim:g}%)", 13, (0.75, 0.15, 0.15))
-        for pts, col in ((ch, self.COL["loading_vehicle"]), (fx, self.FIX_COL)):
-            ctx.set_source_rgb(*col)
-            ctx.set_line_width(3)
-            ctx.move_to(X(pts[0][0]), Y(pts[0][1]))
-            for lv, v in pts[1:]:
-                ctx.line_to(X(lv), Y(v))
-            ctx.stroke()
-            for lv, v in pts:
-                ctx.arc(X(lv), Y(v), 4, 0, 2 * math.pi)
-                ctx.fill()
-        ctx.set_source_rgba(0.1, 0.1, 0.12, 0.5)
+        self.text(ctx, x0 + 6, Y(lim) - 8, f"reliability limit: +{lim:g}%", 14, TOK["critical"], bold=True)
+        # level shown in the panels
+        ctx.set_source_rgb(*TOK["muted"])
         ctx.set_line_width(1)
         ctx.move_to(X(self.level), y0)
         ctx.line_to(X(self.level), y1)
         ctx.stroke()
+        self.text(ctx, X(self.level) + 6, y0 + 14, f"shown above: {self.level:g}/h", 14, TOK["muted"])
+        for pts, col, dash in ((fx, TOK["fix"], [8, 5]), (ch, TOK["delivery"], [])):
+            ctx.set_source_rgb(*col)
+            ctx.set_line_width(2.5)
+            ctx.set_dash(dash)
+            ctx.move_to(X(pts[0][0]), Y(pts[0][1]))
+            for lv, v in pts[1:]:
+                ctx.line_to(X(lv), Y(v))
+            ctx.stroke()
+            ctx.set_dash([])
+            for lv, v in pts:
+                ctx.set_source_rgb(*TOK["surface"])
+                ctx.arc(X(lv), Y(v), 6, 0, 2 * math.pi)
+                ctx.fill()
+                ctx.set_source_rgb(*col)
+                ctx.arc(X(lv), Y(v), 4, 0, 2 * math.pi)
+                ctx.fill()
+        # direct labels at the line ends (text in ink, swatch carries identity)
+        for (pts, col, lbl) in ((ch, TOK["delivery"], "loading in the bus lane"), (fx, TOK["fix"], "loading on side streets")):
+            lv, v = pts[-1]
+            ctx.set_source_rgb(*col)
+            self.rounded(ctx, x1 + 14, Y(v) - 6, 16, 12, 3)
+            ctx.fill()
+            self.text(ctx, x1 + 38, Y(v) + 5, f"{lbl}  {v:+.0f}%", 15, TOK["ink"])
+        # findings
+        fx0 = P + 1340
+        tc, tfx = self.threshold("thresholds_change"), self.threshold("thresholds_fix")
+        ctx.set_source_rgb(*TOK["delivery"])
+        self.rounded(ctx, fx0, top + 92, 6, 64, 3)
+        ctx.fill()
+        self.text(ctx, fx0 + 18, top + 116, "Loading in the bus lane", 17, TOK["ink2"])
+        self.text(ctx, fx0 + 18, top + 150, (f"breaks at ~{tc:.0f}/h" if tc is not None else f"no break up to {lmax:g}/h"),
+                  28, TOK["ink"], bold=True)
+        ctx.set_source_rgb(*TOK["fix"])
+        self.rounded(ctx, fx0, top + 176, 6, 64, 3)
+        ctx.fill()
+        self.text(ctx, fx0 + 18, top + 200, "Loading on side streets", 17, TOK["ink2"])
+        maxfx = max(lv for lv, _ in fx)
+        self.text(ctx, fx0 + 18, top + 234, (f"breaks at ~{tfx:.0f}/h" if tfx is not None else f"no break up to {maxfx:g}/h"),
+                  28, TOK["ink"], bold=True)
+        self.text(ctx, self.W - P, top + h - 14, "Model: SUMO, calibrated to MTA M2/M4 segment speeds (2024 to 2025); "
+                  "October 2025 peak inputs. Proposal is hypothetical.", 13, TOK["muted"], align="right")
 
-        def threshold(key):
-            th = [t for t in self.stress[key] if abs(t["traffic_factor"] - self.tf) < 1e-6]
-            return th[0]["level"] if th and th[0]["level"] is not None else None
-
-        tc, tfx = threshold("thresholds_change"), threshold("thresholds_fix")
-        maxlv = max(lv for lv, _ in fx)
-        lines = [(self.COL["loading_vehicle"], "Curb lane to loading: " +
-                  (f"breaks at about {tc:.0f} deliveries/h" if tc is not None else f"no break up to {lmax:g}/h")),
-                 (self.FIX_COL, "Loading on cross streets: " +
-                  (f"breaks at about {tfx:.0f}/h" if tfx is not None else f"no break up to {maxlv:g}/h")),
-                 ((0.4, 0.4, 0.42), f"Grey line: {self.level:g}/h, the level shown above"),
-                 ((0.4, 0.4, 0.42), "Other traffic levels: see docs/results_stress_test.md")]
-        for j, (col, txt) in enumerate(lines):
-            self.text(ctx, 1330, top + 70 + j * 30, txt, 17, col)
-        self.text(ctx, x1 + 30, y1 + 18, "deliveries per hour (square-root scale)", 13, (0.5, 0.5, 0.52))
+    # ------------------------------------------------------------ frame
+    def draw(self, ctx, t):
+        ctx.set_source_rgb(*TOK["page"])
+        ctx.paint()
+        self.draw_header(ctx, t)
+        before_avg, _ = self.avg_time("before", t)
+        top = self.HEADER_H + 10
+        for key in RUN_NAMES:
+            self.draw_panel(ctx, key, top, t, before_avg)
+            top += self.ROW_HEAD + self.STRIP_H + self.ROW_GAP
+        self.draw_chart(ctx, top)
 
 
 def run_video(args) -> int:
@@ -364,7 +523,7 @@ def run_video(args) -> int:
     if stress is None:
         print(f"warning: {stress_path} not found; the chart is left out", file=sys.stderr)
     rend = Renderer(net, view, frames, stress, len(prop.get("seeds", [])), args.traffic_factor, args.level,
-                    args.t0, args.step)
+                    args.t0, args.t1, args.step)
     print("bus passages (this seed):", {k: len(v) for k, v in rend.passages.items()}, file=sys.stderr)
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, Renderer.W, Renderer.H)
     ctx = cairo.Context(surf)

@@ -100,19 +100,28 @@ calibrated level), 36 deliveries per hour, and seed 0.
 ```
 
 - `--video` runs the three simulations headless and renders a 1920x1080
-  video with the stress-test chart underneath (from
+  video. The header states the finding and has a legend and a simulated
+  clock. Each run is a schematic strip map of the stretch: the avenue is
+  drawn 2x wider than true scale so lanes stay readable, and loading sites
+  are outlined. The running average bus time sits beside the strip map, with
+  its difference from before. Underneath is the stress-test chart (from
   `results/stress_m2_m4_5av_sb_curb_lane_to_loading_example.json`). The
   bus counters in each panel come from one seed; the chart is the average
-  over the stress test's 12 seeds. Needs ffmpeg on PATH and the cairo
+  over the stress test's 12 seeds. Colours are blue for buses, orange for
+  deliveries and aqua for the fix, a set chosen to stay distinguishable
+  with colour blindness. Needs ffmpeg on PATH and the cairo
   library (for example `brew install cairo`). About 15 s on a laptop.
 - `--gui` opens one sumo-gui window per run, stacked and zoomed to the
-  stretch with north on the left; press play in each. The default window
-  size (1500x310) fits three windows on a 1512x949 screen, so vehicles are
-  small: drag a window larger or scroll to zoom. On macOS, sumo-gui from the
-  eclipse-sumo package needs XQuartz (`brew install --cask xquartz`); then
-  log out and back in, or run `open -a XQuartz` and prefix the command with
-  `DISPLAY=:0`. `--snapshot-at T` saves each window's view at time T to
-  `results/demo/<run>/snapshot.png` and closes it.
+  stretch with north on the left; press play in each. Vehicles use the same
+  colours as the video. The default window size (1500x310) fits three
+  windows on a 1512x949 screen, so vehicles are small: drag a window larger
+  or scroll to zoom. On macOS, sumo-gui from the eclipse-sumo package needs
+  XQuartz (`brew install --cask xquartz`) running (`open -a XQuartz`). If
+  `DISPLAY` is unset, the script finds the XQuartz display itself. If
+  XQuartz answers "Authorization required", run
+  `DISPLAY=:N xhost +si:localuser:$USER` once. `--snapshot-at T` saves
+  each window's view at time T to `results/demo/<run>/snapshot.png` and
+  closes it.
 - Options: `--traffic-factor`, `--level`, `--seed`, `--proposal`,
   `--t0`/`--t1`/`--step` (video time range), `--out-dir` (run files,
   default `results/demo/`).

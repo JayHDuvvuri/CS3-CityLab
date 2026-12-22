@@ -257,3 +257,69 @@ def test_stress_series():
     assert stress_series(stress, "rows_change", 3.33) == [(0.0, 0.0), (12.0, pytest.approx(20.0))]
     with pytest.raises(ValueError):
         stress_series(stress, "rows_change", 2.0)
+
+
+# ---------------------------------------------------------------- video layout helpers
+def test_fmt_mmss():
+    from citylab.demo import fmt_delta_mmss, fmt_mmss
+
+    assert fmt_mmss(419) == "6:59" and fmt_mmss(59.6) == "1:00" and fmt_mmss(0) == "0:00"
+    assert fmt_delta_mmss(215) == "+3:35" and fmt_delta_mmss(-12) == "-0:12"
+
+
+def test_schematic_mapping():
+    from citylab.demo import Schematic
+
+    s = Schematic(left=100, top=50, y_north=1000, x_ref=-10, scale=2.0, exaggeration=3.0)
+    assert s.to_px(-10, 1000) == (100, 50)  # north-west corner
+    assert s.to_px(-10, 900) == (300, 50)  # 100 m further south is 200 px right
+    assert s.to_px(0, 1000) == (100, 110)  # 10 m east is 10 * 2 * 3 px down
+    # southbound (rel bearing 180) points right; eastbound (90) points down
+    assert s.direction_px(180) == pytest.approx(0.0, abs=1e-9)
+    assert s.direction_px(90) == pytest.approx(math.pi / 2)
+    assert s.direction_px(0) == pytest.approx(math.pi)
+
+
+def test_schematic_stroke_width():
+    from citylab.demo import Schematic
+
+    s = Schematic(left=0, top=0, y_north=0, x_ref=0, scale=2.0, exaggeration=3.0)
+    assert s.stroke_width((0, 0), (0, 50), 3.2) == pytest.approx(3.2 * 2 * 3)  # along the avenue
+    assert s.stroke_width((0, 0), (40, 2), 3.2) == pytest.approx(3.2 * 2)  # a cross street
+
+
+def test_schematic_two_part_across_scale():
+    from citylab.demo import Schematic
+
+    s = Schematic(left=0, top=0, y_north=0, x_ref=0, scale=2.0, exaggeration=3.0, x_break=10, outer=0.5)
+    assert s.to_px(10, 0)[1] == pytest.approx(60)  # avenue band: 10 m * 2 * 3
+    assert s.to_px(30, 0)[1] == pytest.approx(60 + 20)  # beyond the break: 20 m * 2 * 0.5
+    assert s.stroke_width((5, 0), (5, 50), 3.0) == pytest.approx(18)  # avenue lane, exaggerated
+    assert s.stroke_width((20, 0), (20, 50), 3.0) == pytest.approx(3)  # lane along the corridor beyond the break
+    # fit: width-limited vs height-limited
+    assert Schematic.fit(1000, 1000, 500, 10, 10, 3, 0.5) == pytest.approx(2.0)
+    assert Schematic.fit(1000, 70, 500, 10, 10, 3, 0.5) == pytest.approx(2.0)
+    assert Schematic.fit(1000, 35, 500, 10, 10, 3, 0.5) == pytest.approx(1.0)
+
+
+def test_find_x_display_prefers_newest_working_socket(tmp_path):
+    import os
+    import time
+
+    from citylab.demo import find_x_display
+
+    for n in ("X0", "X1", "X7"):
+        (tmp_path / n).write_text("")
+    os.utime(tmp_path / "X0", (time.time() - 100, time.time() - 100))
+    os.utime(tmp_path / "X1", (time.time(), time.time()))
+    os.utime(tmp_path / "X7", (time.time() - 50, time.time() - 50))
+    assert find_x_display(tmp_path, probe=lambda d: True) == ":1"  # newest
+    assert find_x_display(tmp_path, probe=lambda d: d != ":1") == ":7"  # newest that answers
+    assert find_x_display(tmp_path, probe=lambda d: False) is None
+    assert find_x_display(tmp_path / "missing", probe=lambda d: True) is None
+
+
+def test_gui_settings_vehicle_colors(tmp_path):
+    path = write_gui_settings(tmp_path / "g.xml", {"x": 0, "y": 0, "zoom": 100, "angle": 0}, 0)
+    veh = ET.parse(path).getroot().find("scheme/vehicles")
+    assert veh.get("vehicleMode") == "0" and veh.get("vehicle_exaggeration") == "1.5"
