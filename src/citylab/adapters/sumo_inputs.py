@@ -40,6 +40,11 @@ from citylab.scenario import (
 BUS_VTYPE = "bus"
 BLOCKER_VTYPE = "bus_lane_blocker"
 BACKGROUND_VTYPE = "background"
+# Display colors (sumo-gui and FCD viewers only; no effect on simulation),
+# matching the demo video: bus blue, delivery orange, obstruction dark ink,
+# other traffic grey (dataviz reference palette).
+VTYPE_COLORS = {"bus": "42,120,214", "loading_vehicle": "235,104,52", "bus_lane_blocker": "61,60,57",
+                "background": "169,168,162"}
 LOADING_VTYPE = "loading_vehicle"
 DEFAULT_LOADING_DURATION_S = 600.0
 
@@ -266,7 +271,7 @@ def _write(root: ET.Element, path: Path) -> Path:
 def write_bus_routes(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping[str, float], path: Path) -> Path:
     dwell = resolve_dwell(spec, scenario, params)
     root = ET.Element("routes")
-    vtype = ET.SubElement(root, "vType", id=BUS_VTYPE, vClass="bus")
+    vtype = ET.SubElement(root, "vType", id=BUS_VTYPE, vClass="bus", color=VTYPE_COLORS["bus"])
     if PARAM_BUS_SPEED_FACTOR in params:
         vtype.set("speedFactor", _fmt(params[PARAM_BUS_SPEED_FACTOR]))
     if PARAM_BUS_SIGMA in params:
@@ -294,7 +299,7 @@ def write_bus_routes(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping
     if volume < 0 or cross < 0:
         raise SumoSpecError(f"background volumes must be >= 0, got {volume}, {cross}")
     if (volume > 0) or (cross > 0 and spec.cross_routes):
-        ET.SubElement(root, "vType", id=BACKGROUND_VTYPE, vClass="passenger")
+        ET.SubElement(root, "vType", id=BACKGROUND_VTYPE, vClass="passenger", color=VTYPE_COLORS["background"])
     if cross > 0:
         for i, edges in enumerate(spec.cross_routes):
             ET.SubElement(root, "route", id=f"cross_route_{i}", edges=" ".join(edges))
@@ -351,7 +356,7 @@ def write_additional(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping
             raise SumoSpecError(f"obstruction rate {rate}/h is too high for {len(spec.blockage_sites)} site(s)")
         ET.SubElement(
             root, "vType", id=BLOCKER_VTYPE, vClass=spec.blocker_vclass,
-            length=_fmt(spec.blocker_length_m),
+            length=_fmt(spec.blocker_length_m), color=VTYPE_COLORS["bus_lane_blocker"],
         )
         if spec.explicit_events:
             _explicit_vehicles(root, spec, BLOCKER_VTYPE, "blocker", spec.blockage_sites, rate, classes,
@@ -434,7 +439,8 @@ def _write_loading(spec: SumoCorridorSpec, scenario: Scenario, root: ET.Element)
     if duration <= 0:
         raise SumoSpecError(f"{LOADING_DURATION_INPUT} must be positive, got {duration}")
     total_w = sum(site.weight for site in spec.loading_sites)
-    ET.SubElement(root, "vType", id=LOADING_VTYPE, vClass=spec.blocker_vclass, length=_fmt(spec.blocker_length_m))
+    ET.SubElement(root, "vType", id=LOADING_VTYPE, vClass=spec.blocker_vclass, length=_fmt(spec.blocker_length_m),
+                  color=VTYPE_COLORS["loading_vehicle"])
     if spec.explicit_events:
         _explicit_vehicles(root, spec, LOADING_VTYPE, "loading", spec.loading_sites, rate, ((duration, 1.0),),
                            random.Random(f"{scenario.seed}-loading"))
