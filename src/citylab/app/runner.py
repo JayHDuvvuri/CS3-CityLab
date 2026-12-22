@@ -27,7 +27,7 @@ from citylab.app.corridors import Corridor, CorridorError, proposed_change, side
 from citylab.calibration import params_for
 from citylab.demo import bus_passages, demo_params, fcd_command, load_fcd, write_demo_runs
 from citylab.scenario import LOADING_RATE_INPUT, Scenario
-from citylab.stress import ReliabilityCriterion, Threshold, explain, find_thresholds, rows_as_dicts, stress_sweep
+from citylab.stress import ReliabilityCriterion, Threshold, bootstrap_ranges, explain, find_thresholds, rows_as_dicts, stress_sweep
 
 PRECISION = {
     "quick": {"levels": (12, 24, 48, 96, 144), "seeds": 4},
@@ -76,7 +76,7 @@ class Request:
         for e in set(wanted):
             b = corridor.block(e)
             if b.blocked_reason:
-                raise CorridorError(f"{b.label} can't be used: {b.blocked_reason[0].lower()}{b.blocked_reason[1:]}.")
+                raise CorridorError(f"{b.label} can\u2019t be used: {b.blocked_reason[0].lower()}{b.blocked_reason[1:]}.")
         blocks = tuple(b.edge for b in corridor.blocks if b.edge in set(wanted))  # street order
         if raw.get("period") not in ("peak", "off_peak"):
             raise CorridorError("Time of day must be peak or off_peak.")
@@ -225,6 +225,7 @@ def summarise(corridor: Corridor, req: Request, rows: Mapping[str, Sequence], ch
         base = rs[0]
         at = next(r for r in rs if r.level == req.level)
         (th,) = find_thresholds(rs, criterion)
+        spread = bootstrap_ranges(rs, criterion)
         why = explain(rs, Threshold(th.traffic_factor, float(req.level), float(req.level), ()), ch)
         labels = {e: b.label for b in corridor.blocks for e in b.parts}
         lost: dict[str, float] = {}
@@ -237,13 +238,16 @@ def summarise(corridor: Corridor, req: Request, rows: Mapping[str, Sequence], ch
             "breaks_here": (stuck or -d["speed_change_pct"] > criterion.max_mean_speed_drop_pct
                             or d["slow_trip_change_pct"] > criterion.max_p90_time_increase_pct),
             "limit": None if th.level is None else round(th.level),
-            "first_failing": th.first_failing_level,
+            "limit_range": [None if x is None else round(x) for x in spread["threshold"]],
+            "share_breaking": round(spread["share_breaking"], 2),
             "capacity_per_h": round(len(ch.sites) * 3600 / ch.duration_s),
             "lane_changes": [base.bus_lane_changes_per_trip, at.bus_lane_changes_per_trip],
             "lost_by_block": sorted(([k, round(v, 1)] for k, v in lost.items() if v >= 1), key=lambda x: -x[1])[:6],
             "curve": [{"level": r.level, "served": r.deliveries_served_per_h,
                        "speed": round(_pct(r.mean_speed_mph, base.mean_speed_mph), 2),
-                       "slow_trip": round(_pct(r.p90_time_per_mile_s, base.p90_time_per_mile_s), 2)} for r in rs],
+                       "slow_trip": round(_pct(r.p90_time_per_mile_s, base.p90_time_per_mile_s), 2),
+                       "speed_range": [round(x, 2) for x in spread["speed"][r.level]],
+                       "slow_trip_range": [round(x, 2) for x in spread["p90"][r.level]]} for r in rs],
         })
         out["options"][name] = d
         out["options"]["today"] = describe(base, base, 0)
@@ -271,6 +275,10 @@ def headline(req: Request, s: Mapping) -> tuple[str, str]:
                  "Run the full test.")
     else:
         first = f"Buses cope with {req.level} deliveries an hour, and with every level tested up to {s['max_level']}."
+    lo, hi = c.get("limit_range") or (None, None)
+    if not c.get("stuck") and lo is not None and lo <= req.level and (hi is None or hi >= req.level):
+        first += (f" It\u2019s close, though: the limit could be {lo} or more." if hi is None
+                  else f" It\u2019s close, though: the limit is likely between {lo} and {hi}.")
     streets = " and ".join(u["name"] for u in s["side_streets"]) if len(s["side_streets"]) <= 2 else "side streets"
     if a["breaks_here"]:
         second = f"Moving the deliveries to {streets} does not fix it: buses are still unreliable."

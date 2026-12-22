@@ -143,7 +143,11 @@ def test_pack_replay():
 
 
 def _rows(speeds, p90s, served, levels=(0, 12, 24, 36)):
-    return [StressRow(3.33, float(lv), 60, s, p, 0.3, 10.0, 0.05, {}, d) for lv, s, p, d in zip(levels, speeds, p90s, served)]
+    def runs(p90):  # three seeds, a mile per trip
+        return tuple(SimulationResult(5.0, 20, {"trip_durations_s": [p90 + k] * 20, "trip_lengths_m": [1609.344] * 20}) for k in range(3))
+
+    return [StressRow(3.33, float(lv), 60, s, p, 0.3, 10.0, 0.05, {}, d, runs(p))
+            for lv, s, p, d in zip(levels, speeds, p90s, served)]
 
 
 def test_summarise_and_headline():
@@ -158,6 +162,10 @@ def test_summarise_and_headline():
     assert curb["breaks_here"] and 24 < curb["limit"] < 36
     assert curb["slow_trip_change_pct"] == 25.0
     assert curb["capacity_per_h"] == 12
+    lo, hi = curb["limit_range"]
+    assert 0 < lo <= hi <= 36 and curb["share_breaking"] == 1
+    assert s["options"]["side"]["limit_range"] == [None, None]
+    assert curb["curve"][0]["slow_trip_range"] == [0, 0]
     assert s["options"]["side"]["limit"] is None
     assert "become unreliable" in s["headline"] and f"about {curb['limit']}" in s["headline"]
     assert "15 an hour instead of 30" in s["alternative"]
@@ -182,6 +190,9 @@ def test_headline_when_buses_cope():
     first, second = headline(q, s)
     assert first == "Buses cope with 12 deliveries an hour. They become unreliable at about 22."
     assert second == "Moving the deliveries to E 70 St also keeps buses reliable at this level."
+    close = {**opt, "limit_range": [10, 30]}
+    assert "likely between 10 and 30" in headline(q, {**s, "options": {"curb": close, "side": opt}})[0]
+    assert "10 or more" in headline(q, {**s, "options": {"curb": {**close, "limit_range": [10, None]}, "side": opt}})[0]
     opt["limit"] = None
     assert "every level tested up to 144" in headline(q, s)[0]
 
@@ -308,12 +319,12 @@ def test_real_corridor_blocks(cid):
 @pytest.mark.skipif(find_binary("sumo") is None, reason="SUMO not installed")
 def test_real_run(monkeypatch):
     c = real("M2_M4_5AV_SB")
-    monkeypatch.setitem(runner.PRECISION, "quick", {"levels": (), "seeds": 1})
+    monkeypatch.setitem(runner.PRECISION, "quick", {"levels": (), "seeds": 2})
     free = [b.edge for b in c.blocks if not b.blocked_reason]
     q = Request.parse(raw(blocks=free[:2], level=12), c)
     seen = []
     result, rep = runner.run_test(c, q, lambda **kw: seen.append(kw), threading.Event())
-    assert seen[-1]["done"] == q.n_runs == 3
+    assert seen[-1]["done"] == q.n_runs == 6
     assert result["options"]["curb"]["served_per_h"] > 0
     assert set(rep["runs"]) == {"today", "curb", "side"}
     assert all(len(r["frames"]) == 901 and r["passages"] for r in rep["runs"].values())

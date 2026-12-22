@@ -106,7 +106,9 @@ editing files or running simulations by hand.
 A quick test (4 seeds) takes under a minute on an 11-core laptop and a full
 test (12 seeds) a few minutes. The side-street alternative gets the same
 number of delivery spots as the proposal, and results show how many
-deliveries actually got a spot. If more than 5% of bus trips do not finish,
+deliveries actually got a spot. Limits come with a likely range, found by
+resampling the seeds; it covers random variation in the simulation, not
+errors in the model. If more than 5% of bus trips do not finish,
 buses count as unreliable. Finished tests are saved in `results/app/`; delete
 a folder there to remove a test. The server answers only on this computer. It
 needs the corridor networks and calibration results (see Reproducing).

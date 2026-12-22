@@ -1,11 +1,11 @@
 const $ = (id) => document.getElementById(id);
 const NS = "http://www.w3.org/2000/svg";
 const OPTIONS = { today: "Today", curb: "Trucks in the curb lane", side: "Trucks on side streets" };
-const MAP_WIDTH_M = 1000;
+const MAP_PX_PER_M = 0.58;
 
 const state = {
   corridors: [], corridor: null, blocks: new Set(),
-  test: null, replay: null, replayFor: null, replayLoading: null,
+  test: null, replay: null, replayFor: null,
   measure: "slow_trip", poll: 0,
 };
 
@@ -13,7 +13,7 @@ const state = {
 async function api(path, body) {
   const res = await fetch(path, body === undefined ? {} : {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
-  }).catch(() => { throw new Error("CityLab is not answering. Check that scripts/app.py is still running."); });
+  }).catch(() => { throw new Error("CityLab is not answering. Start it again with: .venv/bin/python scripts/app.py"); });
   const data = await res.json();
   if (!res.ok) throw new Error(data.error || `The server answered ${res.status}.`);
   return data;
@@ -36,7 +36,9 @@ const mmss = (s) => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 
 const signed = (v, unit = "%") => `${v > 0 ? "+" : v < 0 ? "\u2212" : ""}${Math.abs(v)}${unit}`;
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const list = (a) => a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`;
-const chip = (k) => html("i", { className: `chip c-${k}` });
+const chip = (k) => { const i = html("i", { className: `chip c-${k}` }); i.setAttribute("aria-hidden", "true"); return i; };
+const announce = (text) => { if ($("status").textContent !== text) $("status").textContent = text; };
+const HINT = "Click the blocks where trucks could stop.";
 
 function showError(message) {
   $("form-error").textContent = message || "";
@@ -53,8 +55,8 @@ const path = (shape, f = mapPoint) => "M" + shape.map((p) => f(p).map((v) => v.t
 
 function drawMap() {
   const c = state.corridor, map = $("map");
-  const half = MAP_WIDTH_M / 2, top = -70;
-  map.setAttribute("viewBox", `${-half} ${top} ${MAP_WIDTH_M} ${c.length_m + 130}`);
+  const width = map.parentElement.clientWidth / MAP_PX_PER_M, half = width / 2, top = -70;
+  map.setAttribute("viewBox", `${-half} ${top} ${width} ${c.length_m + 130}`);
   map.replaceChildren();
   const avenues = {};
   for (const s of c.streets) {
@@ -79,11 +81,11 @@ function drawMap() {
     const pts = b.shape.map(mapPoint), a = pts[0], z = pts.at(-1);
     const y0 = Math.min(a[1], z[1]) + 8, y1 = Math.max(a[1], z[1]) - 8, x = (a[0] + z[0]) / 2;
     const g = svg("g", {
-      class: "block", role: "checkbox", tabindex: b.blocked ? -1 : 0, "data-edge": b.edge,
+      class: "block", role: "checkbox", tabindex: -1, "data-edge": b.edge,
       "aria-label": b.label + (b.blocked ? `. ${b.blocked}` : ""), "aria-disabled": !!b.blocked, "aria-checked": false,
     },
     svg("title", {}, b.blocked ? `${b.label}: ${b.blocked.toLowerCase()}` : b.label),
-    svg("rect", { class: "hit", x: x - 60, y: y0 - 4, width: 120, height: y1 - y0 + 8, rx: 6 }),
+    svg("rect", { class: "hit", x: x - 60, y: y0 - 8, width: 120, height: y1 - y0 + 16 }),
     svg("path", { class: "face", d: `M${a[0]} ${a[1] < z[1] ? y0 : y1}L${z[0]} ${a[1] < z[1] ? y1 : y0}` }));
     map.append(g);
   }
@@ -99,6 +101,8 @@ function drawMap() {
       svg("text", { x: cx, y: y + 9 }, name)));
   }
   paintBlocks();
+  const g = map.querySelector("[aria-checked=true]") ?? map.querySelector(".block[aria-disabled=false]");
+  g?.setAttribute("tabindex", 0);
 }
 
 /** Same rule as side_street_change() on the server: side streets at the far end of the chosen blocks. */
@@ -120,14 +124,15 @@ function paintBlocks() {
 
 let painting = null;
 function setBlock(g, on) {
-  if (!g || g.getAttribute("aria-disabled") === "true") return;
+  if (!g) return;
+  if (g.getAttribute("aria-disabled") === "true") { $("map-hint").textContent = `${g.getAttribute("aria-label")}.`; return; }
+  $("map-hint").textContent = HINT;
   state.blocks[on ? "add" : "delete"](g.dataset.edge);
   paintBlocks();
 }
 $("map").addEventListener("pointerdown", (e) => {
   const g = e.target.closest(".block");
   if (!g || e.button) return;
-  if (g.getAttribute("aria-disabled") === "true") { $("map-hint").textContent = g.getAttribute("aria-label") + "."; return; }
   painting = e.pointerType === "mouse" ? !state.blocks.has(g.dataset.edge) : null;
   if (painting !== null) setBlock(g, painting);
 });
@@ -139,7 +144,18 @@ $("map").addEventListener("click", (e) => {   // touch: a tap toggles, a drag sc
 });
 $("map").addEventListener("keydown", (e) => {
   const g = e.target.closest(".block");
-  if (g && (e.key === " " || e.key === "Enter")) { e.preventDefault(); setBlock(g, !state.blocks.has(g.dataset.edge)); }
+  if (!g) return;
+  if (e.key === " " || e.key === "Enter") { e.preventDefault(); setBlock(g, !state.blocks.has(g.dataset.edge)); return; }
+  // one tab stop for the whole map; arrows move up and down the avenue as drawn
+  const all = [...$("map").querySelectorAll(".block")], i = all.indexOf(g), down = state.corridor.flip ? 1 : -1;
+  const to = { ArrowDown: i + down, ArrowRight: i + down, ArrowUp: i - down, ArrowLeft: i - down, Home: 0, End: all.length - 1 }[e.key];
+  if (to === undefined) return;
+  e.preventDefault();
+  if (!all[to]) return;
+  g.setAttribute("tabindex", -1);
+  all[to].setAttribute("tabindex", 0);
+  all[to].focus({ preventScroll: true });
+  all[to].scrollIntoView({ block: "nearest" });
 });
 
 // ---------------------------------------------------------------- setup
@@ -150,10 +166,14 @@ async function showCorridor(id, blocks) {
   for (const b of $("corridors").children) b.setAttribute("aria-pressed", b.dataset.id === id);
   $("street-name").textContent = c.street;
   $("traffic").replaceChildren(...c.traffic.map((t) => html("option", { value: t.factor },
-    t.share >= 0.99 ? "normal traffic" : `light traffic (${Math.round(t.share * 100)}% of normal)`)));
+    t.share >= 0.99 ? "the full traffic NYC counted" : `${Math.round(t.share * 100)}% of the traffic NYC counted`)));
   $("traffic").value = c.traffic.at(-1).factor;
-  $("map-hint").textContent = "Click the blocks where deliveries could stop.";
+  $("map-hint").textContent = HINT;
   drawMap();
+  showChosen();
+}
+
+function showChosen() {
   const chosen = $("map").querySelectorAll("[aria-checked=true] .hit");
   if (chosen.length) {
     const box = $("map").parentElement, mid = chosen[chosen.length >> 1].getBoundingClientRect();
@@ -177,11 +197,31 @@ function describeSetup() {
   $("capacity").textContent = !n ? "Choose at least one block on the map."
     : s.level > room ? `Each block has room for one truck at a time, so ${plural(n, "block")} can take about ${room} deliveries an hour. The rest will find every spot full.`
     : `Each block has room for one truck at a time. Spots would be full about ${Math.round(100 * s.level / room)}% of the time.`;
-  $("run").disabled = !n;
+  savePlan(s);
   const r = state.test?.request;
   const same = !r || ["corridor", "level", "minutes", "period", "traffic"].every((k) => r[k] === s[k]) && r.blocks.join() === s.blocks.join();
   $("stale").hidden = same;
   if (!same) $("stale-for").textContent = describeRequest(state.test);
+}
+
+/** Keep an unfinished setup in the address, so a reload or a copied link brings it back. */
+function savePlan(s) {
+  if (location.hash.startsWith("#test=")) return;
+  const picked = state.corridor.blocks.flatMap((b, i) => state.blocks.has(b.edge) ? [i] : []);
+  history.replaceState(null, "", `#plan=${[s.corridor, s.level, s.minutes, s.period, s.traffic, s.precision, picked.join(".")].join(",")}`);
+}
+
+async function openPlan(text) {
+  const [id, level, minutes, period, traffic, precision, picked = ""] = decodeURIComponent(text).split(",");
+  await showCorridor(state.corridors.some((c) => c.id === id) ? id : state.corridors[0].id, []);
+  const free = state.corridor.blocks;
+  state.blocks = new Set(picked.split(".").filter(Boolean).map((i) => free[i]).filter((b) => b && !b.blocked).map((b) => b.edge));
+  $("level").value = level;
+  $("minutes").value = minutes;
+  for (const [el, v] of [["period", period], ["traffic", traffic]]) if ([...$(el).options].some((o) => o.value === v)) $(el).value = v;
+  document.querySelector(`[name=precision][value=${precision === "full" ? "full" : "quick"}]`).checked = true;
+  drawMap();
+  showChosen();
 }
 
 function describeRequest(t) {
@@ -192,12 +232,13 @@ function describeRequest(t) {
 async function run(precision) {
   showError();
   if (!$("setup").reportValidity()) return;
+  if (!state.blocks.size) { showError("Choose at least one block on the map, then run the test."); return; }
   $("run").disabled = true;
   try {
     const { id } = await api("/api/tests", { ...setup(), ...(precision && { precision }) });
     location.hash = `test=${id}`;
   } catch (e) { showError(e.message); }
-  describeSetup();
+  $("run").disabled = false;
 }
 
 // ---------------------------------------------------------------- test lifecycle
@@ -231,7 +272,7 @@ async function openTest(id) {
       api(`/api/tests/${id}/replay`).then((r) => { if (ticket === state.poll) startReplay(r); }).catch((e) => showError(e.message));
     }
     if (t.status === "done") { showResult(t); loadHistory(); return; }
-    if (t.status === "failed") { showError(`The test stopped: ${t.error}`); return; }
+    if (t.status === "failed") { showError(`The test stopped early: ${t.error} Run it again; if it fails twice, the terminal running CityLab has the details.`); return; }
     if (t.status === "cancelled") return;
     await new Promise((r) => setTimeout(r, 600));
   }
@@ -241,11 +282,21 @@ function showProgress(t) {
   const active = t.status === "queued" || t.status === "running";
   $("progress").hidden = !active;
   if (!active) return;
-  $("bar").style.width = `${t.stage === "sweep" ? 6 + 94 * t.done / t.total : 3}%`;
-  let text = "Waiting for the test before this one to finish.";
-  if (t.stage === "replay") text = "Simulating the street with and without the deliveries.";
-  if (t.stage === "sweep") text = `Finding the limit: ${t.done} of ${t.total} simulated hours done.`;
+  const done = t.stage === "sweep" ? 0.06 + 0.94 * t.done / t.total : 0.03;
+  $("bar").style.transform = `scaleX(${done})`;
+  $("bar-box").setAttribute("aria-valuenow", Math.round(100 * done));
+  let text = "Waiting for the test before this one to finish\u2026";
+  if (t.stage === "replay") text = "Simulating the street with and without the deliveries\u2026";
+  if (t.stage === "sweep") text = `Finding the limit: ${t.done} of ${t.total} simulated hours done\u2026`;
+  announce(t.stage === "sweep" ? "Finding the limit. The replay is ready below." : text);
   if ($("progress-text").textContent !== text) $("progress-text").textContent = text;
+}
+
+function limitCell(d, r) {
+  const td = html("td", {}, d.limit === null ? `none up to ${r.max_level}` : `about ${d.limit}`);
+  const [lo, hi] = d.limit_range ?? [null, null];
+  if (lo !== null) td.append(html("small", { className: "sub" }, hi === null ? `could be ${lo} or more` : lo === hi ? "" : `likely ${lo} to ${hi}`));
+  return td;
 }
 
 function showResult(t) {
@@ -255,6 +306,8 @@ function showResult(t) {
   for (const el of document.querySelectorAll(".needs-sweep")) el.hidden = false;
   $("headline").textContent = r.headline;
   $("alternative").textContent = r.alternative;
+  document.title = `${r.headline} | CityLab`;
+  announce(`Test finished. ${r.headline} ${r.alternative}`);
 
   const row = (k) => {
     const d = o[k], base = k === "today";
@@ -267,16 +320,16 @@ function showResult(t) {
       cell(mmss(d.trip_s), Math.round(100 * (d.trip_s - o.today.trip_s) / o.today.trip_s), -d.speed_change_pct > r.limits.speed_drop_pct),
       cell(mmss(d.slow_trip_s), Math.round(d.slow_trip_change_pct), d.slow_trip_change_pct > r.limits.slow_trip_rise_pct),
       html("td", {}, base ? "0" : String(Math.round(d.served_per_h))),
-      html("td", {}, base ? "" : d.limit === null ? `none up to ${r.max_level}` : `about ${d.limit}`));
+      base ? html("td") : limitCell(d, r));
   };
   $("compare").replaceChildren(
     html("thead", {}, html("tr", {}, html("td"), ...["Average bus trip", "Slowest 1 in 10 trips", "Trucks that got a spot, per hour", "Limit, deliveries an hour"].map((h) => html("th", { scope: "col" }, h)))),
     html("tbody", {}, ...Object.keys(OPTIONS).map(row)));
   $("compare-note").textContent = `Trip times are for the whole ${r.trip_miles}-mile stretch, at ${t.request.level} deliveries an hour. ` +
-    `Buses count as unreliable when average speed drops more than ${r.limits.speed_drop_pct}% or the slowest trips take more than ${r.limits.slow_trip_rise_pct}% longer.`;
+    `Buses count as unreliable when average speed drops more than ${r.limits.speed_drop_pct}% or the slowest trips take more than ${r.limits.slow_trip_rise_pct}% longer. ` +
+    "The likely range shows how far the limit moves when the random events in the simulation change. It does not cover errors in the model itself.";
 
-  const c = o.curb;
-  state.measure = c.breaks_here && c.slow_trip_change_pct <= r.limits.slow_trip_rise_pct ? "speed" : "slow_trip";
+  state.measure = crossing(r, "speed") < crossing(r, "slow_trip") ? "speed" : "slow_trip";   // the one that sets the limit
   drawChart();
   drawBars(r);
   drawCaveats(t);
@@ -289,6 +342,7 @@ function drawBars(r) {
   if ($("where").hidden) return;
   const [a, b] = r.options.curb.lane_changes, max = lost[0][1];
   const onSite = lost.filter(([k]) => chosen.has(k)).length;
+  $("where-title").textContent = `Buses lose the most time from ${lost[0][0]}`;
   $("where-note").textContent = `Extra delay per bus trip with trucks in the curb lane. ${onSite === lost.length ? "All of these are blocks you chose" : `${onSite} of these ${lost.length} are blocks you chose`}. ` +
     `Buses have to pull out around the trucks: ${b.toFixed(0)} lane changes per trip, up from ${a.toFixed(0)}.`;
   $("bars").replaceChildren(...lost.flatMap(([k, v]) => {
@@ -311,24 +365,42 @@ function drawCaveats(t) {
     if (o.trips_missing > 0) items.push(`${plural(o.trips_missing, "bus trip")} did not finish with trucks ${where} and are missing from the averages, so real delays would be worse.`);
   }
   const empty = r.side_streets.filter((s) => !s.has_traffic).map((s) => s.name);
-  if (empty.length) items.push(`The model has no traffic of its own on ${list(empty)}, so it can't show how trucks there would hold up other drivers.`);
+  if (empty.length) items.push(`The model has no traffic of its own on ${list(empty)}, so it can\u2019t show how trucks there would hold up other drivers.`);
   items.push("Pedestrians, right turns across the curb lane and signal timing are simplified.");
   $("caveat-list").replaceChildren(...items.map((i) => html("li", {}, i)));
   $("run-full").hidden = !quick;
 }
 
 // ---------------------------------------------------------------- chart
+/** Deliveries an hour at which curb lane loading passes one measure's limit; Infinity if it never does. */
+function crossing(r, measure) {
+  const slow = measure === "slow_trip", limit = slow ? r.limits.slow_trip_rise_pct : r.limits.speed_drop_pct;
+  const pts = r.options.curb.curve.map((p) => [p.level, slow ? p.slow_trip : -p.speed]);
+  const i = pts.findIndex(([, v]) => v > limit);
+  if (i < 1) return Infinity;
+  const [[x0, v0], [x1, v1]] = [pts[i - 1], pts[i]];
+  return x0 + (x1 - x0) * (limit - v0) / (v1 - v0);
+}
+
 function drawChart() {
   const r = state.test?.result;
   if (!r) return;
   const m = state.measure, slow = m === "slow_trip", o = r.options;
   const limit = slow ? r.limits.slow_trip_rise_pct : r.limits.speed_drop_pct;
   for (const b of document.querySelectorAll("[data-measure]")) b.setAttribute("aria-pressed", b.dataset.measure === m);
-  $("chart-note").textContent = `${slow ? "How much longer the slowest 1 in 10 bus trips take" : "How much slower the average bus is"} than today, as deliveries increase. Above the red line, buses count as unreliable.`;
+  $("chart-note").textContent = `${slow ? "How much longer the slowest 1 in 10 bus trips take" : "How much slower the average bus is"} than today, as deliveries increase. Above the red line, buses count as unreliable. Shading shows the likely range.`;
+  const at = crossing(r, m), other = crossing(r, slow ? "speed" : "slow_trip");
+  const subject = slow ? "The slowest trips" : "Average bus speed";
+  $("chart-title").textContent = at === Infinity ? `${subject} ${slow ? "stay" : "stays"} within the limit up to ${r.max_level} deliveries an hour`
+    : `${subject} ${slow ? "pass" : "passes"} the limit at about ${Math.round(at)} deliveries an hour`;
+  if (other < at) $("chart-note").textContent += ` ${slow ? "Average speed passes its limit" : "The slowest trips pass their limit"} first, at about ${Math.round(other)}.`;
+  $("chart-source").textContent = `Source: CityLab simulation in SUMO, ${state.test.request.precision === "full" ? 12 : 4} simulated hours per point, October 2025 conditions.`;
   const val = (p) => slow ? p.slow_trip : -p.speed;
   const W = Math.max(320, $("chart").clientWidth), narrow = W < 620, H = 330;
   const L = 52, R = narrow ? 14 : 190, T = 14, B = 52;
-  const all = [...o.curb.curve, ...o.side.curve].map(val);
+  /** Likely range of a point, low to high as drawn. Tests saved before ranges existed have none. */
+  const band = (p) => slow ? p.slow_trip_range : p.speed_range && [-p.speed_range[1], -p.speed_range[0]];
+  const all = [...o.curb.curve, ...o.side.curve].flatMap((p) => [val(p), ...(band(p) ?? [])]);
   const hi = Math.max(limit * 1.4, ...all) * 1.08, lo = Math.min(0, ...all) * 1.15;
   const x = (v) => L + (W - L - R) * Math.sqrt(v / r.max_level), y = (v) => T + (H - T - B) * (hi - v) / (hi - lo);
   const el = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${r.headline} ${r.alternative}` });
@@ -346,9 +418,15 @@ function drawChart() {
   }
   el.append(svg("text", { x: L, y: H - 8 }, narrow ? "Deliveries an hour" : "Deliveries an hour (spacing narrows to the right)"));
   el.append(svg("line", { x1: x(level), x2: x(level), y1: T, y2: H - B, stroke: "#1c2b27", "stroke-dasharray": "2 4" }),
-    svg("text", { x: x(level) + 6, y: T + 10, class: "strong" }, `Your setup: ${level}`));
+    svg("text", { x: x(level) + 6, y: T + 10, class: "strong halo" }, `Your setup: ${level}`));
   el.append(svg("line", { x1: L, x2: W - R, y1: y(limit), y2: y(limit), stroke: "#c42f2f", "stroke-width": 2 }),
     svg("text", { x: L + 6, y: y(limit) - 7, class: "limit" }, `Limit ${signed(limit)}`));
+  for (const [k, color] of [["side", "#1baf7a"], ["curb", "#eb6834"]]) {
+    const c = o[k].curve;
+    if (!band(c[0])) continue;
+    const edge = [...c.map((p) => [p.level, band(p)[1]]), ...[...c].reverse().map((p) => [p.level, band(p)[0]])];
+    el.append(svg("path", { d: `M${edge.map(([a, b]) => `${x(a)} ${y(b)}`).join("L")}Z`, fill: color, "fill-opacity": 0.16 }));
+  }
   const ends = [];
   for (const [k, color, dash] of [["side", "#1baf7a", "7 5"], ["curb", "#eb6834", ""]]) {
     const pts = o[k].curve.map((p) => [x(p.level), y(val(p))]);
@@ -374,7 +452,7 @@ function drawChart() {
     tip.style.left = `${Math.max(0, at > W / 2 ? at - 262 : at + 12)}px`;
     tip.replaceChildren(html("b", {}, `${o.curb.curve[i].level} deliveries an hour`), ...["curb", "side"].map((k) => {
       const p = o[k].curve[i];
-      return html("div", {}, chip(k), `${signed(+val(p).toFixed(1))}, ${Math.round(p.served)} trucks got a spot`);
+      return html("div", {}, chip(k), `${signed(Math.round(val(p)))}${band(p) ? ` (${band(p).map((v) => signed(Math.round(v))).join(" to ")})` : ""}, ${Math.round(p.served)} trucks`);
     }));
   });
   el.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
@@ -450,7 +528,7 @@ function layoutReplay() {
     ctx.stroke();
   }
   ctx.fillStyle = "#51605b";
-  ctx.font = "500 13px Overpass, sans-serif";
+  ctx.font = "500 14px Overpass, sans-serif";
   ctx.textAlign = "center";
   let last = -99;
   for (const s of r.streets) {
@@ -533,11 +611,13 @@ $("play").addEventListener("click", () => setPlaying(!player.playing));
 $("scrub").addEventListener("input", () => { player.t = Number($("scrub").value); drawReplay(); });
 
 // ---------------------------------------------------------------- history and start
+const when = (s) => new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(s.replace(" ", "T")));
+
 async function loadHistory() {
   const tests = (await api("/api/tests")).filter((t) => t.id !== state.test?.id);
   $("history").hidden = !tests.length;
   $("history-list").replaceChildren(...tests.map((t) => html("li", {}, html("a", { href: `#test=${t.id}` },
-    html("b", {}, t.headline || "Still running"), html("span", {}, t.created),
+    html("b", {}, t.headline || "Still running"), html("span", {}, when(t.created)),
     html("span", {}, `${describeRequest(t)}${t.request.precision === "full" ? ", full test" : ""}`)))));
 }
 
@@ -546,19 +626,26 @@ $("setup").addEventListener("input", describeSetup);
 $("clear").addEventListener("click", () => { state.blocks.clear(); paintBlocks(); });
 $("cancel").addEventListener("click", () => state.test && api(`/api/tests/${state.test.id}/cancel`, {}).catch((e) => showError(e.message)));
 $("run-full").addEventListener("click", () => {
+  $("run-full").disabled = true;
   const r = state.test.request;   // the setup these results are for, not later edits
-  api("/api/tests", { ...r, precision: "full" }).then(({ id }) => { location.hash = `test=${id}`; scrollTo(0, 0); }).catch((e) => showError(e.message));
+  api("/api/tests", { ...r, precision: "full" }).then(({ id }) => { location.hash = `test=${id}`; scrollTo(0, 0); }).catch((e) => showError(e.message)).finally(() => { $("run-full").disabled = false; });
 });
 let resizing;
-addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(() => { layoutReplay(); drawChart(); }, 120); });
+addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(() => { if (state.corridor) drawMap(); layoutReplay(); drawChart(); }, 120); });
 
 function route() {
   showError();
   const m = location.hash.match(/^#test=([\w-]+)$/);
   if (m) return openTest(m[1]).then(() => loadHistory());
+  const plan = location.hash.match(/^#plan=(.+)$/);
+  if (plan) { state.poll++; return openPlan(plan[1]).then(() => loadHistory()); }
   return null;
 }
-addEventListener("hashchange", () => { scrollTo(0, 0); route()?.catch((e) => showError(e.message)); });
+addEventListener("hashchange", () => {
+  scrollTo(0, 0);
+  route()?.catch((e) => showError(e.message));
+});
+document.querySelector(".skip").addEventListener("click", (e) => { e.preventDefault(); $("level").focus(); });
 
 async function start() {
   await document.fonts.load("500 13px Overpass");

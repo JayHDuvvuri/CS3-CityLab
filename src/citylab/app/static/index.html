@@ -3,43 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e3e8e2">
 <title>CityLab</title>
+<link rel="preload" href="/overpass.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300573f'/%3E%3Crect x='6' y='11' width='20' height='10' rx='2' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/app.css">
 </head>
 <body>
+<a class="skip" href="#level">Skip the map</a>
+<p id="status" class="sr" role="status"></p>
 <aside class="map" aria-label="Map of the avenue">
   <div class="map-head">
     <div id="corridors" class="signs" role="group" aria-label="Avenue"></div>
-    <p id="map-hint">Click the blocks where deliveries could stop.</p>
+    <p id="map-hint" role="status">Click the blocks where trucks could stop.</p>
   </div>
-  <div class="map-scroll"><svg id="map" role="group" aria-label="Blocks"></svg></div>
+  <div class="map-scroll"><svg id="map" role="group" aria-label="Blocks. Use the arrow keys to move and Space to choose."></svg></div>
   <ul class="key">
-    <li><i class="k-open"></i>Can be chosen</li>
-    <li><i class="k-curb"></i>Deliveries stop here</li>
-    <li><i class="k-stop"></i>Bus stop, not available</li>
-    <li><i class="k-side"></i>Side-street alternative</li>
+    <li><i aria-hidden="true" class="k-open"></i>Available</li>
+    <li><i aria-hidden="true" class="k-curb"></i>Trucks stop here</li>
+    <li><i aria-hidden="true" class="k-stop"></i>Bus stop, unavailable</li>
+    <li><i aria-hidden="true" class="k-side"></i>Side-street alternative</li>
   </ul>
 </aside>
 
 <main>
   <header>
-    <p class="brand">CityLab</p>
+    <p class="brand" translate="no">CityLab</p>
     <h1>What happens to the bus if trucks can stop here?</h1>
-    <p class="intro">Choose blocks on the map and describe the deliveries. CityLab simulates the street with
-      and without them, finds the point where buses become unreliable, and checks whether side streets work better.</p>
+    <p class="intro">Choose blocks and describe the deliveries. CityLab simulates the street, finds how many
+      deliveries buses can cope with, and checks whether side streets work better.</p>
   </header>
 
   <form id="setup">
     <p class="sentence">
       Let trucks stop in the curb lane on <output id="n-blocks">0 blocks</output> of
       <span id="street-name"></span>, with
-      <label><span class="sr">Deliveries an hour</span><input id="level" type="number" min="1" max="144" step="1" value="36" required></label>
+      <label><span class="sr">Deliveries an hour</span><input id="level" name="level" autocomplete="off" inputmode="numeric" type="number" min="1" max="144" step="1" value="36" required></label>
       deliveries an hour staying
-      <label><span class="sr">Minutes per delivery</span><input id="minutes" type="number" min="2" max="30" step="1" value="10" required></label>
+      <label><span class="sr">Minutes per delivery</span><input id="minutes" name="minutes" autocomplete="off" inputmode="numeric" type="number" min="2" max="30" step="1" value="10" required></label>
       minutes each, during
-      <label><span class="sr">Time of day</span><select id="period"><option value="peak">rush hour</option><option value="off_peak">off-peak hours</option></select></label>
-      with <label><span class="sr">Traffic</span><select id="traffic"></select></label>.
+      <label><span class="sr">Time of day</span><select id="period" name="period" autocomplete="off"><option value="peak">rush hour</option><option value="off_peak">off-peak hours</option></select></label>
+      with <label><span class="sr">Traffic</span><select id="traffic" name="traffic" autocomplete="off"></select></label>.
     </p>
     <p id="capacity" class="note"></p>
     <div class="actions">
@@ -54,8 +58,8 @@
     <p id="form-error" class="error" role="alert" hidden></p>
   </form>
 
-  <section id="progress" hidden aria-live="polite">
-    <div class="bar"><i id="bar"></i></div>
+  <section id="progress" hidden>
+    <div class="bar" id="bar-box" role="progressbar" aria-label="Test progress" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div>
     <p><span id="progress-text"></span> <button type="button" id="cancel" class="plain">Stop the test</button></p>
   </section>
 
@@ -81,25 +85,26 @@
       </div>
       <div class="strips" id="strips"></div>
       <ul class="key row">
-        <li><i class="v-bus"></i>Bus</li><li><i class="v-truck"></i>Delivery truck</li>
-        <li><i class="v-block"></i>Illegally stopped vehicle</li><li><i class="v-car"></i>Other traffic</li>
-        <li><i class="v-lane"></i>Bus lane</li>
+        <li><i aria-hidden="true" class="v-bus"></i>Bus</li><li><i aria-hidden="true" class="v-truck"></i>Delivery truck</li>
+        <li><i aria-hidden="true" class="v-block"></i>Illegally stopped vehicle</li><li><i aria-hidden="true" class="v-car"></i>Other traffic</li>
+        <li><i aria-hidden="true" class="v-lane"></i>Bus lane</li>
       </ul>
     </section>
 
     <section id="limits" class="needs-sweep">
-      <div class="h-row"><h2>Where the limit is</h2>
+      <div class="h-row"><h2 id="chart-title"></h2>
         <div class="toggle" role="group" aria-label="Measure">
           <button type="button" data-measure="slow_trip">Slowest trips</button>
           <button type="button" data-measure="speed">Average speed</button>
         </div></div>
       <p id="chart-note" class="note"></p>
       <div id="chart"></div>
+      <p id="chart-source" class="note"></p>
       <details><summary>Show the numbers</summary><div class="table-wrap"><table id="numbers"></table></div></details>
     </section>
 
     <section id="where" class="needs-sweep">
-      <h2>Where buses lose the time</h2>
+      <h2 id="where-title"></h2>
       <p id="where-note" class="note"></p>
       <div id="bars"></div>
     </section>
