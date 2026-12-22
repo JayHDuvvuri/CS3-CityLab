@@ -12,6 +12,10 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=7"]
+# scripts/demo.py: network geometry (sumolib) and video frames (cairocffi).
+# Also needs SUMO (eclipse-sumo), ffmpeg on PATH for --video, and the cairo
+# C library (for example `brew install cairo`).
+demo = ["sumolib>=1.20", "cairocffi>=1.6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
