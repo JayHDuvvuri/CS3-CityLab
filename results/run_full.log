@@ -1,0 +1,30 @@
+done M2_N_01 exit=0
+done M2_N_02 exit=0
+done M2_N_03 exit=0
+done M2_N_04 exit=0
+done M2_N_05 exit=0
+done M2_S_01 exit=0
+done M2_S_02 exit=0
+done M2_S_03 exit=0
+done M2_S_04 exit=0
+done M2_S_05 exit=0
+done M2_S_06 exit=0
+done M4_N_01 exit=0
+done M4_N_02 exit=0
+scripts/run_full_routes.sh: line 8: 27288 Killed: 9               .venv/bin/python scripts/run_ace_rediscovery.py --data-dir data/ace_m2_m4_full --corridor "$cid" --param "bus_dwell_s@peak=10,30,60,90,120,180,240" --param "bus_dwell_s@off_peak=10,30,60,90,120,180,240" --param "background_scale=0.1,0.3,0.6" --obstruction-option fit_pre --pre-obstruction 0,1,2,4 --seeds 1 --workers "${WORKERS:-10}" --out "results/full/${cid}.json" > "results/full/run_${cid}.log" 2>&1
+done M4_N_03 exit=137
+done M4_N_04 exit=0
+done M4_N_05 exit=0
+done M4_N_06 exit=0
+done M4_N_07 exit=0
+done M4_N_08 exit=0
+done M4_S_01 exit=0
+done M4_S_02 exit=0
+done M4_S_03 exit=0
+done M4_S_04 exit=0
+done M4_S_05 exit=0
+done M4_S_06 exit=0
+done M4_S_07 exit=0
+done M4_S_08 exit=0
+done M4_S_09 exit=0
+ALL DONE

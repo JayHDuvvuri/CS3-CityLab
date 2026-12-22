@@ -156,7 +156,9 @@ what changing it would affect. All of them stay configurable.
 
 - **Decision:** one model per route, direction, and MTA timepoint pair, 30
   candidate segments (pairs with at least 7 of 9 pre and 7 of 9 post
-  months). 28 are built; 2 terminal segments are excluded because the GTFS
+  months; pairs are grouped when they share one timepoint and the other
+  end is within 200 m, so a timepoint moved by a block does not split a
+  segment). 28 are built; 2 terminal segments are excluded because the GTFS
   path is 1.57 and 1.92 times the MTA road distance (terminal loops that
   changed during the window).
 - Path: the GTFS shape, snapped every 100 m to direction-consistent bus
@@ -176,8 +178,10 @@ what changing it would affect. All of them stay configurable.
   `background_scale` 0.3, 0.6, 0.9, pre-period obstruction 0, 0.5, 1, 2, 4,
   8 per hour, 2 seeds. The low edges were extended below the first run's
   fitted boundary values (0.5).
-- Full routes: dwell per period 10, 30, 60, 90, 120 s, `background_scale`
-  0.1, 0.3, 0.6, pre-period obstruction 0, 1, 2, 4 per hour, 1 seed.
+- Full routes: dwell per period 10, 30, 60, 90, 120, 180, 240 s,
+  `background_scale` 0.1, 0.3, 0.6, pre-period obstruction 0, 1, 2, 4 per
+  hour, 1 seed. Dwell was extended to 240 s after limited-stop segments
+  could not reach observed speeds at 120 s.
 
 ## 12. Stress test (next milestone)
 

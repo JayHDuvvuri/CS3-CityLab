@@ -61,6 +61,20 @@ The rediscovery test has been run on M2/M4:
 
 Every modeling and data decision: [docs/decisions.md](docs/decisions.md).
 
+Headline numbers (pre 2024-08 to 2024-12, post 2025-08 to 2025-12; change
+in bus speed; see the results documents for the caveats):
+
+| scope | observed | predicted (Option C) | error |
+|-------|---------:|---------------------:|------:|
+| 5 Av southbound, 72 to 41/42 St | +0.036 mph | +0.184 mph | +0.148 mph |
+| Madison Av northbound, 28/32 to 57/58 St | +0.417 mph | +0.264 mph | -0.153 mph |
+| Full routes, 28 segments, M2 and M4 | +0.044 mph | +0.271 mph | +0.227 mph |
+
+The prediction depends strongly on the unobserved pre-camera obstruction
+rate (Option D spans about 0.7 to 0.85 mph on the midtown segments), and on
+the full routes a few segments whose fits sit on grid edges account for most
+of the error.
+
 ## Second milestone: stress-testing a proposed curb change
 
 `citylab.stress` and `scripts/stress_test.py` take a calibrated corridor and

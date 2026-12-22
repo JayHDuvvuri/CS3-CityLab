@@ -1,0 +1,339 @@
+{
+  "corridor_id": "M2_N_03",
+  "corridor_name": "M2 N: MADISON AV/E 58 ST to MADISON AV/E 95 ST",
+  "adapter": "sumo",
+  "data_sources": [
+    "camera_start: data.ny.gov ki2b-sg5y implementation_date for M2 and M4, and first M2/M4 records in kh8p-hcbm (checked 2026-12-21); the announced warning start (2025-04-28, https://www.mta.info/press-release/mta-announces-automated-camera-enforcement-expanding-two-manhattan-bus-routes) is not what the data shows, see docs/corridor_candidates.md. enforcement_start: https://www.mta.info/press-release/automated-camera-enforcement-fines-begin-july-18-two-manhattan-bus-routes (read via the Internet Archive). Corridor chosen in docs/decisions.md.",
+    "data.ny.gov 58t6-89vi downloaded 2026-12-21",
+    "data.ny.gov kufs-yh3x downloaded 2026-12-21"
+  ],
+  "generated_at": "2026-12-21T10:47:47+00:00",
+  "calibration": {
+    "params": {
+      "bus_dwell_s@peak": 60.0,
+      "bus_dwell_s@off_peak": 120.0,
+      "background_scale": 0.6
+    },
+    "rmse_mph": 0.3943311495731856,
+    "n_targets": 10,
+    "n_candidates": 2352,
+    "n_failed_candidates": 0,
+    "obstruction_option": "fit_pre",
+    "fitted_pre_obstruction": {
+      "off_peak": 0.0,
+      "peak": 4.0
+    },
+    "near_best": [
+      {
+        "bus_dwell_s@peak": 60.0,
+        "bus_dwell_s@off_peak": 90.0,
+        "background_scale": 0.6,
+        "pre_obstruction_rate:off_peak": 4.0,
+        "pre_obstruction_rate:peak": 4.0,
+        "rmse_mph": 0.3973664280398149
+      },
+      {
+        "bus_dwell_s@peak": 60.0,
+        "bus_dwell_s@off_peak": 120.0,
+        "background_scale": 0.6,
+        "pre_obstruction_rate:off_peak": 0.0,
+        "pre_obstruction_rate:peak": 4.0,
+        "rmse_mph": 0.3943311495731856
+      },
+      {
+        "bus_dwell_s@peak": 90.0,
+        "bus_dwell_s@off_peak": 120.0,
+        "background_scale": 0.3,
+        "pre_obstruction_rate:off_peak": 0.0,
+        "pre_obstruction_rate:peak": 1.0,
+        "rmse_mph": 0.4005179393127605
+      }
+    ],
+    "observed_pre": [
+      {
+        "month": "2024-08",
+        "time_period": "off_peak",
+        "speed_mph": 6.084
+      },
+      {
+        "month": "2024-08",
+        "time_period": "peak",
+        "speed_mph": 7.3536
+      },
+      {
+        "month": "2024-09",
+        "time_period": "off_peak",
+        "speed_mph": 5.6213
+      },
+      {
+        "month": "2024-09",
+        "time_period": "peak",
+        "speed_mph": 6.5146999999999995
+      },
+      {
+        "month": "2024-10",
+        "time_period": "off_peak",
+        "speed_mph": 5.364
+      },
+      {
+        "month": "2024-10",
+        "time_period": "peak",
+        "speed_mph": 6.5299
+      },
+      {
+        "month": "2024-11",
+        "time_period": "off_peak",
+        "speed_mph": 5.6752
+      },
+      {
+        "month": "2024-11",
+        "time_period": "peak",
+        "speed_mph": 6.8896
+      },
+      {
+        "month": "2024-12",
+        "time_period": "off_peak",
+        "speed_mph": 6.1372
+      },
+      {
+        "month": "2024-12",
+        "time_period": "peak",
+        "speed_mph": 7.2979
+      }
+    ],
+    "simulated_pre": [
+      {
+        "month": "2024-08",
+        "time_period": "off_peak",
+        "speed_mph": 5.4881716801277785
+      },
+      {
+        "month": "2024-08",
+        "time_period": "peak",
+        "speed_mph": 6.918224876191861
+      },
+      {
+        "month": "2024-09",
+        "time_period": "off_peak",
+        "speed_mph": 5.440406612976414
+      },
+      {
+        "month": "2024-09",
+        "time_period": "peak",
+        "speed_mph": 6.779018134996935
+      },
+      {
+        "month": "2024-10",
+        "time_period": "off_peak",
+        "speed_mph": 5.4491896536858855
+      },
+      {
+        "month": "2024-10",
+        "time_period": "peak",
+        "speed_mph": 6.915890678622946
+      },
+      {
+        "month": "2024-11",
+        "time_period": "off_peak",
+        "speed_mph": 5.976743694806415
+      },
+      {
+        "month": "2024-11",
+        "time_period": "peak",
+        "speed_mph": 6.958912011961523
+      },
+      {
+        "month": "2024-12",
+        "time_period": "off_peak",
+        "speed_mph": 5.387715792071649
+      },
+      {
+        "month": "2024-12",
+        "time_period": "peak",
+        "speed_mph": 6.991117076429113
+      }
+    ]
+  },
+  "observed_post": [
+    {
+      "month": "2025-08",
+      "time_period": "off_peak",
+      "speed_mph": 6.407
+    },
+    {
+      "month": "2025-08",
+      "time_period": "peak",
+      "speed_mph": 7.592399999999999
+    },
+    {
+      "month": "2025-09",
+      "time_period": "off_peak",
+      "speed_mph": 5.6125
+    },
+    {
+      "month": "2025-09",
+      "time_period": "peak",
+      "speed_mph": 6.9467
+    },
+    {
+      "month": "2025-10",
+      "time_period": "off_peak",
+      "speed_mph": 5.0712
+    },
+    {
+      "month": "2025-10",
+      "time_period": "peak",
+      "speed_mph": 6.5611
+    },
+    {
+      "month": "2025-11",
+      "time_period": "off_peak",
+      "speed_mph": 5.316
+    },
+    {
+      "month": "2025-11",
+      "time_period": "peak",
+      "speed_mph": 6.7952
+    },
+    {
+      "month": "2025-12",
+      "time_period": "off_peak",
+      "speed_mph": 5.566499999999999
+    },
+    {
+      "month": "2025-12",
+      "time_period": "peak",
+      "speed_mph": 6.8377
+    }
+  ],
+  "predicted_post": [
+    {
+      "month": "2025-08",
+      "time_period": "off_peak",
+      "speed_mph": 4.838123786350755
+    },
+    {
+      "month": "2025-08",
+      "time_period": "peak",
+      "speed_mph": 7.498490310936864
+    },
+    {
+      "month": "2025-09",
+      "time_period": "off_peak",
+      "speed_mph": 4.848806621620838
+    },
+    {
+      "month": "2025-09",
+      "time_period": "peak",
+      "speed_mph": 7.637752396234994
+    },
+    {
+      "month": "2025-10",
+      "time_period": "off_peak",
+      "speed_mph": 4.827735973604967
+    },
+    {
+      "month": "2025-10",
+      "time_period": "peak",
+      "speed_mph": 7.108687991559671
+    },
+    {
+      "month": "2025-11",
+      "time_period": "off_peak",
+      "speed_mph": 5.377870408291135
+    },
+    {
+      "month": "2025-11",
+      "time_period": "peak",
+      "speed_mph": 7.538612060153853
+    },
+    {
+      "month": "2025-12",
+      "time_period": "off_peak",
+      "speed_mph": 5.51895906122421
+    },
+    {
+      "month": "2025-12",
+      "time_period": "peak",
+      "speed_mph": 7.978558179663263
+    }
+  ],
+  "comparisons": [
+    {
+      "time_period": "off_peak",
+      "n_pre_months": 5,
+      "n_post_months": 5,
+      "observed_pre_mph": 5.776339999999999,
+      "observed_post_mph": 5.59464,
+      "simulated_pre_mph": 5.548445486733629,
+      "predicted_post_mph": 5.0822991702183815,
+      "observed_change_mph": -0.1816999999999993,
+      "predicted_change_mph": -0.46614631651524707,
+      "error_mph": -0.28444631651524777,
+      "abs_error_mph": 0.28444631651524777,
+      "observed_change_pct": -3.1455904603953253,
+      "predicted_change_pct": -8.401385895018814,
+      "error_pct_points": -5.255795434623488
+    },
+    {
+      "time_period": "peak",
+      "n_pre_months": 5,
+      "n_post_months": 5,
+      "observed_pre_mph": 6.917140000000001,
+      "observed_post_mph": 6.94662,
+      "simulated_pre_mph": 6.912632555640475,
+      "predicted_post_mph": 7.552420187709728,
+      "observed_change_mph": 0.029479999999999507,
+      "predicted_change_mph": 0.639787632069253,
+      "error_mph": 0.6103076320692535,
+      "abs_error_mph": 0.6103076320692535,
+      "observed_change_pct": 0.4261877018536491,
+      "predicted_change_pct": 9.255339798832615,
+      "error_pct_points": 8.829152096978966
+    },
+    {
+      "time_period": "all",
+      "n_pre_months": 10,
+      "n_post_months": 10,
+      "observed_pre_mph": 6.34674,
+      "observed_post_mph": 6.27063,
+      "simulated_pre_mph": 6.2305390211870515,
+      "predicted_post_mph": 6.3173596789640545,
+      "observed_change_mph": -0.0761099999999999,
+      "predicted_change_mph": 0.08682065777700299,
+      "error_mph": 0.16293065777700289,
+      "abs_error_mph": 0.16293065777700289,
+      "observed_change_pct": -1.1991983285907395,
+      "predicted_change_pct": 1.3934694491402413,
+      "error_pct_points": 2.5926677777309806
+    }
+  ],
+  "wall_time_s": 208.5,
+  "seeds": 1,
+  "workers": 10,
+  "param_grid": {
+    "bus_dwell_s@peak": [
+      10.0,
+      30.0,
+      60.0,
+      90.0,
+      120.0,
+      180.0,
+      240.0
+    ],
+    "bus_dwell_s@off_peak": [
+      10.0,
+      30.0,
+      60.0,
+      90.0,
+      120.0,
+      180.0,
+      240.0
+    ],
+    "background_scale": [
+      0.1,
+      0.3,
+      0.6
+    ]
+  }
+}

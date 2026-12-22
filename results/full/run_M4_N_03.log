@@ -1,0 +1,32 @@
+  [calibration] candidate 117/2352, 210 unique runs, 98 s
+  [calibration] candidate 234/2352, 355 unique runs, 161 s
+  [calibration] candidate 351/2352, 495 unique runs, 234 s
+  [calibration] candidate 468/2352, 535 unique runs, 255 s
+  [calibration] candidate 585/2352, 535 unique runs, 255 s
+  [calibration] candidate 702/2352, 575 unique runs, 284 s
+  [calibration] candidate 819/2352, 595 unique runs, 299 s
+  [calibration] candidate 936/2352, 595 unique runs, 299 s
+  [calibration] candidate 1053/2352, 655 unique runs, 342 s
+  [calibration] candidate 1170/2352, 655 unique runs, 342 s
+  [calibration] candidate 1287/2352, 655 unique runs, 342 s
+  [calibration] candidate 1404/2352, 715 unique runs, 386 s
+  [calibration] candidate 1521/2352, 715 unique runs, 386 s
+  [calibration] candidate 1638/2352, 715 unique runs, 386 s
+  [calibration] candidate 1755/2352, 775 unique runs, 433 s
+  [calibration] candidate 1872/2352, 775 unique runs, 433 s
+  [calibration] candidate 1989/2352, 775 unique runs, 433 s
+  [calibration] candidate 2106/2352, 835 unique runs, 479 s
+  [calibration] candidate 2223/2352, 835 unique runs, 479 s
+  [calibration] candidate 2340/2352, 835 unique runs, 479 s
+Corridor: M4_N_03 (M4 N: MADISON AV/E 95 ST to CENTRAL PARK NORTH/5 AV)
+Adapter: sumo
+Data sources: camera_start: data.ny.gov ki2b-sg5y implementation_date for M2 and M4, and first M2/M4 records in kh8p-hcbm (checked 2026-12-21); the announced warning start (2025-04-28, https://www.mta.info/press-release/mta-announces-automated-camera-enforcement-expanding-two-manhattan-bus-routes) is not what the data shows, see docs/corridor_candidates.md. enforcement_start: https://www.mta.info/press-release/automated-camera-enforcement-fines-begin-july-18-two-manhattan-bus-routes (read via the Internet Archive). Corridor chosen in docs/decisions.md., data.ny.gov 58t6-89vi downloaded 2026-12-21, data.ny.gov kufs-yh3x downloaded 2026-12-21
+Calibrated params: {'bus_dwell_s@peak': 30.0, 'bus_dwell_s@off_peak': 30.0, 'background_scale': 0.6}  (pre RMSE 0.639 mph)
+Pre-period obstruction: option fit_pre, fitted {'off_peak': 0.0, 'peak': 0.0}
+
+period      obs chg mph  pred chg mph  error mph   obs %  pred %  err pp
+off_peak          0.020        -0.356     -0.376    0.37   -6.16   -6.53
+peak             -0.122         0.060      0.181   -2.07    1.11    3.19
+all              -0.051        -0.148     -0.097   -0.91   -2.66   -1.75
+
+Wrote results/full/M4_N_03.json
