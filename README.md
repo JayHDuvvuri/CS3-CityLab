@@ -84,6 +84,33 @@ several traffic levels, find the level at which bus reliability breaks
 diagnostics without a language model, and rerun with a candidate fix.
 Example (hypothetical proposal): [docs/results_stress_test.md](docs/results_stress_test.md).
 
+## Using the web app
+
+`scripts/app.py` opens a local page where you test a curb change without
+editing files or running simulations by hand.
+
+```
+.venv/bin/pip install -e '.[app]' eclipse-sumo
+.venv/bin/python scripts/app.py        # opens http://127.0.0.1:8321
+```
+
+1. Choose 5 Av or Madison Av, and click the blocks where trucks could stop
+   (blocks with a bus stop are not available).
+2. Fill in the sentence: deliveries an hour, minutes each, time of day, and
+   traffic.
+3. Run the test. You get a verdict, the delivery level where buses become
+   unreliable, a replay of the street three ways (today, trucks in the curb
+   lane, trucks on side streets), where buses lose time, and what the model
+   cannot tell you.
+
+A quick test (4 seeds) takes under a minute on an 11-core laptop and a full
+test (12 seeds) a few minutes. The side-street alternative gets the same
+number of delivery spots as the proposal, and results show how many
+deliveries actually got a spot. If more than 5% of bus trips do not finish,
+buses count as unreliable. Finished tests are saved in `results/app/`; delete
+a folder there to remove a test. The server answers only on this computer. It
+needs the corridor networks and calibration results (see Reproducing).
+
 ## Running the demo
 
 `scripts/demo.py` shows the hypothetical curb-lane-to-loading proposal on

@@ -16,6 +16,11 @@ dev = ["pytest>=7"]
 # Also needs SUMO (eclipse-sumo), ffmpeg on PATH for --video, and the cairo
 # C library (for example `brew install cairo`).
 demo = ["sumolib>=1.20", "cairocffi>=1.6"]
+# scripts/app.py: the local web app. Also needs SUMO (eclipse-sumo).
+app = ["sumolib>=1.20"]
+
+[tool.setuptools.package-data]
+"citylab.app" = ["static/*"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
