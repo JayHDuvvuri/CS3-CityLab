@@ -112,14 +112,15 @@ def test_fcd_command(tmp_path):
 def test_gui_settings_and_command(tmp_path):
     run = _runs(tmp_path)[2]
     vp = {"x": 10.0, "y": 20.0, "zoom": 850.0, "angle": 62.3}
-    path = write_gui_settings(tmp_path / "gui.xml", vp, 50, snapshot=(600, tmp_path / "s.png"))
+    path = write_gui_settings(tmp_path / "gui.xml", vp, 50, snapshot=(600, Path("rel/s.png")))
     root = ET.parse(path).getroot()
     assert root.find("viewport").attrib == {"zoom": "850", "x": "10.00", "y": "20.00", "angle": "62.3"}
     assert root.find("delay").get("value") == "50"
     assert root.find("snapshot").get("time") == "600"
+    assert Path(root.find("snapshot").get("file")).is_absolute()  # sumo-gui resolves relative paths oddly
     cmd = gui_command("sumo-gui", run, path, 0, 2, (1400, 420))
     assert cmd[cmd.index("-g") + 1] == str(path)
-    assert cmd[cmd.index("--window-pos") + 1] == "0,900"  # third window, tiled below the others
+    assert cmd[cmd.index("--window-pos") + 1] == f"0,{25 + 2 * (420 + 8)}"  # third window, stacked below the others
     assert cmd[cmd.index("--window-size") + 1] == "1400,420"
 
 
@@ -181,12 +182,37 @@ def test_write_view(tmp_path):
 
 
 def test_gui_viewport_rotation_and_zoom():
+    # north-south corridor: rotate by -90 so it runs left to right (north on the left)
     v = choose_view([(0, 0), (0, 1000)], [(40, 500)], {}, margin=10)
-    vp = gui_viewport(v, (-5000, -5000, 5000, 5000), (1400, 420))
-    assert vp["angle"] == pytest.approx(90.0)  # north-south corridor rotated to run left to right
-    assert (vp["x"], vp["y"]) == pytest.approx(v.center)
+    net = (-5000, -5000, 5000, 5000)
+    vp = gui_viewport(v, net, (1400, 420), chrome=(0, 0))
+    assert vp["angle"] == pytest.approx(-90.0)
+    assert (vp["x"], vp["y"]) == pytest.approx((20.0, 500.0))
+    # zoom 100 fits the 10 km net into 420 px (0.042 px/m); the frame (1120 m along x 120 m across)
+    # is width-limited at 1400 / 1120 = 1.25 px/m, about 29.8x
+    assert vp["along_m"] == pytest.approx(1120) and vp["across_m"] == pytest.approx(120)
+    assert vp["zoom"] == pytest.approx(100 * 1.25 / 0.042, rel=1e-3)
     smaller = choose_view([(0, 0), (0, 200)], [(40, 100)], {}, margin=10)
-    assert gui_viewport(smaller, (-5000, -5000, 5000, 5000), (1400, 420))["zoom"] > vp["zoom"]
+    assert gui_viewport(smaller, net, (1400, 420), chrome=(0, 0))["zoom"] > vp["zoom"]
+
+
+def test_gui_viewport_diagonal_corridor_frames_tightly():
+    h = 28.0
+    along = [(math.sin(math.radians(h)) * d, math.cos(math.radians(h)) * d) for d in (0, 450, 900)]
+    v = choose_view(along, [], {}, margin=10)
+    vp = gui_viewport(v, (0, 0, 4000, 5000), (1400, 420))
+    assert vp["angle"] == pytest.approx(h - 90)
+    assert vp["along_m"] == pytest.approx(900 + 120)  # rotated extent, not the axis-aligned box
+    assert vp["across_m"] == pytest.approx(80, abs=1e-6)
+    # centre maps back to the middle of the corridor
+    assert (vp["x"], vp["y"]) == pytest.approx(along[1], abs=1e-6)
+
+
+def test_unrotate_inverts_rotation():
+    from citylab.demo import unrotate
+
+    p = (123.4, -56.7)
+    assert unrotate(rotate_to_corridor(p, 28.0), 28.0) == pytest.approx(p)
 
 
 # ---------------------------------------------------------------- FCD and chart

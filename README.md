@@ -105,9 +105,14 @@ calibrated level), 36 deliveries per hour, and seed 0.
   bus counters in each panel come from one seed; the chart is the average
   over the stress test's 12 seeds. Needs ffmpeg on PATH and the cairo
   library (for example `brew install cairo`). About 15 s on a laptop.
-- `--gui` opens one sumo-gui window per run, zoomed to the stretch; press
-  play in each. On macOS, sumo-gui from the eclipse-sumo package needs
-  XQuartz (`brew install --cask xquartz`, then log out and back in).
+- `--gui` opens one sumo-gui window per run, stacked and zoomed to the
+  stretch with north on the left; press play in each. The default window
+  size (1500x310) fits three windows on a 1512x949 screen, so vehicles are
+  small: drag a window larger or scroll to zoom. On macOS, sumo-gui from the
+  eclipse-sumo package needs XQuartz (`brew install --cask xquartz`); then
+  log out and back in, or run `open -a XQuartz` and prefix the command with
+  `DISPLAY=:0`. `--snapshot-at T` saves each window's view at time T to
+  `results/demo/<run>/snapshot.png` and closes it.
 - Options: `--traffic-factor`, `--level`, `--seed`, `--proposal`,
   `--t0`/`--t1`/`--step` (video time range), `--out-dir` (run files,
   default `results/demo/`).

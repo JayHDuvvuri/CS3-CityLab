@@ -206,31 +206,47 @@ def fcd_command(run: DemoRun, edges_file: Path, seed: int) -> list[str]:
     ]
 
 
-def gui_viewport(view: View, net_box: Box, window: tuple[int, int], angle_sign: float = 1.0) -> dict[str, float]:
-    """sumo-gui viewport (centre, zoom, rotation) that fits the view box.
+GUI_CHROME = (10, 186)
+"""Pixels of a sumo-gui window not used for drawing (width, height): borders,
+menu bar, and toolbars. Measured with sumo-gui 1.29 under XQuartz (a
+1400x420 window draws 1390x234)."""
 
-    sumo-gui zoom 100 shows the whole network boundary; zoom scales
-    inversely with the visible extent. The view is rotated so the corridor
-    runs left to right.
+
+def unrotate(p: Point, heading_deg: float) -> Point:
+    """Inverse of rotate_to_corridor."""
+    th = math.radians(heading_deg)
+    c, s = math.cos(th), math.sin(th)
+    rx, ry = p
+    return (rx * c + ry * s, -rx * s + ry * c)
+
+
+def gui_viewport(view: View, net_box: Box, window: tuple[int, int], margin_along: float = 60.0,
+                 margin_across: float = 40.0, chrome: tuple[int, int] = GUI_CHROME) -> dict[str, float]:
+    """sumo-gui viewport (centre, zoom, rotation) that frames the change and fix sites.
+
+    The view is rotated so the corridor runs left to right with north on the
+    left (sumo-gui viewport angle = heading - 90). In sumo-gui, zoom 100 fits
+    the network boundary into the drawing area; zoom scales the pixels per
+    metre from there. Extents are measured in the rotated frame, so a
+    diagonal corridor is framed tightly.
     """
-    w = view.box[2] - view.box[0]
-    h = view.box[3] - view.box[1]
-    nw = net_box[2] - net_box[0]
-    nh = net_box[3] - net_box[1]
-    # extent of the box along and across the corridor
-    corners = [(view.box[0], view.box[1]), (view.box[2], view.box[1]), (view.box[0], view.box[3]), (view.box[2], view.box[3])]
-    rc = [rotate_to_corridor(p, view.heading_deg) for p in corners]
-    along = max(p[1] for p in rc) - min(p[1] for p in rc)
-    across = max(p[0] for p in rc) - min(p[0] for p in rc)
-    aspect = window[0] / window[1]
-    # whole-net view fits the larger net dimension; fit the corridor length to the window width
-    needed = max(along, across * aspect)
-    zoom = 100.0 * max(nw, nh) / max(needed, 1.0)
-    return {"x": view.center[0], "y": view.center[1], "zoom": round(zoom, 1),
-            "angle": round(angle_sign * (90.0 - view.heading_deg), 2), "box_w": w, "box_h": h}
+    pts = [rotate_to_corridor(p, view.heading_deg) for p in view.change_points + view.fix_points]
+    xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+    across = (max(xs) - min(xs)) + 2 * margin_across
+    along = (max(ys) - min(ys)) + 2 * margin_along
+    cx, cy = unrotate(((max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2), view.heading_deg)
+    cw, ch = max(1, window[0] - chrome[0]), max(1, window[1] - chrome[1])
+    nw, nh = net_box[2] - net_box[0], net_box[3] - net_box[1]
+    scale100 = min(cw / nw, ch / nh)  # pixels per metre at zoom 100
+    scale = min(cw / along, ch / across)  # pixels per metre that fit the frame
+    return {"x": cx, "y": cy, "zoom": round(100.0 * scale / scale100, 1),
+            "angle": round(view.heading_deg - 90.0, 2), "along_m": along, "across_m": across}
 
 
 def write_gui_settings(path: Path, viewport: Mapping[str, float], delay_ms: float, snapshot: tuple[float, Path] | None = None) -> Path:
+    if snapshot is not None:
+        # sumo-gui resolves relative paths against the settings file's directory
+        snapshot = (snapshot[0], Path(snapshot[1]).absolute())
     root = ET.Element("viewsettings")
     ET.SubElement(root, "scheme", name="real world")
     ET.SubElement(root, "delay", value=f"{delay_ms:g}")
@@ -245,9 +261,10 @@ def write_gui_settings(path: Path, viewport: Mapping[str, float], delay_ms: floa
 
 def gui_command(binary: str, run: DemoRun, settings: Path, seed: int, index: int,
                 window: tuple[int, int], begin: float | None = None) -> list[str]:
-    """sumo-gui command for one run; windows are tiled vertically by ``index``."""
+    """sumo-gui command for one run; windows are stacked top to bottom by
+    ``index``, starting below the macOS menu bar."""
     cmd = [binary, "-c", str(run.config), "--seed", str(seed), "-g", str(settings),
-           "--window-size", f"{window[0]},{window[1]}", "--window-pos", f"0,{index * (window[1] + 30)}",
+           "--window-size", f"{window[0]},{window[1]}", "--window-pos", f"0,{25 + index * (window[1] + 8)}",
            "--no-step-log", "true", "--no-warnings", "true"]
     if begin is not None:
         cmd += ["--breakpoints", f"{begin:g}"]

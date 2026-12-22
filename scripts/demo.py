@@ -11,10 +11,12 @@ Defaults: the hypothetical curb-lane-to-loading proposal
 southbound 5 Av, heavy traffic (3.33 x the calibrated background_scale),
 36 deliveries per hour, seed 0.
 
---gui writes the three runs and opens one sumo-gui window per run, each
-zoomed to 5 Av between E 72 and E 61 St. Press play in each window. On
-macOS, sumo-gui from the eclipse-sumo package needs XQuartz (an X11
-display); the script stops with instructions if DISPLAY is not set.
+--gui writes the three runs and opens one sumo-gui window per run, stacked
+and zoomed to 5 Av between E 72 and E 61 St (north on the left). Press play
+in each window. On macOS, sumo-gui from the eclipse-sumo package needs
+XQuartz (an X11 display); the script stops with instructions if DISPLAY is
+not set. --snapshot-at T runs each window to T, saves snapshot.png in its
+run directory, and closes it, which is how the framing was checked.
 
 --video runs the three simulations headless with FCD output limited to that
 stretch and renders a side-by-side video with the stress-test chart
@@ -101,7 +103,8 @@ def check_display() -> None:
     if sys.platform == "darwin" and not os.environ.get("DISPLAY"):
         raise SystemExit(
             "sumo-gui needs an X11 display on macOS, and DISPLAY is not set.\n"
-            "Install XQuartz (brew install --cask xquartz), log out and back in, then rerun.\n"
+            "Install XQuartz (brew install --cask xquartz). Then either log out and back in, or start it\n"
+            "for this shell: open -a XQuartz; DISPLAY=:0 .venv/bin/python scripts/demo.py --gui\n"
             "Without it, use --video or --still instead.")
 
 
@@ -409,8 +412,8 @@ def main(argv=None) -> int:
     ap.add_argument("--step", type=float, default=2.0, help="simulation seconds per video frame")
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--gui-delay", type=float, default=50.0, help="sumo-gui delay between steps, ms")
-    ap.add_argument("--window-width", type=int, default=1400)
-    ap.add_argument("--window-height", type=int, default=420)
+    ap.add_argument("--window-width", type=int, default=1500, help="sumo-gui window width (default fits a 1512-wide screen)")
+    ap.add_argument("--window-height", type=int, default=310, help="sumo-gui window height (three stacked windows)")
     ap.add_argument("--snapshot-at", type=float, default=None,
                     help="with --gui: run each window to this time, save snapshot.png, and close (for checking the framing)")
     args = ap.parse_args(argv)
