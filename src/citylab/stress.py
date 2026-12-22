@@ -21,8 +21,9 @@ structured explanation for a reader; the numbers come from here.
 from __future__ import annotations
 
 import math
+import random
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from statistics import fmean
 from typing import Mapping, Sequence
 
@@ -89,6 +90,8 @@ class StressRow:
     deliveries_served_per_h: float | None = None
     """Vehicles per hour that actually got a spot; below ``level`` when the
     sites are full (None if the adapter does not report it)."""
+    seed_results: tuple[SimulationResult, ...] = field(default=(), repr=False)
+    """The pooled runs in seed order, kept for :func:`bootstrap_ranges`."""
 
 
 def _pct(values: Sequence[float], q: float) -> float:
@@ -184,7 +187,7 @@ def stress_sweep(
               if len(per_seed) > 1 else None)
         served = [r.metadata["deliveries_served_per_h"] for r in res if "deliveries_served_per_h" in r.metadata]
         rows.append(StressRow(tf, float(lv), m["n_trips"], m["mean_speed_mph"], m["p90_time_per_mile_s"],
-                              m["buffer_index"], lc, se, diag, fmean(served) if served else None))
+                              m["buffer_index"], lc, se, diag, fmean(served) if served else None, tuple(res)))
     return rows
 
 
@@ -235,6 +238,47 @@ def find_thresholds(rows: Sequence[StressRow], criterion: ReliabilityCriterion =
             prev = r
         out.append(found or Threshold(tf, None, None, ()))
     return out
+
+
+def bootstrap_ranges(rows: Sequence[StressRow], criterion: ReliabilityCriterion = ReliabilityCriterion(),
+                     n: int = 400, coverage: float = 0.9) -> dict:
+    """How far one traffic level's results could move with other random runs.
+
+    Resamples whole seeds, using the same draw at every level because levels
+    share their random events. Returns, per level, ``coverage`` ranges of the
+    percentage change in mean speed and p90 time, and for the threshold the
+    range and the share of resamples in which reliability breaks. A range end
+    of None means no break within the levels tested. With few seeds the
+    ranges are rough and tend to be too narrow.
+    """
+    rs = sorted(rows, key=lambda r: r.level)
+    k = len(rs[0].seed_results)
+    if k < 2 or any(len(r.seed_results) != k for r in rs):
+        raise ValueError("bootstrap needs at least two runs, and the same seeds at every level")
+    rng = random.Random(0)
+    speed: dict[float, list[float]] = {r.level: [] for r in rs}
+    p90: dict[float, list[float]] = {r.level: [] for r in rs}
+    limits: list[float] = []
+    for _ in range(n):
+        pick = [rng.randrange(k) for _ in range(k)]
+        new = []
+        for r in rs:
+            m = reliability_metrics([r.seed_results[i] for i in pick])
+            new.append(replace(r, mean_speed_mph=m["mean_speed_mph"], p90_time_per_mile_s=m["p90_time_per_mile_s"]))
+        for r in new:
+            speed[r.level].append(100.0 * (r.mean_speed_mph / new[0].mean_speed_mph - 1.0))
+            p90[r.level].append(100.0 * (r.p90_time_per_mile_s / new[0].p90_time_per_mile_s - 1.0))
+        (th,) = find_thresholds(new, criterion)
+        limits.append(math.inf if th.level is None else th.level)
+    lo, hi = (1 - coverage) / 2, (1 + coverage) / 2
+    limits.sort()  # nearest rank: "no break" cannot be interpolated
+    ends = [limits[round(q * (n - 1))] for q in (lo, hi)]
+    return {
+        "speed": {lv: (_pct(v, lo), _pct(v, hi)) for lv, v in speed.items()},
+        "p90": {lv: (_pct(v, lo), _pct(v, hi)) for lv, v in p90.items()},
+        "threshold": tuple(None if math.isinf(x) else x for x in ends),
+        "share_breaking": sum(x < math.inf for x in limits) / n,
+    }
 
 
 def explain(rows: Sequence[StressRow], threshold: Threshold, change: CurbChange) -> dict:
@@ -353,4 +397,5 @@ def compare_fix(change_rows: Sequence[StressRow], fix_rows: Sequence[StressRow],
 
 
 def rows_as_dicts(rows: Sequence[StressRow]) -> list[dict]:
-    return [{k: v for k, v in asdict(r).items() if k != "diagnostics"} for r in rows]
+    skip = ("diagnostics", "seed_results")
+    return [{k: v for k, v in asdict(replace(r, diagnostics={}, seed_results=())).items() if k not in skip} for r in rows]

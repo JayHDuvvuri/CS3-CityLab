@@ -104,3 +104,41 @@ def test_speed_standard_error_across_seeds():
     assert rows[0].speed_se_mph == pytest.approx(0.0)  # the fake is deterministic
     single = stress_sweep(FakeAdapter(), SCENARIO, PARAMS, CHANGE, levels=(10,), seeds=(0,))
     assert single[0].speed_se_mph is None
+
+
+def _seed_rows(durations_by_level):
+    from citylab.stress import StressRow, reliability_metrics
+
+    rows = []
+    for level, seeds in durations_by_level.items():
+        res = tuple(SimulationResult(5.0, len(d), {"trip_durations_s": d, "trip_lengths_m": [1609.344] * len(d)}) for d in seeds)
+        m = reliability_metrics(res)
+        rows.append(StressRow(1.0, level, m["n_trips"], m["mean_speed_mph"], m["p90_time_per_mile_s"], m["buffer_index"],
+                              seed_results=res))
+    return rows
+
+
+def test_bootstrap_has_no_width_when_seeds_agree():
+    from citylab.stress import bootstrap_ranges
+
+    out = bootstrap_ranges(_seed_rows({0.0: [[600] * 5] * 3, 10.0: [[630] * 5] * 3, 20.0: [[900] * 5] * 3}))
+    assert out["p90"][20.0] == pytest.approx((50, 50))
+    assert out["p90"][0.0] == (0, 0)
+    assert out["share_breaking"] == 1 and out["threshold"][0] == pytest.approx(out["threshold"][1])
+
+
+def test_bootstrap_reports_when_only_some_seeds_break():
+    from citylab.stress import bootstrap_ranges
+
+    out = bootstrap_ranges(_seed_rows({0.0: [[600] * 5] * 3, 20.0: [[600] * 5, [600] * 5, [900] * 5]}))
+    lo, hi = out["p90"][20.0]
+    assert lo == 0 and hi == pytest.approx(50)
+    assert 0 < out["share_breaking"] < 1
+    assert out["threshold"][0] is not None and out["threshold"][1] is None
+
+
+def test_bootstrap_needs_two_seeds():
+    from citylab.stress import bootstrap_ranges
+
+    with pytest.raises(ValueError, match="two runs"):
+        bootstrap_ranges(_seed_rows({0.0: [[600]], 10.0: [[700]]}))
