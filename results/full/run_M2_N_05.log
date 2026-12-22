@@ -1,0 +1,29 @@
+  [calibration] candidate 117/2352, 210 unique runs, 67 s
+  [calibration] candidate 234/2352, 355 unique runs, 123 s
+  [calibration] candidate 351/2352, 485 unique runs, 191 s
+  [calibration] candidate 468/2352, 525 unique runs, 208 s
+  [calibration] candidate 585/2352, 525 unique runs, 208 s
+  [calibration] candidate 702/2352, 565 unique runs, 240 s
+  [calibration] candidate 819/2352, 585 unique runs, 251 s
+  [calibration] candidate 936/2352, 585 unique runs, 251 s
+  [calibration] candidate 1053/2352, 645 unique runs, 294 s
+  [calibration] candidate 1170/2352, 645 unique runs, 294 s
+  [calibration] candidate 1287/2352, 645 unique runs, 294 s
+  [calibration] candidate 1404/2352, 705 unique runs, 338 s
+  [calibration] candidate 1521/2352, 705 unique runs, 338 s
+  [calibration] candidate 1638/2352, 705 unique runs, 338 s
+  [calibration] candidate 1755/2352, 765 unique runs, 381 s
+  [calibration] candidate 1872/2352, 765 unique runs, 381 s
+  [calibration] candidate 1989/2352, 765 unique runs, 385 s
+Corridor: M2_N_05 (M2 N: CENTRAL PARK NORTH/5 AV to ADAM C POWELL BLVD/W 145 ST)
+Adapter: sumo
+Data sources: camera_start: data.ny.gov ki2b-sg5y implementation_date for M2 and M4, and first M2/M4 records in kh8p-hcbm (checked 2026-12-21); the announced warning start (2025-04-28, https://www.mta.info/press-release/mta-announces-automated-camera-enforcement-expanding-two-manhattan-bus-routes) is not what the data shows, see docs/corridor_candidates.md. enforcement_start: https://www.mta.info/press-release/automated-camera-enforcement-fines-begin-july-18-two-manhattan-bus-routes (read via the Internet Archive). Corridor chosen in docs/decisions.md., data.ny.gov 58t6-89vi downloaded 2026-12-21, data.ny.gov kufs-yh3x downloaded 2026-12-21
+Calibrated params: {'bus_dwell_s@peak': 10.0, 'bus_dwell_s@off_peak': 10.0, 'background_scale': 0.3}  (pre RMSE 0.159 mph)
+Pre-period obstruction: option fit_pre, fitted {'off_peak': 4.0, 'peak': 4.0}
+
+period      obs chg mph  pred chg mph  error mph   obs %  pred %  err pp
+off_peak         -0.099         1.816      1.915   -1.88   33.76   35.64
+peak              0.021         1.756      1.735    0.39   32.01   31.62
+all              -0.039         1.786      1.825   -0.72   32.88   33.60
+
+Wrote results/full/M2_N_05.json
