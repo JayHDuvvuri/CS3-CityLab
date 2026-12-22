@@ -334,3 +334,14 @@ def test_explicit_events_common_random_numbers(tmp_path):
     assert n0 == 0 and n8 > 0
     b_other, _ = blockers(0.0, seed=4, sub="b")
     assert b_other != b0
+
+
+def test_relative_run_dir_gives_absolute_paths_in_config(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    spec = synthetic_sumo_spec(tmp_path)
+    Path("rel/run").mkdir(parents=True)
+    cfg = write_inputs(spec, _scenario(), PARAMS, Path("rel/run"))
+    conf = ET.parse(cfg).getroot()
+    routes = conf.find("input/route-files").get("value").split(",")[0]
+    assert Path(routes).is_absolute() and Path(routes).exists()
+    assert Path(conf.find("output/tripinfo-output").get("value")).is_absolute()

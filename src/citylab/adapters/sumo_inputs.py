@@ -478,7 +478,8 @@ def write_inputs(spec: SumoCorridorSpec, scenario: Scenario, params: Mapping[str
         raise SumoSpecError(f"unsupported SUMO parameters {sorted(unknown)}; supported: {sorted(SUPPORTED_PARAMS)}")
     if not Path(spec.net_file).is_file():
         raise SumoSpecError(f"SUMO network file not found: {spec.net_file}")
-    run_dir = Path(run_dir)
+    # absolute: SUMO resolves relative paths in a .sumocfg against the config's own directory
+    run_dir = Path(run_dir).absolute()
     routes = write_bus_routes(spec, scenario, params, run_dir / ROUTES_FILE)
     additional = write_additional(spec, scenario, params, run_dir / ADDITIONAL_FILE)
     return write_config(spec, routes, additional, run_dir / TRIPINFO_FILE, run_dir / CONFIG_FILE)
