@@ -84,6 +84,34 @@ several traffic levels, find the level at which bus reliability breaks
 diagnostics without a language model, and rerun with a candidate fix.
 Example (hypothetical proposal): [docs/results_stress_test.md](docs/results_stress_test.md).
 
+## Running the demo
+
+`scripts/demo.py` shows the hypothetical curb-lane-to-loading proposal on
+southbound 5 Av (E 72 to E 61 St) as three runs: before (bus lane as
+today), after (loading in the curb lane on 6 blocks), and fix (the same
+deliveries on cross streets). All three use heavy traffic (3.33x the
+calibrated level), 36 deliveries per hour, and seed 0.
+
+```
+.venv/bin/pip install -e '.[demo]' eclipse-sumo
+.venv/bin/python scripts/demo.py --video results/demo.mp4     # 30 s side-by-side video
+.venv/bin/python scripts/demo.py --still 1800 results/demo.png # one frame, for checking
+.venv/bin/python scripts/demo.py --gui                         # three live sumo-gui windows
+```
+
+- `--video` runs the three simulations headless and renders a 1920x1080
+  video with the stress-test chart underneath (from
+  `results/stress_m2_m4_5av_sb_curb_lane_to_loading_example.json`). The
+  bus counters in each panel come from one seed; the chart is the average
+  over the stress test's 12 seeds. Needs ffmpeg on PATH and the cairo
+  library (for example `brew install cairo`). About 15 s on a laptop.
+- `--gui` opens one sumo-gui window per run, zoomed to the stretch; press
+  play in each. On macOS, sumo-gui from the eclipse-sumo package needs
+  XQuartz (`brew install --cask xquartz`, then log out and back in).
+- Options: `--traffic-factor`, `--level`, `--seed`, `--proposal`,
+  `--t0`/`--t1`/`--step` (video time range), `--out-dir` (run files,
+  default `results/demo/`).
+
 ## Reproducing
 
 ```
@@ -121,7 +149,7 @@ config/             segment definitions and stress-test proposals
 data/ace_m2_m4*/    aggregated M2/M4 data (real data, sources in each row)
 data/sumo/          corridor specs, bus-lane patches, network checks (networks are rebuilt, not committed)
 docs/               decisions, data sources, schema, network build, results
-scripts/            fetch, build, run, aggregate, stress test
+scripts/            fetch, build, run, aggregate, stress test, demo
 results/            run outputs
 ```
 
