@@ -232,6 +232,14 @@ transverse roads excluded). Wall time: 413.9 s (4 workers).
 
 ## Limitations
 
+- **The proposal 2 fix has less room than the change.** It has 2 spots
+  against 6, and a spot holds one vehicle for 600 s, so it can take at most
+  12 deliveries per hour. In the demo run (36 per hour, seed 0), 26
+  deliveries got a spot in the curb lane within the hour and 12 on the side
+  streets. Later arrivals wait outside the network and delay nobody, so "no
+  break up to 144" does not show that the side streets can absorb that many
+  deliveries. Runs made after this note report `deliveries_served_per_h`, and
+  the web app gives the alternative as many spots as the proposal.
 - The calibrated traffic level is uncertain, and the answer depends on it:
   the break appears only at the counted volume.
 - Loading dwell (600 s) is assumed; the ACE sightings suggest long

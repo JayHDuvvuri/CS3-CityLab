@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Iterable, Mapping, Sequence
 
 from citylab.adapters.base import SimulatorAdapter, SimulatorError, SimulatorUnavailableError
-from citylab.adapters.sumo_inputs import BUS_VTYPE, TRIPINFO_FILE, SumoCorridorSpec, write_inputs
+from citylab.adapters.sumo_inputs import BUS_VTYPE, LOADING_VTYPE, TRIPINFO_FILE, SumoCorridorSpec, write_inputs
 from citylab.scenario import Scenario, SimulationResult
 from citylab.sumo_env import find_binary
 
@@ -64,6 +64,18 @@ def parse_tripinfo(path: Path, bus_vtypes: Iterable[str]) -> SimulationResult:
         metadata={"total_distance_m": total_m, "total_time_s": total_s,
                   "trip_durations_s": tuple(durations), "trip_lengths_m": tuple(lengths)},
     )
+
+
+def deliveries_served_per_hour(tripinfo: Path, begin_s: float, end_s: float) -> float:
+    """Loading vehicles per hour that got a spot between ``begin_s`` and ``end_s``.
+
+    A site holds one vehicle, so SUMO keeps later arrivals waiting outside the
+    network until it is free. Above capacity this is lower than the requested
+    loading rate, and vehicles that never got in delay nobody.
+    """
+    n = sum(1 for t in ET.parse(tripinfo).getroot().iter("tripinfo")
+            if t.get("vType") == LOADING_VTYPE and begin_s <= float(t.get("depart", "-1")) < end_s)
+    return n * 3600.0 / (end_s - begin_s)
 
 
 def parse_diagnostics(run_dir: Path, bus_vtypes: Iterable[str], spec) -> dict:
@@ -144,6 +156,9 @@ class SumoAdapter(SimulatorAdapter):
                 cmd += self._diagnostic_options(run_dir)
             self._invoke(cmd)
             result = self.check_result(parse_tripinfo(tripinfo, self.bus_vtypes))
+            served = deliveries_served_per_hour(tripinfo, self.spec.begin_s, self.spec.end_s)
+            result = SimulationResult(result.mean_bus_speed_mph, result.n_bus_trips,
+                                      {**result.metadata, "deliveries_served_per_h": served})
             if self.diagnostics:
                 meta = dict(result.metadata)
                 meta["diagnostics"] = parse_diagnostics(run_dir, self.bus_vtypes, self.spec)

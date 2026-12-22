@@ -101,6 +101,15 @@ def test_parse_tripinfo_no_buses_raises():
         parse_tripinfo(TRIPINFO, ["tram"])
 
 
+def test_deliveries_served_counts_only_loading_vehicles_that_got_in(tmp_path):
+    from citylab.adapters.sumo import deliveries_served_per_hour
+
+    path = tmp_path / "t.xml"
+    path.write_text('<tripinfos><tripinfo vType="loading_vehicle" depart="10"/><tripinfo vType="bus" depart="10"/>'
+                    '<tripinfo vType="loading_vehicle" depart="1700"/><tripinfo vType="loading_vehicle" depart="1900"/></tripinfos>')
+    assert deliveries_served_per_hour(path, 0, 1800) == 4.0
+
+
 def test_parse_tripinfo_bad_file_raises(tmp_path):
     bad = tmp_path / "bad.xml"
     bad.write_text("<not closed")

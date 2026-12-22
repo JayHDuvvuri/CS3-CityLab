@@ -86,6 +86,9 @@ class StressRow:
     speed_se_mph: float | None = None
     """Standard error of mean bus speed across seeds (None with one seed)."""
     diagnostics: Mapping = field(default_factory=dict, repr=False)
+    deliveries_served_per_h: float | None = None
+    """Vehicles per hour that actually got a spot; below ``level`` when the
+    sites are full (None if the adapter does not report it)."""
 
 
 def _pct(values: Sequence[float], q: float) -> float:
@@ -179,8 +182,9 @@ def stress_sweep(
         per_seed = [r.mean_bus_speed_mph for r in res]
         se = (math.sqrt(sum((x - fmean(per_seed)) ** 2 for x in per_seed) / (len(per_seed) - 1) / len(per_seed))
               if len(per_seed) > 1 else None)
+        served = [r.metadata["deliveries_served_per_h"] for r in res if "deliveries_served_per_h" in r.metadata]
         rows.append(StressRow(tf, float(lv), m["n_trips"], m["mean_speed_mph"], m["p90_time_per_mile_s"],
-                              m["buffer_index"], lc, se, diag))
+                              m["buffer_index"], lc, se, diag, fmean(served) if served else None))
     return rows
 
 
